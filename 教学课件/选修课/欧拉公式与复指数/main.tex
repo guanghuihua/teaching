@@ -1,0 +1,342 @@
+% !TeX program = xelatex
+\documentclass[aspectratio=169,12pt,fontset=none]{ctexbeamer}
+\usetheme{GaoZhongYuanMath}
+\usepackage{array,colortbl}
+\usetikzlibrary{arrows.meta}
+
+\title{欧拉公式与复指数}
+\hypersetup{pdftitle={欧拉公式与复指数}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\tikzset{
+  plane axis/.style={black!60,thin,-{Stealth[length=1.6mm]}},
+  input line/.style={GYActivityBlue,very thick,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}},
+  circle path/.style={GYGreen,very thick,-{Stealth[length=1.8mm]}}
+}
+\newcolumntype{C}{>{\centering\arraybackslash}m{19mm}}
+\newcolumntype{L}{>{\centering\arraybackslash}m{27mm}}
+
+% 两图每个坐标方向都使用同一单位。图窗只展示曲线的局部。
+\newcommand{\recallplanes}{%
+  \begin{tikzpicture}[x=10mm,y=10mm,font=\small]
+    \path[use as bounding box] (-2,-2.05) rectangle (10.6,2.18);
+    \draw[plane axis] (-1.65,0)--(2.6,0) node[right] {$x$};
+    \draw[plane axis] (0,-1.65)--(0,1.65) node[above] {$y$};
+    \node[below left] at (0,0) {$0$};
+    \draw[input line] (1,-1.6)--(1,1.6);
+    \node[GYActivityBlue,right] at (1,.85) {$x=1$};
+    \node at (0,-1.93) {输入平面};
+    \begin{scope}[shift={(7.5,0)}]
+      \draw[plane axis] (-2.25,0)--(2.22,0) node[right] {$u$};
+      \draw[plane axis] (0,-1.65)--(0,1.65) node[above] {$v$};
+      \node[below left] at (0,0) {$0$};
+      \node at (0,-1.93) {输出平面};
+      \only<2->{%
+        \draw[GYGreen,very thick,domain=-.78:.78,samples=41]
+          plot ({1-\x*\x},{2*\x});
+        \fill[GYGreen] (1,0) circle (1.7pt);
+        \node[GYGreen,right] at (1.02,.65) {$w=z^2$};
+      }
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+\newcommand{\normalizepicture}{%
+  \begin{tikzpicture}[x=16mm,y=16mm,font=\small]
+    \path[use as bounding box] (-1.3,-1.18) rectangle (2.25,1.55);
+    \draw[plane axis] (-1.16,0)--(1.72,0) node[right] {$x$};
+    \draw[plane axis] (0,-1.10)--(0,1.22) node[above] {$y$};
+    \draw[black!27] (0,0) circle [radius=1];
+    \draw[GYActivityBlue,very thick,-{Stealth[length=2mm]}] (0,0)--(1,1);
+    \draw[GYActivityBlue,thick] (.38,0) arc (0:45:.38);
+    \node[right] at (.37,.15) {$45^\circ$};
+    \node[above right] at (1,1) {$1+\ii$};
+    \only<2->{%
+      \fill[GYGreen] ({sqrt(.5)},{sqrt(.5)}) circle (2.3pt);
+      \draw[GYGreen,thin] ({sqrt(.5)},{sqrt(.5)})--(.98,.58);
+      \node[GYGreen,right] at (.98,.58) {$\dfrac{1+\ii}{\sqrt2}$};
+    }
+  \end{tikzpicture}%
+}
+
+\newcommand{\directionpicture}{%
+  \begin{tikzpicture}[x=15mm,y=15mm,font=\small]
+    \path[use as bounding box] (-1.3,-1.15) rectangle (1.63,1.55);
+    \draw[plane axis] (-1.18,0)--(1.29,0) node[right] {$x$};
+    \draw[plane axis] (0,-1.09)--(0,1.21) node[above] {$y$};
+    \draw[black!27] (0,0) circle [radius=1];
+    \draw[GYActivityBlue,thick,-{Stealth[length=1.8mm]}] (0,0)--(37:1);
+    \draw[GYActivityBlue,thick,-{Stealth[length=1.4mm]}] (.40,0) arc (0:37:.40);
+    \node[GYActivityBlue] at (.60,.18) {$\theta$};
+    \node[GYActivityBlue,above right] at (37:1) {$u_\theta$};
+    \node[below right] at (1,0) {$1$};
+    \node[above right] at (0,1) {$\ii$};
+    \only<2->{%
+      \draw[GYGreen,thick,-{Stealth[length=1.8mm]}] (0,0)--(127:1);
+      \node[GYGreen,above left] at (127:1) {$\ii u_\theta$};
+    }
+  \end{tikzpicture}%
+}
+
+% 同尺度双平面。每次加 pi/2，揭示下一段四分之一圆弧。
+\newcommand{\circleplanes}{%
+  \begin{tikzpicture}[x=5.70mm,y=5.70mm,font=\small]
+    \path[use as bounding box] (-3.1,-1.25) rectangle (17.5,7.38);
+    \draw[plane axis] (-2.2,0)--(3.1,0) node[right] {$x$};
+    \draw[plane axis] (0,-.66)--(0,7.10) node[left] {$y$};
+    \node[below left] at (0,0) {$0$};
+    \draw[input line] (1,-.66)--(1,7.10);
+    \node[GYActivityBlue,right] at (1,6.98) {$x=1$};
+    \node at (0,-1.07) {输入平面};
+    \begin{scope}[shift={(12.1,3.14)}]
+      \draw[plane axis] (-4.25,0)--(4.05,0) node[right] {$u$};
+      \draw[plane axis] (0,-3.56)--(0,3.69) node[above] {$v$};
+      \node[below left] at (0,0) {$0$};
+      \def\radius{2.71828}
+      \only<2->{\fill[GYGreen] (\radius,0) circle (2.1pt);
+        \node[GYGreen,above right] at (\radius,0) {$\ee$};}
+      \only<3->{\draw[circle path] (\radius,0) arc (0:90:\radius);
+        \fill[GYGreen] (0,\radius) circle (2.1pt);
+        \node[GYGreen,above right] at (0,\radius) {$\ee\ii$};}
+      \only<4->{\draw[circle path] (0,\radius) arc (90:180:\radius);
+        \fill[GYGreen] (-\radius,0) circle (2.1pt);
+        \node[GYGreen,above left] at (-\radius,0) {$-\ee$};}
+      \only<5->{\draw[circle path] (-\radius,0) arc (180:270:\radius);
+        \fill[GYGreen] (0,-\radius) circle (2.1pt);
+        \node[GYGreen,below right] at (0,-\radius) {$-\ee\ii$};}
+      \only<6->{\draw[circle path] (0,-\radius) arc (270:360:\radius);
+        \draw[GYRed,thick] (\radius,0) circle (3.8pt);}
+    \end{scope}
+    \node at (12.1,-1.07) {输出平面};
+    \only<2->{\fill[GYActivityBlue] (1,0) circle (2.1pt);
+      \node[GYActivityBlue,below right] at (1,0) {$1$};}
+    \only<3->{\fill[GYActivityBlue] (1,{pi/2}) circle (2.1pt);
+      \node[GYActivityBlue,right] at (1,{pi/2}) {$1+\frac{\pi}{2}\ii$};}
+    \only<4->{\fill[GYActivityBlue] (1,{pi}) circle (2.1pt);
+      \node[GYActivityBlue,right] at (1,{pi}) {$1+\pi\ii$};}
+    \only<5->{\fill[GYActivityBlue] (1,{3*pi/2}) circle (2.1pt);
+      \node[GYActivityBlue,right] at (1,{3*pi/2}) {$1+\frac{3\pi}{2}\ii$};}
+    \only<6->{\fill[GYActivityBlue] (1,{2*pi}) circle (2.1pt);
+      \node[GYActivityBlue,right] at (1,{2*pi}) {$1+2\pi\ii$};
+      \draw[GYRed,thick] (1,0) circle (3.8pt);
+      \draw[GYRed,thick] (1,{2*pi}) circle (3.8pt);}
+  \end{tikzpicture}%
+}
+
+\begin{document}
+
+\GYCover
+
+% 00:30–05:00
+\begin{frame}[t]{同一条直线换一个函数}
+  直线 \(x=1\) 上的点怎样写？上节课把这些点各平方一次，得到了什么？
+  \par\smallskip
+  {\centering\recallplanes\par}\vspace{3mm}
+  \begin{overlayarea}{\linewidth}{11mm}
+    \only<2->{输入为 \(1+y\ii\)，其中 \(y\in\mathbb R\)。平方后得到抛物线。\par}
+    \only<3->{\GYEmph{今天把规则换成 \(w=\ee^z\)，这条线的像是什么？}}
+  \end{overlayarea}
+\end{frame}
+
+% 05:00–08:00
+\begin{frame}[t]{只转四十五度}
+  \begin{columns}[T,onlytextwidth]
+    \column{.53\textwidth}
+      \vspace{2mm}
+      乘 \(1+\ii\)，逆时针转 \(45^\circ\)，长度乘 \(\sqrt{2}\)。
+      \par\bigskip
+      \GYEmph{只想转 \(45^\circ\)，长度保持原样，该乘什么？}
+      \begin{overlayarea}{\linewidth}{19mm}
+        \only<2->{\[\frac{1+\ii}{\sqrt{2}}\]}
+      \end{overlayarea}
+    \column{.44\textwidth}
+      \centering
+      \normalizepicture
+  \end{columns}
+\end{frame}
+
+% 08:00–12:00
+\begin{frame}[t]{任意角的旋转}
+  \begin{columns}[T,onlytextwidth]
+    \column{.62\textwidth}
+      单位圆上，角 \(\theta\) 对应的点是
+      \[
+        u_\theta=\cos\theta+\ii\sin\theta.
+      \]
+      \begin{overlayarea}{\linewidth}{29mm}
+        \only<2->{乘 \(u_\theta\) 后，两个单位方向 \(1,\ \ii\) 分别变成 \(u_\theta,\ \ii u_\theta\)。\par\medskip}
+        \only<3->{横、纵分量跟着这两个方向一起转，所以\GYEmph{乘 \(u_\theta\) 就是绕原点转 \(\theta\)}。}
+      \end{overlayarea}
+    \column{.36\textwidth}
+      \centering
+      \directionpicture
+  \end{columns}
+  \begin{overlayarea}{\linewidth}{8mm}
+    \only<4->{\centering 先转 \(\alpha\) 再转 \(\beta\)\qquad \(u_\alpha u_\beta=u_{\alpha+\beta}\)}
+  \end{overlayarea}
+\end{frame}
+
+% 12:00–15:00
+\begin{frame}[t]{欧拉公式}
+  \begin{GYDefinition}
+    对实数 \(\theta\)，用 \(\ee^{\ii\theta}\) 表示角 \(\theta\) 对应的单位圆上的点。
+    \[
+      \ee^{\ii\theta}=\cos\theta+\ii\sin\theta
+      \qquad\text{（\(\theta\) 用弧度）}
+    \]
+  \end{GYDefinition}
+  \medskip
+  \GYActivity{读图}\quad 正虚轴和负实轴上的单位点分别是多少？
+  \begin{overlayarea}{\linewidth}{17mm}
+    \[
+      \ee^{\ii\pi/2}=\only<1>{\mathord{?}}\only<2->{\ii}
+      \qquad
+      \ee^{\ii\pi}=\only<1>{\mathord{?}}\only<2->{-1}
+    \]
+  \end{overlayarea}
+  \only<3->{角度相加，旋转因子相乘。\qquad
+    \(\ee^{\ii\alpha}\ee^{\ii\beta}=\ee^{\ii(\alpha+\beta)}\)}
+\end{frame}
+
+% 15:00–18:00
+\begin{frame}[t]{复指数的距离和方向}
+  对任意 \(z=x+y\ii\)，定义下式。\par\smallskip
+  \begin{GYDefinition}
+    \[
+      \ee^{x+y\ii}=\ee^x\ee^{\ii y}
+                 =\ee^x(\cos y+\ii\sin y).
+    \]
+  \end{GYDefinition}
+  \medskip
+  \begin{overlayarea}{\linewidth}{33mm}
+    \only<2->{\GYEmph{距离}\quad \(\lvert \ee^{x+y\ii}\rvert=\ee^x\)，由实部 \(x\) 决定。\par\bigskip}
+    \only<3->{\GYEmph{方向}\quad 从正实轴转 \(y\) 弧度，由虚部 \(y\) 决定。\par\bigskip}
+    \only<4->{若 \(x=1\) 固定、\(y\) 改变，输出的距离和方向各会怎样？}
+  \end{overlayarea}
+\end{frame}
+
+% 18:00–21:00
+\begin{frame}[t]{直线上的五个点}
+  \GYActivity{先算再标}\quad 取 \(z=1+y\ii\)，试算 \(w=\ee^{1+y\ii}\)。
+  \begin{center}
+    \renewcommand{\arraystretch}{1.35}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{|L|C|C|C|C|C|}
+      \hline
+      \rowcolor{GYActivityBlue}
+      \textcolor{white}{角 \(y\)}
+        & \textcolor{white}{\(0\)} & \textcolor{white}{\(\frac{\pi}{2}\)}
+        & \textcolor{white}{\(\pi\)} & \textcolor{white}{\(\frac{3\pi}{2}\)}
+        & \textcolor{white}{\(2\pi\)}\\
+      \hline
+      \rule[-1.1ex]{0pt}{4.0ex}输出 \(w\)
+        & \only<2->{\(\ee\)} & \only<2->{\(\ee\ii\)}
+        & \only<3->{\(-\ee\)} & \only<3->{\(-\ee\ii\)}
+        & \only<4->{\(\ee\)}\\
+      \hline
+    \end{tabular}
+  \end{center}
+  \begin{overlayarea}{\linewidth}{10mm}
+    \only<4->{哪两个输入点有相同的输出？指着表格解释。}
+  \end{overlayarea}
+\end{frame}
+
+% 21:00–24:00
+\begin{frame}[t]{从直线到圆}
+  当 \(y\) 从 \(0\) 增加到 \(2\pi\)，两个平面上的点分别怎样走？
+  \par\smallskip
+  {\centering\circleplanes\par}\vspace{3mm}
+  \begin{overlayarea}{\linewidth}{7mm}
+    \only<6->{\(1\) 与 \(1+2\pi\ii\) 是两个输入点，输出都是 \(\ee\)。}
+  \end{overlayarea}
+\end{frame}
+
+% 24:00–27:00
+\begin{frame}[t]{为什么恰好是整个圆}
+  算出了五个像点。怎样说明整条直线的像？
+  \begin{overlayarea}{\linewidth}{47mm}
+    \only<2->{%
+      \medskip
+      \GYEmph{每个输出都在圆上}\par
+      对任意实数 \(y\)，\(\lvert\ee^{1+y\ii}\rvert=\ee\)。
+      \par\bigskip
+    }
+    \only<3->{%
+      \GYEmph{圆上每个点都能取到}\par
+      让 \(y\) 从 \(0\) 到 \(2\pi\)，方向扫过一整圈。
+      \par\bigskip
+    }
+    \only<4->{因此 \(x=1\) 的像恰好是以原点为圆心、半径为 \(\ee\) 的圆。}
+  \end{overlayarea}
+\end{frame}
+
+% 27:00–28:00
+\begin{frame}[t]{换一条竖直线}
+  若把输入改为 \(x=0\)，输出是怎样的圆？依据是什么？
+  \begin{overlayarea}{\linewidth}{36mm}
+    \only<2->{\[
+      \lvert\ee^{0+y\ii}\rvert=\ee^0=1.
+    \]
+    方向仍然扫过一整圈，所以输出是\GYEmph{以原点为圆心的单位圆}。}
+    \only<3->{\par\bigskip 固定 \(x=a\) 时，同理得到整圆 \(\lvert w\rvert=\ee^a\)。}
+  \end{overlayarea}
+\end{frame}
+
+% 28:00–32:00
+\begin{frame}[t]{倒推指数}
+  \textbf{例}\quad 求所有满足 \(\ee^z=\ii\) 的 \(z\)。
+  \begin{overlayarea}{\linewidth}{52mm}
+    \only<2->{\medskip 设 \(z=x+y\ii\)。输出离原点多远？指向哪里？\par\bigskip}
+    \only<3->{距离为 \(1\)，所以 \(\ee^x=1\)，即 \(x=0\)。\par\bigskip}
+    \only<4->{方向朝正虚轴，所以 \(y=\dfrac{\pi}{2}+2k\pi\)，\(k\in\mathbb Z\)。\par}
+    \only<5->{\[
+      z=\ii\left(\frac{\pi}{2}+2k\pi\right),\qquad k\in\mathbb Z.
+    \]}
+  \end{overlayarea}
+\end{frame}
+
+% 32:00–35:00
+\begin{frame}[t]{为什么会有多个答案}
+  \(\dfrac{\pi}{2}\ii\) 与 \(\dfrac{5\pi}{2}\ii\) 都满足 \(\ee^z=\ii\)。
+  \par\bigskip
+  \GYActivity{讨论}\quad 这和复指数是一个函数矛盾吗？
+  \begin{overlayarea}{\linewidth}{35mm}
+    \only<2->{%
+      \medskip 每个 \(z\) 给出唯一的 \(\ee^z\)。不同的 \(z\) 可以给出同一个输出。
+      \par\bigskip
+    }
+    \only<3->{若只允许 \(0\le y<2\pi\)，就只剩 \(z=\dfrac{\pi}{2}\ii\)。\par
+      选定一整圈的角度范围，就能为每个非零输出选定一个对数值。}
+  \end{overlayarea}
+\end{frame}
+
+% 35:00–38:30，停留在题面供独立作答。
+\begin{frame}[t]{离堂题}
+  \GYActivity{独立完成}\quad 求所有满足下式的复数 \(z\)。
+  \[
+    \ee^z=2\ii.
+  \]
+  写出一行确定距离，再写一行确定方向。
+\end{frame}
+
+% 38:30–40:00，先收集原作答。
+\begin{frame}[t]{离堂题讲评}
+  设 \(z=x+y\ii\)。
+  \begin{overlayarea}{\linewidth}{45mm}
+    \only<2->{\medskip
+      \GYEmph{距离}\quad \(\lvert 2\ii\rvert=2\)，所以 \(\ee^x=2\)，即 \(x=\ln 2\)。
+      \par\bigskip
+    }
+    \only<3->{%
+      \GYEmph{方向}\quad 朝正虚轴，\(y=\dfrac{\pi}{2}+2k\pi\)，\(k\in\mathbb Z\)。
+      \par
+    }
+    \only<4->{%
+      \[
+        z=\ln 2+\ii\left(\frac{\pi}{2}+2k\pi\right),\qquad k\in\mathbb Z.
+      \]
+    }
+  \end{overlayarea}
+\end{frame}
+
+\end{document}
