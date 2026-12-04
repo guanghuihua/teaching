@@ -1,0 +1,402 @@
+% !TeX program = xelatex
+% 沿用仓库的「习题课模板」。第一屏用于希沃板书，下一屏揭示讲解。
+\documentclass[UTF8,10pt,aspectratio=169]{ctexbeamer}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{newtxtext,newtxmath}
+\usetheme{default}
+\usecolortheme{default}
+\usefonttheme{serif}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\newcommand{\LessonTitle}{函数零点与幂、指数、对数}
+\newcommand{\LessonSubtitle}{高一数学习题课}
+\newcommand{\LessonInfo}{2026年12月4日}
+\newcommand{\Source}[1]{{\small\color{black!68}#1}\par\vspace{0.27cm}}
+\newcommand{\Answer}[1]{\par\vspace{0.35cm}\textbf{【答案】}#1}
+\newcommand{\Analysis}[1]{\par\vspace{0.18cm}\textbf{【详解】}#1}
+\newcommand{\Choices}[4]{\par\vspace{0.15cm}\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}A. #1 & B. #2 \\[0.15cm] C. #3 & D. #4\end{tabular}}
+\newcommand{\Subquestion}[2]{\par\noindent （#1）#2}
+\newcommand{\Reveal}[1]{\only<2->{\normalsize #1}}
+\newcommand{\R}{\mathbb R}
+\hypersetup{pdftitle={函数零点与幂、指数、对数习题课}}
+
+% 来源为 2026-12-04 用户提供的三张教材、教辅照片。保留照片题号。
+% 照片1：微信图片_20261204075422_711_20.jpg，第1、2、5、6题。
+% 照片2：微信图片_20261204075423_712_20.jpg，学而时习之第1至8题。
+% 照片3：微信图片_20261204075424_713_20.jpg，《三维设计》数学必修第一册，
+% 人教A版适用，左栏第4、5题及右栏「素养培优练」全部小问。
+
+\begin{document}
+
+\begin{frame}
+  \begin{center}
+    {\Large\bfseries \LessonTitle}\par\vspace{0.5cm}
+    {\large \LessonSubtitle}\par\vspace{0.4cm}
+    \LessonInfo
+  \end{center}
+  \vspace{0.4cm}
+  \textbf{学习目标}
+  \begin{enumerate}
+    \item 用连续性、单调性或图象交点判断零点个数。
+    \item 运用幂与对数的性质完成运算，并检查定义域。
+    \item 用根与系数的关系、函数值域及指数与对数互逆求解综合题。
+  \end{enumerate}
+\end{frame}
+
+\section{照片1：方程的根与函数的零点}
+
+% 零点的存在与唯一；连续、变号加单调；易将变号当作唯一性依据；基础；分别说明存在和唯一。
+\begin{frame}[t]
+  \Source{照片1 · 第1题}
+  {\large
+    讨论下列函数的零点个数。
+    \Subquestion{1}{$f(x)=\mathrm e^{x-1}+4x-4$。}
+    \Subquestion{2}{$f(x)=x^{\frac12}-\bigl(\frac12\bigr)^x$。}
+  \par}
+  \Reveal{
+    \Answer{两个函数各有一个零点，均在 $(0,1)$ 内。}
+    \Analysis{（1）$f$ 在 $\R$ 上连续且严格递增，$f(0)=\mathrm e^{-1}-4<0$，$f(1)=1>0$。
+    \par （2）$f$ 在 $[0,+\infty)$ 上连续且严格递增，$f(0)=-1<0$，$f(1)=\frac12>0$。}
+  }
+\end{frame}
+
+% 交点与方程根；作图后用已知交点横坐标、分段比较；易遗漏 x<1 的区域；中档；说明仅有一个交点。
+\begin{frame}[t]
+  \Source{照片1 · 第2题}
+  {\large 用图象法判定方程 $\log_2 x=-(x-1)^2+2$ 的根的个数。\par}
+  \vspace{0.75cm}
+  \noindent
+  \begin{minipage}[t]{0.46\textwidth}
+    \vspace{0pt}
+    \begin{tikzpicture}[x=1.36cm,y=0.74cm]
+      \path[use as bounding box] (-0.48,-2.65) rectangle (4.16,2.92);
+      \draw[->,black!45] (-0.35,0)--(4.05,0) node[right] {$x$};
+      \draw[->,black!45] (0,-2.48)--(0,2.76) node[above] {$y$};
+      \node[below left,black!55] at (0,0) {$O$};
+      \only<2->{
+        \begin{scope}
+          \clip (-0.35,-2.48) rectangle (4.0,2.7);
+          \draw[blue!72!black,thick,domain=0.17:3.9,samples=100]
+            plot (\x,{ln(\x)/ln(2)});
+          \draw[red!72!black,thick,domain=-0.32:3.25,samples=100]
+            plot (\x,{2-(\x-1)^2});
+        \end{scope}
+        \draw[densely dashed,black!55] (2,0) node[below] {$2$} -- (2,1);
+        \fill (2,1) circle (1.3pt);
+        \node[blue!72!black,above left] at (3.96,1.93) {$y=\log_2 x$};
+        \node[red!72!black,right] at (0.48,-2.2) {$y=-(x-1)^2+2$};
+      }
+    \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.51\textwidth}
+    \vspace{0pt}
+    \Reveal{
+      \Answer{恰有一个根 $x=2$。}
+      \Analysis{两图象经过 $(2,1)$。
+      \par $0<x<2$ 时，$\log_2 x<1<2-(x-1)^2$。
+      \par $x>2$ 时，$\log_2 x>1>2-(x-1)^2$。}
+    }
+  \end{minipage}
+\end{frame}
+
+% 区间变号与二次函数；代 a,b,c；易误认为 a,b,c 本身是零点；中档；给出三点符号及二次上界。
+\begin{frame}[t]
+  \Source{照片1 · 第5题}
+  {\large
+    若 $a<b<c$，则函数
+    \[
+      f(x)=(x-a)(x-b)+(x-b)(x-c)+(x-c)(x-a)
+    \]
+    的两个零点分别位于区间（\quad）。
+    \Choices{$(a,b)$ 和 $(b,c)$ 内}{$(-\infty,a)$ 和 $(a,b)$ 内}
+            {$(b,c)$ 和 $(c,+\infty)$ 内}{$(-\infty,a)$ 和 $(c,+\infty)$ 内}
+  \par}
+  \Reveal{
+    \Answer{A。}
+    \Analysis{$f(a)=(a-b)(a-c)>0$，$f(b)=(b-c)(b-a)<0$，
+    $f(c)=(c-a)(c-b)>0$。两个相邻区间各有至少一个零点，而二次函数至多有两个零点。}
+  }
+\end{frame}
+
+% 二次函数零点分布；按对称轴两侧检查端点；易把开区间端点计入；中档；给出充要条件和开区间。
+\begin{frame}[t]
+  \Source{照片1 · 第6题}
+  {\large 若函数 $f(x)=x^2-2x+a$ 在区间 $(-2,0)$ 和 $(2,3)$ 内各有一个零点，求实数 $a$ 的取值范围。\par}
+  \Reveal{
+    \Answer{$(-3,0)$。}
+    \Analysis{对称轴为 $x=1$，两区间上分别严格递减、严格递增。
+    \[
+      f(-2)>0>f(0)\ \Longleftrightarrow\ -8<a<0,\qquad
+      f(2)<0<f(3)\ \Longleftrightarrow\ -3<a<0.
+    \]
+    取两个范围的交集。}
+  }
+\end{frame}
+
+\section{照片2：幂、指数与对数}
+
+% 幂函数的单调性；按定义域与正负指数分类；易将负底数直接套用正半轴结论；基础；逐组写理由。
+\begin{frame}[t]
+  \Source{照片2 · 第1题}
+  {\large
+    比较下列各组中两个数的大小。
+    \Subquestion{1}{$(-1.5)^3$，$(-1.4)^3$。}
+    \Subquestion{2}{$1.5^{\frac35}$，$1.7^{\frac35}$。}
+    \Subquestion{3}{$(-1.2)^{-\frac23}$，$(-1.25)^{-\frac23}$。}
+  \par}
+  \Reveal{
+    \Answer{（1）$<$；（2）$<$；（3）$>$。}
+    \Analysis{前两问分别用 $x^3$ 和 $x^{3/5}$ 在相应区间上的单调性。
+    第（3）问按实立方根理解，$(-t)^{-2/3}=1/(\sqrt[3]{t})^2$（$t>0$），随 $t$ 增大而减小。}
+  }
+\end{frame}
+
+% 指数幂运算；转成整指数或合并同底幂；易把负指数当作负号；基础；说明取倒数或指数相加。
+\begin{frame}[t]
+  \Source{照片2 · 第2题（1）—（3）}
+  {\large
+    计算下列各式（式中字母都是正数）。
+    \Subquestion{1}{$8^{-\frac23}$。}
+    \Subquestion{2}{$\bigl(\dfrac{16}{81}\bigr)^{-\frac34}$。}
+    \Subquestion{3}{$3^{\frac53}\times3^{\frac43}$。}
+  \par}
+  \Reveal{
+    \Answer{（1）$\dfrac14$；（2）$\dfrac{27}{8}$；（3）$27$。}
+    \Analysis{三式分别化为 $2^{-2}$、$\bigl(\frac23\bigr)^{-3}$、$3^{5/3+4/3}$。}
+  }
+\end{frame}
+
+% 对数运算；换底、指数提出、连乘约分；易把不同底数的对数直接相减；基础；说明统一底数的步骤。
+\begin{frame}[t]
+  \Source{照片2 · 第2题（4）—（6）}
+  {\large
+    计算下列各式（式中字母都是正数）。
+    \Subquestion{4}{$\log_2 20-\log_4 25$。}
+    \Subquestion{5}{$\log_2 3\times\log_{27}125$。}
+    \Subquestion{6}{$\log_3 2\times\log_2 5\times\log_5 3$。}
+  \par}
+  \Reveal{
+    \Answer{（4）$2$；（5）$\log_2 5$；（6）$1$。}
+    \Analysis{（4）$\log_4 25=\log_2 5$。
+    \par （5）$\log_{27}125=\log_3 5$，再与 $\log_2 3$ 相乘。
+    \par （6）把三个对数都换为同一底数，分子分母连乘约分。}
+  }
+\end{frame}
+
+% 含字母的指数运算；统一指数形式并约分；易漏原分式 x≠y；中档；核对幂指数、系数与条件。
+\begin{frame}[t]
+  \Source{照片2 · 第2题（7）—（9）}
+  {\large
+    计算下列各式（式中字母都是正数）。
+    \Subquestion{7}{$x\sqrt{2x}+\dfrac{x^2}{\sqrt x}$。}
+    \Subquestion{8}{$\dfrac{x^{-1}-y^{-1}}{x-y}$。}
+    \Subquestion{9}{$x^{\frac45}\cdot y^{\frac23}\cdot
+      \bigl(-4x^{\frac34}y^{\frac32}\bigr)\div
+      \bigl(\sqrt3\,x^{\frac75}y^{\frac58}\bigr)$。}
+  \par}
+  \Reveal{
+    \Answer{（7）$(\sqrt2+1)x^{3/2}$；（8）$-\dfrac1{xy}$（$x\ne y$）；
+    （9）$-\dfrac4{\sqrt3}x^{3/20}y^{37/24}$。}
+    \Analysis{（7）两项都含 $x^{3/2}$。
+    \par （8）通分后分子为 $\dfrac{y-x}{xy}$。
+    \par （9）$x$ 的指数为 $\frac45+\frac34-\frac75$，$y$ 的指数为 $\frac23+\frac32-\frac58$。}
+  }
+\end{frame}
+
+% 整体代换与平方差；约去和后求差；易把负指数当成减号；基础；保留倒数并正确化简。
+\begin{frame}[t]
+  \Source{照片2 · 第3题}
+  {\large 已知 $y^x=\sqrt3+1$，求 $\dfrac{y^{2x}-y^{-2x}}{y^x+y^{-x}}$ 的值。\par}
+  \Reveal{
+    \Answer{$\dfrac{\sqrt3+3}{2}$。}
+    \Analysis{由平方差，原式化为 $y^x-y^{-x}$。代入得
+    \[
+      \sqrt3+1-\frac1{\sqrt3+1}
+      =\sqrt3+1-\frac{\sqrt3-1}{2}
+      =\frac{\sqrt3+3}{2}.
+    \]}
+  }
+\end{frame}
+
+% 单调性定义；任取两点后有理化作差；易在 x_1=0 时误判分母；基础；说明分母严格为正。
+\begin{frame}[t]
+  \Source{照片2 · 第4题}
+  {\large 证明幂函数 $f(x)=\sqrt x$ 在区间 $[0,+\infty)$ 上是增函数。\par}
+  \Reveal{
+    \Analysis{任取 $0\le x_1<x_2$，则 $x_2>0$，因此
+    \[
+      f(x_2)-f(x_1)=\sqrt{x_2}-\sqrt{x_1}
+        =\frac{x_2-x_1}{\sqrt{x_2}+\sqrt{x_1}}>0.
+    \]
+    由单调性的定义，$f$ 在 $[0,+\infty)$ 上是增函数。}
+  }
+\end{frame}
+
+% 复合式定义域；从根号内列条件；易将第二问指数和底数混淆；基础；保留等号并写出区间。
+\begin{frame}[t]
+  \Source{照片2 · 第5题（1）—（2）}
+  {\large
+    求下列函数的定义域。
+    \Subquestion{1}{$y=\sqrt{3^{2x-1}-\dfrac19}$。}
+    \Subquestion{2}{$y=\bigl(\dfrac13\bigr)^{\sqrt{-x^2+x+2}}$。}
+  \par}
+  \Reveal{
+    \Answer{（1）$\bigl[-\frac12,+\infty\bigr)$；（2）$[-1,2]$。}
+    \Analysis{（1）$3^{2x-1}\ge 3^{-2}$，由单调性得 $2x-1\ge -2$。
+    \par （2）$-x^2+x+2=-(x-2)(x+1)\ge0$。}
+  }
+\end{frame}
+
+% 对数型定义域；同时检查真数和分母；易漏真数等于 1 的情形；中档；列出两条条件并求交。
+\begin{frame}[t]
+  \Source{照片2 · 第5题（3）—（4）}
+  {\large
+    求下列函数的定义域。
+    \Subquestion{3}{$y=\lg(2018^x-1)$。}
+    \Subquestion{4}{$y=\dfrac1{\log_a(-x^2+4x-3)}$。}
+  \par}
+  \Reveal{
+    \Answer{（3）$(0,+\infty)$；（4）$(1,2)\cup(2,3)$（$a>0$ 且 $a\ne1$）。}
+    \Analysis{（3）$2018^x>1$，所以 $x>0$。
+    \par （4）真数 $1-(x-2)^2$ 必须大于 $0$ 且不等于 $1$，得到 $1<x<3$ 且 $x\ne2$。}
+  }
+\end{frame}
+
+% 指对互化与换底；将 1/a、1/b 写成同底对数；易漏 m≠1；中档；推出并回验 m。
+\begin{frame}[t]
+  \Source{照片2 · 第6题}
+  {\large 已知 $2^a=5^b=m$，$\dfrac1a+\dfrac1b=2$，求 $m$ 的值。\par}
+  \Reveal{
+    \Answer{$m=\sqrt{10}$。}
+    \Analysis{由题意 $m>0$ 且 $m\ne1$。于是
+    \[
+      2=\frac1a+\frac1b=\log_m 2+\log_m 5=\log_m 10.
+    \]
+    所以 $m^2=10$，取正值。代回可取 $a=\log_2\sqrt{10}$、$b=\log_5\sqrt{10}$。}
+  }
+\end{frame}
+
+% 指数型函数的定点；令指数为零；易直接令 x=0；基础；给出坐标并检验与 a 无关。
+\begin{frame}[t]
+  \Source{照片2 · 第7题}
+  {\large 已知函数 $f(x)=2-a^{2x+1}$（$a>0$ 且 $a\ne1$）的图象恒过定点 $A$，求点 $A$ 的坐标。\par}
+  \Reveal{
+    \Answer{$A\bigl(-\frac12,1\bigr)$。}
+    \Analysis{令 $2x+1=0$，此时 $a^{2x+1}=1$，所以 $f\bigl(-\frac12\bigr)=1$。
+    若指数非零，$a^{2x+1}$ 随 $a$ 改变，因此该定点唯一。}
+  }
+\end{frame}
+
+% 同底指数的比较；比较三个指数并用 4 作中间量；易读错嵌套指数；基础；写出 4^x>4>x²>x。
+\begin{frame}[t]
+  \Source{照片2 · 第8题}
+  {\large 若 $x\in(1,2)$，$y_1=3^{4^x}$，$y_2=3^{x^2}$，$y_3=3^x$，试比较 $y_1$，$y_2$，$y_3$ 的大小。\par}
+  \Reveal{
+    \Answer{$y_1>y_2>y_3$。}
+    \Analysis{由 $1<x<2$，有 $4^x>4>x^2>x$。$3^t$ 随 $t$ 增大而增大，代入三个指数即可。}
+  }
+\end{frame}
+
+\section{照片3：函数综合}
+
+% 韦达定理；根和确定参数再检验根积；易只满足一个关系；基础；回代分解验证。
+\begin{frame}[t]
+  \Source{照片3 · 第4题（1）}
+  {\large
+    已知函数 $f(x)=x^2-(k-2)x+k^2+3k+5$ 有两个零点。
+    \Subquestion{1}{若函数的两个零点是 $-1$ 和 $-3$，求 $k$ 的值。}
+  \par}
+  \Reveal{
+    \Answer{$k=-2$。}
+    \Analysis{由根与系数的关系，$k-2=(-1)+(-3)=-4$。
+    代入 $k=-2$，得 $f(x)=x^2+4x+3=(x+1)(x+3)$。}
+  }
+\end{frame}
+
+% 二次函数的零点与参数值域；先判别式再用韦达换元；易把重根端点纳入；中档；说明参数区间与目标函数值域。
+\begin{frame}[t]
+  \Source{照片3 · 第4题（2）}
+  {\large
+    已知函数 $f(x)=x^2-(k-2)x+k^2+3k+5$ 有两个零点。
+    \Subquestion{2}{若函数的两个零点是 $\alpha$ 和 $\beta$，求 $\alpha^2+\beta^2$ 的取值范围。}
+  \par}
+  \Reveal{
+    \Answer{$\bigl(\dfrac{50}{9},18\bigr)$。}
+    \Analysis{由 $\Delta=-(k+4)(3k+4)>0$，得 $-4<k<-\frac43$。
+    \[
+      \alpha^2+\beta^2=(\alpha+\beta)^2-2\alpha\beta
+      =(k-2)^2-2(k^2+3k+5)=19-(k+5)^2.
+    \]
+    由 $1<k+5<\frac{11}{3}$ 得所求范围。}
+  }
+\end{frame}
+
+% 偶函数与对数等式；求差并验证恒等为零；易漏对数拆项符号；中档；用任意 x 的等式验证偶性。
+\begin{frame}[t]
+  \Source{照片3 · 第5题（1）}
+  {\large
+    已知 $f(x)=\log_3(3^x+1)+\dfrac12kx$（$x\in\R$）是偶函数。
+    \Subquestion{1}{求 $k$ 的值。}
+  \par}
+  \Reveal{
+    \Answer{$k=-1$。}
+    \Analysis{因为 $3^x+1=3^x(3^{-x}+1)$，所以
+    \[
+      f(x)-f(-x)=\log_3\frac{3^x+1}{3^{-x}+1}+kx=(1+k)x.
+    \]
+    该差对所有实数 $x$ 恒为 $0$，当且仅当 $k=-1$。}
+  }
+\end{frame}
+
+% 图象交点与值域；消去直线的 x 项；易把对数值域下端点 0 纳入；中档；说明全体正值均可取到。
+\begin{frame}[t]
+  \Source{照片3 · 第5题（2）}
+  {\large
+    已知 $f(x)=\log_3(3^x+1)+\dfrac12kx$（$x\in\R$）是偶函数。
+    \Subquestion{2}{若函数 $y=f(x)$ 的图象与直线 $y=\dfrac12x+a$ 有公共点，求 $a$ 的取值范围。}
+  \par}
+  \Reveal{
+    \Answer{$(0,+\infty)$。}
+    \Analysis{由第（1）问代入 $k=-1$，公共点存在等价于可取到
+    \[
+      a=f(x)-\frac12x
+      =\log_3(3^x+1)-x=\log_3(1+3^{-x}).
+    \]
+    $3^{-x}$ 的值域是 $(0,+\infty)$，故 $1+3^{-x}$ 的值域是 $(1,+\infty)$，取对数即得所求。}
+  }
+\end{frame}
+
+% 指数与对数互逆；代入验证新根；易把 x_0 当成第二个方程的根；中档；验证真数与方程两端。
+\begin{frame}[t]
+  \Source{照片3 · 素养培优练（1）}
+  {\large
+    已知函数 $f(x)=2^x$，$g(x)=\log_2 x$。
+    \Subquestion{1}{若 $x_0$ 是方程 $f(x)=\dfrac32-x$ 的根，证明 $2^{x_0}$ 是方程 $g(x)=\dfrac32-x$ 的根。}
+  \par}
+  \Reveal{
+    \Analysis{令 $t=2^{x_0}>0$。先由原方程得到 $t=\dfrac32-x_0$，再计算
+    \[
+      g(t)=\log_2(2^{x_0})=x_0=\frac32-t.
+    \]
+    因此 $t=2^{x_0}$ 是所证方程的根。}
+  }
+\end{frame}
+
+% 平移与逆函数；平移后构造对应根；易漏恢复两次平移或默认唯一；较难；写出对应关系、唯一性与和。
+\begin{frame}[t]
+  \Source{照片3 · 素养培优练（2）}
+  {\large
+    已知函数 $f(x)=2^x$，$g(x)=\log_2 x$。
+    \Subquestion{2}{设方程 $f(x-1)=\dfrac52-x$，$g(x-1)=\dfrac52-x$ 的根分别是 $x_1$，$x_2$，求 $x_1+x_2$ 的值。}
+  \par}
+  \Reveal{
+    \Answer{$\dfrac72$。}
+    \Analysis{设 $u=x_1-1$，$v=x_2-1$，则 $f(u)=\dfrac32-u$，$g(v)=\dfrac32-v$。
+    \par 由第（1）问，$f(u)$ 是 $g(t)=\dfrac32-t$ 的根。左边严格递增，右边严格递减，所以 $v=f(u)$。
+    \par 因而 $u+v=\dfrac32$，恢复平移得 $x_1+x_2=u+v+2=\dfrac72$。}
+  }
+\end{frame}
+
+\end{document}
