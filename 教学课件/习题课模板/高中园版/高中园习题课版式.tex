@@ -1,0 +1,39 @@
+% 由习题课源文件在导言区载入。路径相对于 XeLaTeX 的工作目录。
+\providecommand{\GYPracticeTemplatePath}{./}
+\providecommand{\GYAssetPath}{\GYPracticeTemplatePath assets/}
+\makeatletter
+\providecommand{\input@path}{}
+\expandafter\def\expandafter\input@path\expandafter{\input@path{\GYPracticeTemplatePath}}
+\makeatother
+
+\usepackage{amsmath}
+\usetheme{GaoZhongYuanMath}
+
+\newcommand{\GYPracticeCover}{%
+  \begin{frame}[plain,noframenumbering]
+    \titlepage
+    \begin{GYCanvas}
+      \node[text=GYGreen,font=\small] at (80,83)
+        {\insertsubtitle\qquad\insertdate};
+    \end{GYCanvas}
+  \end{frame}
+}
+
+\addtobeamertemplate{footline}{}{%
+  \begin{GYCanvas}
+    \node[anchor=west,inner sep=0pt,text=black!65,font=\scriptsize]
+      at (8,86) {\insertframenumber/\inserttotalframenumber};
+  \end{GYCanvas}
+}
+
+\newcommand{\Answer}[1]{\par\vspace{0.35cm}\textbf{【答案】}#1}
+\newcommand{\Analysis}[1]{\par\vspace{0.18cm}\textbf{【详解】}#1}
+\newcommand{\Choices}[4]{%
+  \par\vspace{0.15cm}
+  \begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+    A. #1 & B. #2 \\[0.15cm]
+    C. #3 & D. #4
+  \end{tabular}
+}
+\newcommand{\Subquestion}[2]{\par\noindent （#1）#2}
+\newcommand{\Reveal}[1]{\only<2->{\normalsize #1}}

@@ -1,0 +1,47 @@
+% !TeX program = xelatex
+% 复制本文件到备课目录时，将 GYPracticeTemplatePath 改为版式文件所在目录。
+\documentclass[UTF8,10pt,aspectratio=169,fontset=none]{ctexbeamer}
+\newcommand{\GYPracticeTemplatePath}{./}
+\input{\GYPracticeTemplatePath 高中园习题课版式.tex}
+
+\title{课题名称}
+\subtitle{高一数学习题课}
+\date{}
+
+\begin{document}
+
+\GYPracticeCover
+
+\begin{frame}[t]{学习目标}
+  \begin{enumerate}
+    \item 【填写本课要辨认的条件或结构】
+    \item 【填写本课要练习的方法】
+  \end{enumerate}
+\end{frame}
+
+% 把原题出处和备课核验记录写在 TeX 注释里。
+\begin{frame}[t]
+  \frametitle{第1题}
+  {\large
+    【填写题干】（\quad）
+    \Choices{选项 A}{选项 B}{选项 C}{选项 D}
+  \par}
+  \Reveal{
+    \Answer{【填写正确选项】}
+    \Analysis{【填写关键依据】}
+  }
+\end{frame}
+
+\begin{frame}[t]
+  \frametitle{第2题}
+  {\large
+    【填写公共条件】
+    \Subquestion{1}{【填写第一问】}
+    \Subquestion{2}{【填写第二问】}
+  \par}
+  \Reveal{
+    \Analysis{【填写推导。演算较长时按小问分屏】}
+  }
+\end{frame}
+
+\end{document}

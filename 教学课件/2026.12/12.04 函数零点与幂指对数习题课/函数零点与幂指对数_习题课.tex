@@ -1,24 +1,12 @@
 % !TeX program = xelatex
-% 沿用仓库的「习题课模板」。第一屏用于希沃板书，下一屏揭示讲解。
-\documentclass[UTF8,10pt,aspectratio=169]{ctexbeamer}
-\usepackage{amsmath,amssymb}
-\usepackage{tikz}
-\usepackage{newtxtext,newtxmath}
-\usetheme{default}
-\usecolortheme{default}
-\usefonttheme{serif}
-\setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{footline}[frame number]
+% 第一屏用于希沃板书，下一屏揭示讲解。
+\documentclass[UTF8,10pt,aspectratio=169,fontset=none]{ctexbeamer}
+\newcommand{\GYPracticeTemplatePath}{../../习题课模板/高中园版/}
+\input{\GYPracticeTemplatePath 高中园习题课版式.tex}
 
-\newcommand{\LessonTitle}{函数零点与幂、指数、对数}
-\newcommand{\LessonSubtitle}{高一数学习题课}
-\newcommand{\LessonInfo}{2026年12月4日}
-\newcommand{\Source}[1]{{\small\color{black!68}#1}\par\vspace{0.27cm}}
-\newcommand{\Answer}[1]{\par\vspace{0.35cm}\textbf{【答案】}#1}
-\newcommand{\Analysis}[1]{\par\vspace{0.18cm}\textbf{【详解】}#1}
-\newcommand{\Choices}[4]{\par\vspace{0.15cm}\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}A. #1 & B. #2 \\[0.15cm] C. #3 & D. #4\end{tabular}}
-\newcommand{\Subquestion}[2]{\par\noindent （#1）#2}
-\newcommand{\Reveal}[1]{\only<2->{\normalsize #1}}
+\title{函数零点与幂、指数、对数}
+\subtitle{高一数学习题课}
+\date{2026年12月4日}
 \newcommand{\R}{\mathbb R}
 \hypersetup{pdftitle={函数零点与幂、指数、对数习题课}}
 
@@ -30,14 +18,10 @@
 
 \begin{document}
 
-\begin{frame}
-  \begin{center}
-    {\Large\bfseries \LessonTitle}\par\vspace{0.5cm}
-    {\large \LessonSubtitle}\par\vspace{0.4cm}
-    \LessonInfo
-  \end{center}
-  \vspace{0.4cm}
-  \textbf{学习目标}
+\GYPracticeCover
+
+\begin{frame}[t]{学习目标}
+  \large
   \begin{enumerate}
     \item 用连续性、单调性或图象交点判断零点个数。
     \item 运用幂与对数的性质完成运算，并检查定义域。
@@ -45,11 +29,11 @@
   \end{enumerate}
 \end{frame}
 
-\section{照片1：方程的根与函数的零点}
+\section{方程的根与函数的零点}
 
 % 零点的存在与唯一；连续、变号加单调；易将变号当作唯一性依据；基础；分别说明存在和唯一。
 \begin{frame}[t]
-  \Source{照片1 · 第1题}
+  \frametitle{零点 · 第1题}
   {\large
     讨论下列函数的零点个数。
     \Subquestion{1}{$f(x)=\mathrm e^{x-1}+4x-4$。}
@@ -64,7 +48,7 @@
 
 % 交点与方程根；作图后用已知交点横坐标、分段比较；易遗漏 x<1 的区域；中档；说明仅有一个交点。
 \begin{frame}[t]
-  \Source{照片1 · 第2题}
+  \frametitle{零点 · 第2题}
   {\large 用图象法判定方程 $\log_2 x=-(x-1)^2+2$ 的根的个数。\par}
   \vspace{0.75cm}
   \noindent
@@ -103,7 +87,7 @@
 
 % 区间变号与二次函数；代 a,b,c；易误认为 a,b,c 本身是零点；中档；给出三点符号及二次上界。
 \begin{frame}[t]
-  \Source{照片1 · 第5题}
+  \frametitle{零点 · 第5题}
   {\large
     若 $a<b<c$，则函数
     \[
@@ -122,7 +106,7 @@
 
 % 二次函数零点分布；按对称轴两侧检查端点；易把开区间端点计入；中档；给出充要条件和开区间。
 \begin{frame}[t]
-  \Source{照片1 · 第6题}
+  \frametitle{零点 · 第6题}
   {\large 若函数 $f(x)=x^2-2x+a$ 在区间 $(-2,0)$ 和 $(2,3)$ 内各有一个零点，求实数 $a$ 的取值范围。\par}
   \Reveal{
     \Answer{$(-3,0)$。}
@@ -135,11 +119,11 @@
   }
 \end{frame}
 
-\section{照片2：幂、指数与对数}
+\section{幂、指数与对数}
 
 % 幂函数的单调性；按定义域与正负指数分类；易将负底数直接套用正半轴结论；基础；逐组写理由。
 \begin{frame}[t]
-  \Source{照片2 · 第1题}
+  \frametitle{第1题 · 幂的大小}
   {\large
     比较下列各组中两个数的大小。
     \Subquestion{1}{$(-1.5)^3$，$(-1.4)^3$。}
@@ -155,7 +139,7 @@
 
 % 指数幂运算；转成整指数或合并同底幂；易把负指数当作负号；基础；说明取倒数或指数相加。
 \begin{frame}[t]
-  \Source{照片2 · 第2题（1）—（3）}
+  \frametitle{第2题（1）—（3）}
   {\large
     计算下列各式（式中字母都是正数）。
     \Subquestion{1}{$8^{-\frac23}$。}
@@ -170,7 +154,7 @@
 
 % 对数运算；换底、指数提出、连乘约分；易把不同底数的对数直接相减；基础；说明统一底数的步骤。
 \begin{frame}[t]
-  \Source{照片2 · 第2题（4）—（6）}
+  \frametitle{第2题（4）—（6）}
   {\large
     计算下列各式（式中字母都是正数）。
     \Subquestion{4}{$\log_2 20-\log_4 25$。}
@@ -187,7 +171,7 @@
 
 % 含字母的指数运算；统一指数形式并约分；易漏原分式 x≠y；中档；核对幂指数、系数与条件。
 \begin{frame}[t]
-  \Source{照片2 · 第2题（7）—（9）}
+  \frametitle{第2题（7）—（9）}
   {\large
     计算下列各式（式中字母都是正数）。
     \Subquestion{7}{$x\sqrt{2x}+\dfrac{x^2}{\sqrt x}$。}
@@ -207,7 +191,7 @@
 
 % 整体代换与平方差；约去和后求差；易把负指数当成减号；基础；保留倒数并正确化简。
 \begin{frame}[t]
-  \Source{照片2 · 第3题}
+  \frametitle{第3题 · 幂式求值}
   {\large 已知 $y^x=\sqrt3+1$，求 $\dfrac{y^{2x}-y^{-2x}}{y^x+y^{-x}}$ 的值。\par}
   \Reveal{
     \Answer{$\dfrac{\sqrt3+3}{2}$。}
@@ -222,7 +206,7 @@
 
 % 单调性定义；任取两点后有理化作差；易在 x_1=0 时误判分母；基础；说明分母严格为正。
 \begin{frame}[t]
-  \Source{照片2 · 第4题}
+  \frametitle{第4题 · 单调性}
   {\large 证明幂函数 $f(x)=\sqrt x$ 在区间 $[0,+\infty)$ 上是增函数。\par}
   \Reveal{
     \Analysis{任取 $0\le x_1<x_2$，则 $x_2>0$，因此
@@ -236,7 +220,7 @@
 
 % 复合式定义域；从根号内列条件；易将第二问指数和底数混淆；基础；保留等号并写出区间。
 \begin{frame}[t]
-  \Source{照片2 · 第5题（1）—（2）}
+  \frametitle{第5题（1）—（2）}
   {\large
     求下列函数的定义域。
     \Subquestion{1}{$y=\sqrt{3^{2x-1}-\dfrac19}$。}
@@ -251,7 +235,7 @@
 
 % 对数型定义域；同时检查真数和分母；易漏真数等于 1 的情形；中档；列出两条条件并求交。
 \begin{frame}[t]
-  \Source{照片2 · 第5题（3）—（4）}
+  \frametitle{第5题（3）—（4）}
   {\large
     求下列函数的定义域。
     \Subquestion{3}{$y=\lg(2018^x-1)$。}
@@ -266,7 +250,7 @@
 
 % 指对互化与换底；将 1/a、1/b 写成同底对数；易漏 m≠1；中档；推出并回验 m。
 \begin{frame}[t]
-  \Source{照片2 · 第6题}
+  \frametitle{第6题 · 指数与对数}
   {\large 已知 $2^a=5^b=m$，$\dfrac1a+\dfrac1b=2$，求 $m$ 的值。\par}
   \Reveal{
     \Answer{$m=\sqrt{10}$。}
@@ -280,7 +264,7 @@
 
 % 指数型函数的定点；令指数为零；易直接令 x=0；基础；给出坐标并检验与 a 无关。
 \begin{frame}[t]
-  \Source{照片2 · 第7题}
+  \frametitle{第7题 · 函数定点}
   {\large 已知函数 $f(x)=2-a^{2x+1}$（$a>0$ 且 $a\ne1$）的图象恒过定点 $A$，求点 $A$ 的坐标。\par}
   \Reveal{
     \Answer{$A\bigl(-\frac12,1\bigr)$。}
@@ -291,7 +275,7 @@
 
 % 同底指数的比较；比较三个指数并用 4 作中间量；易读错嵌套指数；基础；写出 4^x>4>x²>x。
 \begin{frame}[t]
-  \Source{照片2 · 第8题}
+  \frametitle{第8题 · 指数式比较}
   {\large 若 $x\in(1,2)$，$y_1=3^{4^x}$，$y_2=3^{x^2}$，$y_3=3^x$，试比较 $y_1$，$y_2$，$y_3$ 的大小。\par}
   \Reveal{
     \Answer{$y_1>y_2>y_3$。}
@@ -299,11 +283,11 @@
   }
 \end{frame}
 
-\section{照片3：函数综合}
+\section{函数综合}
 
 % 韦达定理；根和确定参数再检验根积；易只满足一个关系；基础；回代分解验证。
 \begin{frame}[t]
-  \Source{照片3 · 第4题（1）}
+  \frametitle{综合 · 第4题（1）}
   {\large
     已知函数 $f(x)=x^2-(k-2)x+k^2+3k+5$ 有两个零点。
     \Subquestion{1}{若函数的两个零点是 $-1$ 和 $-3$，求 $k$ 的值。}
@@ -317,7 +301,7 @@
 
 % 二次函数的零点与参数值域；先判别式再用韦达换元；易把重根端点纳入；中档；说明参数区间与目标函数值域。
 \begin{frame}[t]
-  \Source{照片3 · 第4题（2）}
+  \frametitle{综合 · 第4题（2）}
   {\large
     已知函数 $f(x)=x^2-(k-2)x+k^2+3k+5$ 有两个零点。
     \Subquestion{2}{若函数的两个零点是 $\alpha$ 和 $\beta$，求 $\alpha^2+\beta^2$ 的取值范围。}
@@ -335,7 +319,7 @@
 
 % 偶函数与对数等式；求差并验证恒等为零；易漏对数拆项符号；中档；用任意 x 的等式验证偶性。
 \begin{frame}[t]
-  \Source{照片3 · 第5题（1）}
+  \frametitle{综合 · 第5题（1）}
   {\large
     已知 $f(x)=\log_3(3^x+1)+\dfrac12kx$（$x\in\R$）是偶函数。
     \Subquestion{1}{求 $k$ 的值。}
@@ -352,7 +336,7 @@
 
 % 图象交点与值域；消去直线的 x 项；易把对数值域下端点 0 纳入；中档；说明全体正值均可取到。
 \begin{frame}[t]
-  \Source{照片3 · 第5题（2）}
+  \frametitle{综合 · 第5题（2）}
   {\large
     已知 $f(x)=\log_3(3^x+1)+\dfrac12kx$（$x\in\R$）是偶函数。
     \Subquestion{2}{若函数 $y=f(x)$ 的图象与直线 $y=\dfrac12x+a$ 有公共点，求 $a$ 的取值范围。}
@@ -370,7 +354,7 @@
 
 % 指数与对数互逆；代入验证新根；易把 x_0 当成第二个方程的根；中档；验证真数与方程两端。
 \begin{frame}[t]
-  \Source{照片3 · 素养培优练（1）}
+  \frametitle{综合 · 培优题（1）}
   {\large
     已知函数 $f(x)=2^x$，$g(x)=\log_2 x$。
     \Subquestion{1}{若 $x_0$ 是方程 $f(x)=\dfrac32-x$ 的根，证明 $2^{x_0}$ 是方程 $g(x)=\dfrac32-x$ 的根。}
@@ -386,7 +370,7 @@
 
 % 平移与逆函数；平移后构造对应根；易漏恢复两次平移或默认唯一；较难；写出对应关系、唯一性与和。
 \begin{frame}[t]
-  \Source{照片3 · 素养培优练（2）}
+  \frametitle{综合 · 培优题（2）}
   {\large
     已知函数 $f(x)=2^x$，$g(x)=\log_2 x$。
     \Subquestion{2}{设方程 $f(x-1)=\dfrac52-x$，$g(x-1)=\dfrac52-x$ 的根分别是 $x_1$，$x_2$，求 $x_1+x_2$ 的值。}
