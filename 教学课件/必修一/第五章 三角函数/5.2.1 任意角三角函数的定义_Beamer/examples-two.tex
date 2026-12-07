@@ -1,0 +1,180 @@
+% 原 PPT 第 17 张
+\begin{frame}[t]{正弦线}
+  设角 $\alpha$ 的终边与单位圆交于 $P(x,y)$，$D=(x,0)$ 是 $P$ 在 $x$ 轴上的垂足。
+
+  \medskip
+  \begin{GYDefinition}
+    \GYEmph{有向线段 $DP$}\quad 从 $D$ 指向 $P$。向上取正，向下取负，长度为零时取 $0$。
+    它的带符号长度为 $DP=y=\sin\alpha$。
+  \end{GYDefinition}
+
+  \medskip
+  {\centering
+  \includegraphics[width=59mm]{assets/directed-segments-ab.png}\hspace{4mm}%
+  \includegraphics[width=59mm]{assets/directed-segments-cd.png}\par}
+\end{frame}
+
+% 原 PPT 第 18 张
+\begin{frame}[t]{余弦线}
+  设角 $\alpha$ 的终边与单位圆交于 $P(x,y)$，$D=(x,0)$。
+
+  \medskip
+  \begin{GYDefinition}
+    \GYEmph{有向线段 $OD$}\quad 从 $O$ 指向 $D$。向右取正，向左取负，长度为零时取 $0$。
+    它的带符号长度为 $OD=x=\cos\alpha$。
+  \end{GYDefinition}
+
+  \medskip
+  {\centering
+  \includegraphics[width=59mm]{assets/directed-segments-ab.png}\hspace{4mm}%
+  \includegraphics[width=59mm]{assets/directed-segments-cd.png}\par}
+\end{frame}
+
+% 原 PPT 第 19 张
+\begin{frame}[t]{有向线段}
+  \begin{GYDefinition}
+    $DP$ 是角 $\alpha$ 的\GYEmph{正弦线}，$OD$ 是角 $\alpha$ 的\GYEmph{余弦线}。\par
+    有向线段的方向决定三角函数值的正负，长度等于三角函数值的绝对值。
+  \end{GYDefinition}
+
+  \medskip
+  {\centering
+  \includegraphics[width=59mm]{assets/directed-segments-ab.png}\hspace{4mm}%
+  \includegraphics[width=59mm]{assets/directed-segments-cd.png}\par}
+
+  \medskip
+  \begin{overlayarea}{\linewidth}{8mm}
+    \only<2->{\GYEmph{思考}\quad 如何用有向线段表示角 $\alpha$ 的正切？}
+  \end{overlayarea}
+\end{frame}
+
+% 原 PPT 第 20 张
+\begin{frame}[t]{正切线}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{98mm}
+      过点 $A(1,0)$ 作单位圆的切线 $x=1$。若 $\cos\alpha\ne 0$，直线 $OP$ 与这条切线交于 $T$。
+
+      \medskip
+      \begin{overlayarea}{\linewidth}{40mm}
+        \only<2->{%
+          直线 $OP$ 的斜率为 $y/x$，又因 $OA=1$，所以带符号长度
+          \[
+            AT=\frac{y}{x}=\tan\alpha.
+          \]
+          从 $A$ 到 $T$ 的有向线段称为角 $\alpha$ 的\GYEmph{正切线}。当 $T=A$ 时，$AT=0$。
+        }
+      \end{overlayarea}
+    \end{column}
+    \begin{column}{40mm}
+      \centering
+      \includegraphics[width=38mm]{assets/tangent-line.png}
+    \end{column}
+  \end{columns}
+
+  \begin{overlayarea}{\linewidth}{8mm}
+    \only<3->{正弦线、余弦线、正切线统称为\GYEmph{三角函数线}。}
+  \end{overlayarea}
+\end{frame}
+
+% 原 PPT 第 21 张
+\begin{frame}[t]{例题讲解}
+  \textbf{典例 2（1）}\quad 已知点 $P(\sin\theta,\sin\theta\cos\theta)$ 位于第二象限，那么角 $\theta$ 所在的象限是\quad（\qquad）
+
+  \medskip
+  \begin{tabular}{@{}p{59mm}p{59mm}@{}}
+    A. 第一象限 & B. 第二象限 \\
+    C. 第三象限 & D. 第四象限
+  \end{tabular}
+
+  \medskip
+  \begin{overlayarea}{\linewidth}{34mm}
+    \only<2->{%
+      \GYEmph{解析}\quad 由点 $P$ 在第二象限可得
+      \[
+        \sin\theta<0,\qquad \sin\theta\cos\theta>0.
+      \]
+      所以 $\cos\theta<0$，角 $\theta$ 是第三象限角。\quad\GYEmph{选 C}
+    }
+  \end{overlayarea}
+\end{frame}
+
+% 原 PPT 第 22 张
+\begin{frame}[t]{例题讲解}
+  \textbf{典例 2（2）}\quad 判断下列各式的符号。
+
+  \smallskip
+  \begin{tabular}{@{}l@{}}
+    （i） $\sin 2020^\circ\cos 2021^\circ\tan 2022^\circ$；\\
+    （ii） $\tan 191^\circ-\cos 191^\circ$；\\
+    （iii） $\sin 2\cos 3\tan 4$。
+  \end{tabular}
+
+  \medskip
+  \begin{overlayarea}{\linewidth}{36mm}
+    \only<2->{\small
+      （i） 三个角分别与 $220^\circ,221^\circ,222^\circ$ 同终边，都在第三象限。
+      三因子依次为负、负、正，故原式为\GYEmph{正}。\par\smallskip
+      （ii） $191^\circ$ 是第三象限角，$\tan 191^\circ>0$，$\cos 191^\circ<0$，故原式为\GYEmph{正}。\par\smallskip
+      （iii） $\frac{\pi}{2}<2<3<\pi<4<\frac{3\pi}{2}$。$2,3,4$ 分别是第二、第二、第三象限角，
+      三因子依次为正、负、正，故原式为\GYEmph{负}。
+    }
+  \end{overlayarea}
+\end{frame}
+
+% 原 PPT 第 23 张
+\begin{frame}[t]{练习巩固}
+  \textbf{1.}\quad 若三角形的两内角 $\alpha,\beta$ 满足 $\sin\alpha\cdot\cos\beta<0$，则此三角形必为\quad（\qquad）
+
+  \medskip
+  \begin{tabular}{@{}p{59mm}p{68mm}@{}}
+    A. 锐角三角形 & B. 钝角三角形 \\
+    C. 直角三角形 & D. 以上三种情况都有可能
+  \end{tabular}
+
+  \medskip
+  \begin{overlayarea}{\linewidth}{34mm}
+    \only<2->{%
+      \GYEmph{解析}\quad 因为 $0<\alpha<\pi$，所以 $\sin\alpha>0$。\par\smallskip
+      由 $\sin\alpha\cdot\cos\beta<0$ 得 $\cos\beta<0$。又 $0<\beta<\pi$，
+      所以 $\beta$ 为钝角。\quad\GYEmph{选 B}
+    }
+  \end{overlayarea}
+\end{frame}
+
+% 原 PPT 第 24 张
+\begin{frame}[t]{练习巩固}
+  \textbf{2.}\quad 若扇形的圆心角为 $\theta$，面积为 $1\,\mathrm{m}^2$，半径为 $1\,\mathrm{m}$，则
+  \[
+    \frac{\sin\theta}{|\sin\theta|}+\frac{|\cos\theta|}{\cos\theta}
+    +\frac{2\tan\theta}{|\tan\theta|}=\qquad\text{（\qquad）}
+  \]
+
+  \begin{tabular}{@{}p{28mm}p{28mm}p{28mm}p{28mm}@{}}
+    A. $0$ & B. $-1$ & C. $4$ & D. $-2$
+  \end{tabular}
+
+  \medskip
+  \begin{overlayarea}{\linewidth}{30mm}
+    \only<2->{%
+      \GYEmph{解析}\quad 由 $S=\frac12 r^2\theta$ 得 $\theta=2\,\mathrm{rad}$。
+      因为 $\frac{\pi}{2}<2<\pi$，所以 $\sin\theta>0$、$\cos\theta<0$、$\tan\theta<0$。\par\smallskip
+      原式为 $1-1-2=-2$。\quad\GYEmph{选 D}
+    }
+  \end{overlayarea}
+\end{frame}
+
+% 原 PPT 第 25 张
+\begin{frame}[t]{练习巩固}
+  \textbf{3.}\quad $\tan 4\cos 2\sin\!\left(-\frac{23\pi}{4}\right)$ 的符号为\underline{\hspace{14mm}}（填“正”或“负”）。
+
+  \medskip
+  \begin{overlayarea}{\linewidth}{41mm}
+    \only<2->{%
+      \GYEmph{解析}\quad 因为 $\frac{\pi}{2}<2<\pi<4<\frac{3\pi}{2}$，
+      所以 $\tan 4>0$，$\cos 2<0$。\par\smallskip
+      $-\frac{23\pi}{4}=-6\pi+\frac{\pi}{4}$，与 $\frac{\pi}{4}$ 同终边，
+      所以 $\sin\!\left(-\frac{23\pi}{4}\right)>0$。\par\smallskip
+      故原式的符号为\GYEmph{负}。
+    }
+  \end{overlayarea}
+\end{frame}

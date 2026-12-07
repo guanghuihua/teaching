@@ -1,0 +1,137 @@
+% 原 PPT 第 1–7 张。
+\title{5.2.1\quad 任意角三角函数的定义\\[1mm]第一课时}
+\GYCover
+
+\begin{frame}[t]{复习引入}
+  在初中，我们是如何定义锐角三角函数的？
+  \medskip
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.65\textwidth}
+      % 原第 2 次点击只显示框。用等高浅色区域保留这次停顿。
+      \begin{overlayarea}{\linewidth}{45mm}
+        \only<1-2>{\setbeamercolor{review box}{fg=black,bg=white}}
+        \only<3->{\setbeamercolor{review box}{fg=black,bg=GYDefinitionGreen}}
+        \begin{beamercolorbox}[wd=\linewidth,sep=2.5mm]{review box}
+          \renewcommand{\arraystretch}{1.2}
+          \begin{tabular}{@{}p{29mm}@{}l@{}}
+            \rule[-4mm]{0pt}{12mm}\only<4->{正弦函数}
+            & \only<5->{$\displaystyle\sin\alpha=\frac{\text{对边}}{\text{斜边}}=\frac{b}{c}$}\\
+            \rule[-4mm]{0pt}{12mm}\only<6->{余弦函数}
+            & \only<7->{$\displaystyle\cos\alpha=\frac{\text{邻边}}{\text{斜边}}=\frac{a}{c}$}\\
+            \rule[-4mm]{0pt}{12mm}\only<8->{正切函数}
+            & \only<9->{$\displaystyle\tan\alpha=\frac{\text{对边}}{\text{邻边}}=\frac{b}{a}$}
+          \end{tabular}
+        \end{beamercolorbox}
+      \end{overlayarea}
+    \end{column}
+    \begin{column}{.31\textwidth}
+      \centering
+      \GYReviewTriangle\par\medskip
+      \only<2->{$a^2+b^2=c^2$}
+    \end{column}
+  \end{columns}
+  \medskip
+  \only<10->{\GYEmph{思考}\quad 任意角的三角函数应该如何定义？}
+\end{frame}
+
+\begin{frame}[t]{新知探索}
+  \GYActivity{探究 1}\quad 以单位圆的圆心 $O$ 为原点，取 $A(1,0)$。
+  以射线 $OA$ 为始边作角 $\alpha$，终边与单位圆交于 $P(x,y)$。
+  \medskip
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.32\textwidth}
+      \centering\includegraphics[width=42mm]{unit-circle.png}
+    \end{column}
+    \begin{column}{.65\textwidth}
+      （1）当 $\alpha=\frac{\pi}{6}$ 时，点 $P$ 的坐标是什么？\par\medskip
+      （2）当 $\alpha=\frac{\pi}{2}$ 或 $\alpha=\frac{2\pi}{3}$ 时，点 $P$ 的坐标分别是什么？\par\medskip
+      （3）给定任意实数 $\alpha$，点 $P$ 是否唯一确定？
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{新知探索}
+  \GYActivity{探究 1}\quad 以射线 $OA$ 为始边作角 $\alpha$，
+  记终边与单位圆的交点为 $P$。下面考察三个角对应的坐标。
+  \medskip
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.37\textwidth}
+      \centering\GYRadiusCoordinates
+    \end{column}
+    \begin{column}{.60\textwidth}
+      （1）当 $\alpha=\frac{\pi}{6}$ 时，点 $P$ 的坐标是什么？
+      \begin{overlayarea}{\linewidth}{15mm}
+        \only<3->{由 $30^\circ$ 直角三角形的边比和勾股定理，得
+          $P\bigl(\frac{\sqrt3}{2},\frac12\bigr)$。}
+      \end{overlayarea}
+      （2）当 $\alpha=\frac{\pi}{2}$ 或 $\alpha=\frac{2\pi}{3}$ 时，点 $P$ 的坐标分别是什么？
+      \begin{overlayarea}{\linewidth}{18mm}
+        \only<5->{$\alpha=\frac{\pi}{2}$ 时，$P(0,1)$。\\[2mm]
+          $\alpha=\frac{2\pi}{3}$ 时，$P\bigl(-\frac12,\frac{\sqrt3}{2}\bigr)$。}
+      \end{overlayarea}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{新知探索}
+  \GYActivity{探究 1}\quad 以射线 $OA$ 为始边作角 $\alpha$。正角逆时针旋转，
+  负角顺时针旋转，零角的终边与始边重合。
+  \medskip
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.32\textwidth}
+      \centering\includegraphics[width=42mm]{unit-circle.png}
+    \end{column}
+    \begin{column}{.65\textwidth}
+      （3）给定任意实数 $\alpha$，点 $P$ 是否唯一确定？
+      \begin{overlayarea}{\linewidth}{27mm}
+        \medskip
+        \only<2->{给定 $\alpha$，终边唯一确定；从圆心出发的终边与单位圆恰有一个交点。}\par\medskip
+        \only<3->{所以交点的横坐标 $x$、纵坐标 $y$ 都是 $\alpha$ 的函数。}
+      \end{overlayarea}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{三角函数定义}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.68\textwidth}
+      设 $\alpha\in\mathbb R$，它的终边与单位圆相交于 $P(x,y)$。
+      每个 $\alpha$ 都唯一确定一对坐标 $(x,y)$。
+      \medskip
+
+      \begin{GYDefinition}
+        \begin{tabular}{@{}l@{\qquad}l@{}}
+          纵坐标 & $\sin\alpha=y$（正弦）\\[2mm]
+          横坐标 & $\cos\alpha=x$（余弦）\\[2mm]
+          纵、横坐标之比 & $\displaystyle\tan\alpha=\frac{y}{x}\quad(x\ne0)$（正切）
+        \end{tabular}
+      \end{GYDefinition}
+    \end{column}
+    \begin{column}{.30\textwidth}
+      \centering\includegraphics[width=40mm]{unit-circle.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{定义域与比值}
+  正弦函数、余弦函数和正切函数统称为三角函数。
+  \medskip
+
+  \begin{GYDefinition}
+    $\displaystyle y=\sin x,\quad y=\cos x,\qquad x\in\mathbb R$\\[1mm]
+    $\displaystyle y=\tan x,\qquad x\in\mathbb R,\quad x\ne\frac{\pi}{2}+k\pi\ (k\in\mathbb Z)$
+  \end{GYDefinition}
+  \medskip
+
+  若 $P(x,y)$ 是终边上任一点（异于原点），令 $r=OP=\sqrt{x^2+y^2}$。
+  同一终边上的单位圆交点为 $\bigl(\frac{x}{r},\frac{y}{r}\bigr)$，所以
+  \[
+    \sin\alpha=\frac{y}{r},\qquad \cos\alpha=\frac{x}{r},\qquad
+    \tan\alpha=\frac{y}{x}\quad(x\ne0).
+  \]
+  当 $0<\alpha<\frac{\pi}{2}$ 时，这三个比值与初中的锐角定义一致。
+\end{frame}

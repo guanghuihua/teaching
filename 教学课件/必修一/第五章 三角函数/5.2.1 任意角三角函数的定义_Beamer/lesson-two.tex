@@ -1,0 +1,64 @@
+% 原 PPT 第 14–16 张。
+\title{5.2.1\quad 任意角三角函数的定义\\[1mm]第二课时}
+\GYCover
+
+\begin{frame}[t]{符号与定义域}
+  \GYActivity{探究 2}\quad 根据三角函数的定义，先填写弧度制下的定义域，
+  再判断各象限中三角函数值的正负。
+  \medskip
+
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.49\textwidth}
+      \small\centering
+      \setlength{\tabcolsep}{2mm}
+      \renewcommand{\arraystretch}{1.35}
+      \begin{tabular}{|c|>{\centering\arraybackslash}m{44mm}|}
+        \hline
+        \rowcolor{GYActivityBlue}
+        \textcolor{white}{函数} & \textcolor{white}{定义域}\\
+        \hline
+        $\sin x$ & \only<2->{$\mathbb R$}\\
+        \hline
+        $\cos x$ & \only<2->{$\mathbb R$}\\
+        \hline
+        $\tan x$ & \rule[-1.3ex]{0pt}{4ex}
+          \only<2->{$x\ne\frac{\pi}{2}+k\pi\ (k\in\mathbb Z)$}\\
+        \hline
+      \end{tabular}
+    \end{column}
+    \begin{column}{.50\textwidth}
+      \centering
+      \GYSignChart{\sin x}{+}{\only<3->{+}}{\only<3->{-}}{\only<3->{-}}%
+      \GYSignChart{\cos x}{\only<4->{+}}{\only<4->{-}}{\only<4->{-}}{\only<4->{+}}%
+      \GYSignChart{\tan x}{\only<5->{+}}{\only<5->{-}}{\only<5->{+}}{\only<5->{-}}
+    \end{column}
+  \end{columns}
+  \medskip
+
+  \begin{overlayarea}{\linewidth}{15mm}
+    \only<6->{\GYEmph{口诀}\quad 一全正，二正弦，三正切，四余弦。\\[1mm]
+      也可记作“全 STC”，按第一到第四象限依次记各象限中取正值的函数。}
+  \end{overlayarea}
+\end{frame}
+
+\begin{frame}[t]{例题讲解}
+  \textbf{例 3}\quad 设 $\sin\theta<0$ 且 $\tan\theta>0$，试确定 $\theta$ 是第几象限的角。
+  \medskip
+
+  % 每行占预设高度，前一次出现的文字不会随翻页移动。
+  \begin{overlayarea}{\linewidth}{8mm}
+    \only<2->{\GYEmph{解}\quad 因为 $\sin\theta<0$，所以终边上的单位圆交点在 $x$ 轴下方。}
+  \end{overlayarea}
+  \begin{overlayarea}{\linewidth}{8mm}
+    \only<3->{所以 $\theta$ 是第三或第四象限角，或终边在 $y$ 轴负半轴上。}
+  \end{overlayarea}
+  \begin{overlayarea}{\linewidth}{8mm}
+    \only<4->{因为 $\tan\theta>0$，所以单位圆交点的横、纵坐标同号且均非零。}
+  \end{overlayarea}
+  \begin{overlayarea}{\linewidth}{8mm}
+    \only<5->{所以 $\theta$ 是第一或第三象限角。}
+  \end{overlayarea}
+  \begin{overlayarea}{\linewidth}{8mm}
+    \only<6->{两项限制同时成立时，$\theta$ 是\GYEmph{第三象限角}。}
+  \end{overlayarea}
+\end{frame}

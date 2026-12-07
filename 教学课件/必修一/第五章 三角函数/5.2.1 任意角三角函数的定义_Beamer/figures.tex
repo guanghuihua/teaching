@@ -1,0 +1,83 @@
+% 可选配图命令。主文件的导言区加载 tikz 后 \input 本文件。
+\usetikzlibrary{arrows.meta,angles,quotes}
+\definecolor{GYFigGreen}{HTML}{19703F}
+\definecolor{GYFigBlue}{HTML}{18589A}
+\definecolor{GYFigRed}{HTML}{AE382A}
+
+% 第 2 张：以 B 为锐角顶点，BC、CA、BA 分别为邻边、对边、斜边。
+\newcommand{\GYReviewTriangle}{%
+  \begin{tikzpicture}[scale=.95,line join=round]
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (3,0);
+    \coordinate (A) at (3,2.25);
+    \draw[semithick] (B) node[below left] {$B$}
+      -- node[below=4pt] {$a$} (C) node[below right] {$C$}
+      -- node[right=4pt] {$b$} (A) node[above] {$A$}
+      -- node[above left=2pt] {$c$} cycle;
+    \draw (2.78,0) -- (2.78,.22) -- (3,.22);
+    \pic[draw=GYFigGreen,text=GYFigGreen,"$\alpha$",angle radius=7mm,
+      angle eccentricity=1.45] {angle=C--B--A};
+  \end{tikzpicture}%
+}
+
+% 第 4 张：第 1 页仅有 30 度射线；第 2、4、6、7 页露出对应图形。
+% 右栏文字可按原稿分别在第 3 页和第 5 页揭示。
+\newcommand{\GYRadiusCoordinates}{%
+  \begin{tikzpicture}[scale=1.56,>=Latex,line cap=round,line join=round]
+    \path[use as bounding box] (-1.46,-1.35) rectangle (1.60,1.47);
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (1,0);
+    \coordinate (P) at (30:1);
+    \coordinate (Q) at (0,1);
+    \coordinate (R) at (120:1);
+    \coordinate (D) at ({sqrt(3)/2},0);
+    \coordinate (E) at (-.5,0);
+    \draw[black!70,semithick] (O) circle[radius=1];
+    \draw[->] (-1.29,0) -- (1.34,0) node[right] {$x$};
+    \draw[->] (0,-1.24) -- (0,1.34) node[above] {$y$};
+    \node[below right] at (O) {$O$};
+    \node[below right] at (A) {$A$};
+    \draw[GYFigGreen,thick] (O) -- (P);
+    \draw[GYFigGreen,densely dashed] (P) -- (D);
+    \draw[GYFigGreen,->] (.44,0) arc[start angle=0,end angle=30,radius=.44];
+    \fill[GYFigGreen] (P) circle[radius=.9pt];
+    \node[above right,text=GYFigGreen,inner sep=2pt] at (P) {$P$};
+    \node[text=GYFigGreen] at (.60,.145) {\scriptsize$\frac{\pi}{6}$};
+    \only<2->{%
+      \node[GYFigGreen,above=1pt] at (.46,.285) {\scriptsize$1$};
+      \node[GYFigGreen,right=1pt] at (.86,.25) {\scriptsize$\frac12$};
+      \node[GYFigGreen,below=2pt] at (.49,0) {\scriptsize$\frac{\sqrt3}{2}$};
+    }
+    \only<4->{%
+      \draw[GYFigRed,very thick] (O) -- (Q);
+      \fill[GYFigRed] (Q) circle[radius=.9pt];
+      \node[above right,text=GYFigRed,inner sep=2pt] at (Q) {$\frac{\pi}{2}$};
+    }
+    \only<6->{%
+      \draw[GYFigBlue,very thick] (O) -- (R);
+      \draw[GYFigBlue,densely dashed] (R) -- (E);
+      \fill[GYFigBlue] (R) circle[radius=.9pt];
+      \node[above left,text=GYFigBlue,inner sep=2pt] at (R) {$\frac{2\pi}{3}$};
+    }
+    \only<7->{%
+      \node[GYFigBlue,left=1pt] at (-.50,.43) {\scriptsize$\frac{\sqrt3}{2}$};
+      \node[GYFigBlue,right=1pt] at (-.28,.49) {\scriptsize$1$};
+      \node[GYFigBlue,below=2pt] at (-.35,0) {\scriptsize$-\frac12$};
+    }
+  \end{tikzpicture}%
+}
+
+% 第 15 张：参数为函数名、第一到第四象限的符号。每个符号均可单独覆盖。
+\newcommand{\GYSignChart}[5]{%
+  \begin{tikzpicture}[x=8mm,y=7mm,>=Latex]
+    \path[use as bounding box] (-1.30,-1.64) rectangle (1.45,1.28);
+    \draw[->,semithick] (-1.17,0) -- (1.08,0) node[right,inner sep=.6pt] {\footnotesize$x$};
+    \draw[->,semithick] (0,-1.04) -- (0,1.03) node[right] {\footnotesize$y$};
+    \node[below left,inner sep=1pt] at (0,0) {\scriptsize$O$};
+    \node at (.67,.64) {$(\makebox[.85em][c]{$#2$})$};
+    \node at (-.67,.64) {$(\makebox[.85em][c]{$#3$})$};
+    \node at (-.67,-.64) {$(\makebox[.85em][c]{$#4$})$};
+    \node at (.67,-.64) {$(\makebox[.85em][c]{$#5$})$};
+    \node at (0,-1.41) {$#1$};
+  \end{tikzpicture}%
+}
