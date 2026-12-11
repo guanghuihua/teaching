@@ -1,9 +1,48 @@
-% Needham, Visual Complex Analysis, 25th anniversary ed., §2.4.2 (pp. 89–90), §2.4.3.
-% 复指数作为平面映射的组织取自原书。图形为课堂重绘，练习为教学改编。
-\LessonCover{复指数续讲}{一整条竖直线会变成什么？}
+% Tristan Needham, Visual Complex Analysis, 25th anniversary ed., 2023.
+% Ch. 2 §2.1, pp. 61–62, Fig. 2.1: draw the input and image in two complex planes.
+% Ch. 1 §1.2.1, pp. 11–12, Fig. 1.7(a): angle on the unit circle and radial scaling.
+% Ch. 2 §2.4.1–2.4.3, pp. 88–93: use Fig. 2.19's geometric viewpoint.
+% We define the complex exponential geometrically and check its familiar laws.
+% The book's power-series and limit arguments are beyond this lesson.
 
-% 0–3 分钟：先口答第 2 页，再让全班在纸上写第 3 页的判断和理由。
-% 两处均能说明理由时可略过第 4 页，把时间给第 9 页的逆向论证。
+% 1. 0:00–0:20
+\LessonCover{复指数续讲}{从一个点的方向与距离，到整条直线的像}
+
+% 2. 0:20–1:00
+\begin{frame}[t]{同一条直线，换一个函数}
+  输入仍取 \(z=1+\mathrm{i}y\)，其中 \(y\in\mathbb R\)。
+  \par\smallskip
+  {\centering
+    \begin{tikzpicture}[x=6.8mm,y=6.8mm,font=\small]
+      \draw[gray,-latex] (-1.30,0)--(2.45,0) node[right] {\(x\)};
+      \draw[gray,-latex] (0,-2.65)--(0,2.77) node[above] {\(y\)};
+      \draw[blue!72!black,line width=1.15pt] (1,-2.55)--(1,2.64)
+        node[above right,inner sep=2pt] {\(x=1\)};
+      \node[below left] at (0,0) {\(0\)};
+      \fill[blue!72!black] (1,1) circle[radius=1.65pt]
+        node[right,inner sep=2.5pt] {\(1+\mathrm{i}\)};
+      \node at (.45,-2.98) {输入平面};
+
+      \node[align=center] at (5.35,.42) {先前的平方映射\\[1pt]\(\longrightarrow\)};
+
+      \begin{scope}[shift={(10.0,0)}]
+        \draw[gray,-latex] (-2.46,0)--(1.95,0) node[right] {\(u\)};
+        \draw[gray,-latex] (0,-2.65)--(0,2.77) node[above] {\(v\)};
+        \draw[campusgreen,line width=1.15pt,domain=-2.55:2.65,samples=31]
+          plot ({1-\x*\x/4},{\x});
+        \fill[campusgreen] (0,2) circle[radius=1.65pt]
+          node[right,inner sep=2.5pt] {\(2\mathrm{i}\)};
+        \node[below left] at (0,0) {\(0\)};
+        \node at (0,-2.98) {输出平面};
+      \end{scope}
+    \end{tikzpicture}\par}
+  \smallskip
+  平方时 \(w=(1+\mathrm{i}y)^2=1-y^2+2\mathrm{i}y\)，像是抛物线。
+  \par\smallskip
+  换成 \(w=\mathrm{e}^z\)，同一条直线的像是什么？
+\end{frame}
+
+% 3. 1:00–1:50
 \begin{campuspractice}{单位圆上的四分之一圈}
   从正实轴逆时针转 \(\pi/2\) 弧度，单位圆上到达哪个复数？
   \[
@@ -11,155 +50,568 @@
   \]
 \end{campuspractice}
 
+% 4. 1:50–3:00
 \begin{campuspractice}{先判断输出的距离}
-  \(w=\mathrm{e}^{\,1+\mathrm{i}\pi/2}\) 在输出平面上离原点多远？
+  \(w=\mathrm{e}^{\,1+\mathrm{i}\pi/2}\) 在\textbf{输出平面}上离原点多远？
+  \par\medskip
   写出判断依据。
 \end{campuspractice}
 
-% 3–10 分钟：补单位圆和角相加，同一符号延续本课。
-\begin{frame}[t]{单位圆上的点怎样相乘}
-  \begin{columns}[T,onlytextwidth]
-    \column{.56\textwidth}
-    \[
-      C(\theta)=\cos\theta+\mathrm{i}\sin\theta
-    \]
-    这个点的模是 \(1\)，方向角是 \(\theta\)。
+% 5. 3:00–5:00
+\begin{frame}[t]{单位圆给每个角一个方向}
+  \begin{columns}[c,onlytextwidth]
+    \column{.51\textwidth}
+    \textbf{先在单位圆上标出角 \(\theta\) 的终边}
     \par\medskip
-    乘 \(C(\theta)\) 的几何效果是绕原点转 \(\theta\)。
-    \par\bigskip
-    先后旋转 \(\alpha,\beta\)，合起来转 \(\alpha+\beta\)。
+    终边与单位圆的交点坐标为
     \[
-      C(\alpha)C(\beta)=C(\alpha+\beta).
+      (\cos\theta,\sin\theta).
     \]
-    \column{.40\textwidth}
+    它对应的复数记为
+    \[
+      C(\theta)=\cos\theta+\mathrm{i}\sin\theta.
+    \]
+    因为 \(\cos^2\theta+\sin^2\theta=1\)，
+    \[
+      \lvert C(\theta)\rvert=1.
+    \]
+
+    \column{.46\textwidth}
     \centering
-    \begin{tikzpicture}[x=19mm,y=19mm,font=\small]
-      \draw[gray,-latex] (-1.19,0)--(1.19,0) node[right] {\(\operatorname{Re}\)};
-      \draw[gray,-latex] (0,-1.17)--(0,1.18) node[above] {\(\operatorname{Im}\)};
-      \draw[gray!50] (0,0) circle[radius=1];
-      \draw[campusgreen,line width=1.2pt,-latex] (0,0)--(38:1);
-      \draw[campusgreen,-latex] (.40,0) arc[start angle=0,end angle=38,radius=.40];
-      \node[campusgreen] at (.57,.16) {\(\theta\)};
-      \node[campusgreen,above right,inner sep=1pt] at (38:1) {\(C(\theta)\)};
-      \node[below right,inner sep=1pt] at (1,0) {\(1\)};
+    \begin{tikzpicture}[x=17mm,y=17mm,font=\small]
+      \draw[gray!60] (0,0) circle[radius=1];
+      \draw[gray,-latex] (-1.15,0)--(1.37,0) node[right] {\(\operatorname{Re}\)};
+      \draw[gray,-latex] (0,-1.11)--(0,1.22) node[above] {\(\operatorname{Im}\)};
+      \coordinate (p) at (41:1);
+      \coordinate (origin) at (0,0);
+      \draw[densely dashed,gray!80] (p)--(p |- origin);
+      \draw[densely dashed,gray!80] (p)--(p -| origin);
+      \draw[campusgreen,line width=1.05pt,-latex] (0,0)--(p);
+      \draw[campusgreen,-latex] (0:.39) arc[start angle=0,end angle=41,radius=.39];
+      \node[campusgreen] at (19:.59) {\(\theta\)};
+      \fill[campusgreen] (p) circle[radius=1.5pt]
+        node[above right,inner sep=1.5pt] {\(C(\theta)\)};
+      \node[below,inner sep=2pt] at (p |- origin) {\(\cos\theta\)};
+      \node[left,inner sep=2pt] at (p -| origin) {\(\sin\theta\)};
       \node[below left,inner sep=1pt] at (0,0) {\(0\)};
     \end{tikzpicture}
   \end{columns}
 \end{frame}
 
-\begin{frame}[t]{实部定距离，虚部定方向}
-  \begin{block}{复指数的定义}
-    对 \(x,y\in\mathbb R\)，定义
+% 6. 5:00–7:00
+\begin{frame}[t]{乘单位复数就是旋转}
+  \begin{columns}[c,onlytextwidth]
+    \column{.57\textwidth}
+    \textbf{先看连续乘两次 \(\mathrm{i}\)}
     \[
-      \mathrm{e}^{\,x+\mathrm{i}y}
-      =\mathrm{e}^{\,x}C(y)
-      =\mathrm{e}^{\,x}\bigl(\cos y+\mathrm{i}\sin y\bigr).
+      1 \xrightarrow{\times\mathrm{i}} \mathrm{i}
+        \xrightarrow{\times\mathrm{i}} -1.
     \]
-  \end{block}
-  \par\smallskip
-  \(y=0\) 时得到熟悉的实指数 \(\mathrm{e}^{\,x}\)。
-  取 \(x=0\) 就得到欧拉公式 \(\mathrm{e}^{\,\mathrm{i}y}=C(y)\)。
-  \par\bigskip
-  \textbf{距离}\quad \(\lvert\mathrm{e}^{\,x+\mathrm{i}y}\rvert=\mathrm{e}^{\,x}\)
-  \par\medskip
-  \textbf{方向}\quad 从正实轴转 \(y\) 弧度
+    每次逆时针转 \(\pi/2\)，两次合起来转 \(\pi\)。
+    \par\bigskip
+    \textbf{一般地}
+    \par\smallskip
+    先从 \(1\) 转过 \(\alpha\) 到 \(C(\alpha)\)，
+    再乘 \(C(\beta)\) 转过 \(\beta\)。
+    \[
+      C(\alpha)C(\beta)=C(\alpha+\beta).
+    \]
+
+    \column{.40\textwidth}
+    \centering
+    \begin{tikzpicture}[x=17mm,y=17mm,font=\small]
+      \draw[gray!55] (0,0) circle[radius=1];
+      \draw[gray,-latex] (-1.22,0)--(1.23,0) node[right] {\(\operatorname{Re}\)};
+      \draw[gray,-latex] (0,-1.14)--(0,1.26) node[above] {\(\operatorname{Im}\)};
+      \draw[blue!72!black,line width=1.3pt,-latex]
+        (8:1) arc[start angle=8,end angle=81,radius=1];
+      \draw[campusgreen,line width=1.3pt,-latex]
+        (98:1) arc[start angle=98,end angle=172,radius=1];
+      \fill[blue!72!black] (1,0) circle[radius=1.6pt] node[below right] {\(1\)};
+      \fill (0,1) circle[radius=1.6pt] node[above right] {\(\mathrm{i}\)};
+      \fill[campusgreen] (-1,0) circle[radius=1.6pt] node[below left] {\(-1\)};
+      \node[blue!72!black] at (42:.69) {\(\pi/2\)};
+      \node[campusgreen] at (138:.69) {\(\pi/2\)};
+    \end{tikzpicture}
+  \end{columns}
 \end{frame}
 
-% 10–16 分钟：先算再画。板演 e^1·(-1)=-e，回看「先判断输出的距离」。
+% 7. 7:00–9:00
+\begin{frame}[t]{先定方向，再定距离}
+  \begin{block}{复指数的定义（\(x,y\in\mathbb R\)）}
+    \[
+      \mathrm{e}^{\,x+\mathrm{i}y}
+      =\mathrm{e}^xC(y)
+      =\mathrm{e}^x\bigl(\cos y+\mathrm{i}\sin y\bigr).
+    \]
+  \end{block}
+  \begin{columns}[c,onlytextwidth]
+    \column{.55\textwidth}
+    输入 \(z=\ln 2+\mathrm{i}\pi/4\)。
+    \par\medskip
+    先沿角 \(y=\pi/4\) 取单位向量 \(C(y)\)。
+    \par\medskip
+    再乘正实数 \(\mathrm{e}^x=2\)，
+    得到同方向、距原点 \(2\) 的输出 \(w\)。
+
+    \column{.40\textwidth}
+    \centering
+    \begin{tikzpicture}[x=13mm,y=13mm,font=\small]
+      \draw[gray,-latex] (-.78,0)--(1.82,0) node[right] {\(u\)};
+      \draw[gray,-latex] (0,-.62)--(0,1.84) node[above] {\(v\)};
+      \draw[gray!60,domain=-12:102,samples=31] plot ({cos(\x)},{sin(\x)});
+      \draw[campusgreen,line width=1.2pt,-latex] (0,0)--(45:2);
+      \draw[campusgreen,-latex] (0:.42) arc[start angle=0,end angle=45,radius=.42];
+      \fill[blue!72!black] (45:1) circle[radius=1.6pt]
+        node[above left,inner sep=2pt] {\(C(y)\)};
+      \fill[campusgreen] (45:2) circle[radius=1.6pt]
+        node[above right,inner sep=2pt] {\(w\)};
+      \node[campusgreen] at (19:.70) {\(\pi/4\)};
+      \node[above left] at (45:1.63) {\(\times 2\)};
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+% 8. 9:00–10:00
+\begin{frame}[t]{实数指数与欧拉公式}
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+    \begin{block}{输入在实轴上 \(y=0\)}
+      \(C(0)=1\)，于是
+      \[
+        \mathrm{e}^{\,x+\mathrm{i}0}=\mathrm{e}^x.
+      \]
+      输出落在正实轴上，与原来学过的实指数一致。
+    \end{block}
+
+    \column{.48\textwidth}
+    \begin{block}{输入在虚轴上 \(x=0\)}
+      \(\mathrm{e}^0=1\)，于是
+      \[
+        \mathrm{e}^{\,\mathrm{i}y}=\cos y+\mathrm{i}\sin y.
+      \]
+      这就是欧拉公式。输出是单位圆上角 \(y\) 对应的点。
+    \end{block}
+  \end{columns}
+  \medskip
+  例如，虚轴上的输入 \(\mathrm{i}\pi\) 对应单位圆上的输出 \(-1\)。
+\end{frame}
+
+% 9. 10:00–11:30
 \begin{campuspractice}{从一个像点出发}
-  把输入 \(z=1+\mathrm{i}\pi\) 代入 \(w=\mathrm{e}^z\)，
+  把 \(z=1+\mathrm{i}\pi\) 代入 \(w=\mathrm{e}^z\)。
   在输出平面上标出 \(w\)。
 \end{campuspractice}
 
-% 16–21 分钟：先由学生说两个乘式分别用了哪条旧规律。
-\begin{frame}[t]{指数相加仍对应相乘}
-  用 \(z_1=x_1+\mathrm{i}y_1\)、\(z_2=x_2+\mathrm{i}y_2\) 表示两个输入。
+% 10. 11:30–13:30
+\begin{frame}[t]{用模和方向核对像点}
+  \begin{columns}[c,onlytextwidth]
+    \column{.59\textwidth}
+    输入 \(z=1+\mathrm{i}\pi\)。
+    \par\medskip
+    实部 \(x=1\)，所以输出到原点距离为 \(\mathrm{e}\)。
+    \par\medskip
+    虚部 \(y=\pi\)，所以输出在负实轴上。
+    \[
+      \mathrm{e}^{\,1+\mathrm{i}\pi}
+      =\mathrm{e}\,C(\pi)=\mathrm{e}(-1)=-\mathrm{e}.
+    \]
+
+    \column{.38\textwidth}
+    \centering
+    \begin{tikzpicture}[x=8.2mm,y=8.2mm,font=\small]
+      \draw[gray,-latex] (-3.02,0)--(1.90,0) node[right] {\(u\)};
+      \draw[gray,-latex] (0,-1.42)--(0,2.05) node[above] {\(v\)};
+      \draw[campusgreen,line width=1.3pt] (0,0)--(-2.71828,0);
+      \draw[campusgreen,-latex] (0:.9) arc[start angle=0,end angle=180,radius=.9];
+      \node[campusgreen] at (.55,1.14) {\(\pi\)};
+      \fill[campusgreen] (-2.71828,0) circle[radius=1.65pt]
+        node[below,inner sep=3pt] {\(-\mathrm{e}\)};
+      \node[below right,inner sep=2pt] at (0,0) {\(0\)};
+    \end{tikzpicture}
+  \end{columns}
+  \smallskip
+  开场的 \(z=1+\mathrm{i}\pi/2\) 也给出距离 \(\mathrm{e}\)，
+  但方向朝正虚轴，像点是 \(\mathrm{e}\mathrm{i}\)。
+\end{frame}
+
+% 11. 13:30–16:00
+\begin{frame}[t]{斜方向上的像点}
+  \begin{columns}[c,onlytextwidth]
+    \column{.57\textwidth}
+    输入 \(z=\ln 2+\mathrm{i}\pi/3\)。
+    \par\medskip
+    输出的模为 \(\mathrm{e}^{\ln 2}=2\)，方向角为 \(\pi/3\)。
+    \[
+      \begin{aligned}
+        w&=2\bigl(\cos\tfrac{\pi}{3}
+                   +\mathrm{i}\sin\tfrac{\pi}{3}\bigr) \\
+         &=2\left(\tfrac12+\tfrac{\sqrt3}{2}\mathrm{i}\right)
+           =1+\sqrt3\,\mathrm{i}.
+      \end{aligned}
+    \]
+    图中的横、纵分量分别是
+    \(2\cos(\pi/3)\) 与 \(2\sin(\pi/3)\)。
+
+    \column{.40\textwidth}
+    \centering
+    \begin{tikzpicture}[x=15mm,y=15mm,font=\small]
+      \draw[gray,-latex] (-.64,0)--(1.93,0) node[right] {\(u\)};
+      \draw[gray,-latex] (0,-.63)--(0,2.11) node[above] {\(v\)};
+      \draw[gray,densely dashed] (0,{sqrt(3)})--(1,{sqrt(3)})--(1,0);
+      \draw[campusgreen,line width=1.2pt,-latex] (0,0)--(60:2);
+      \draw[campusgreen,-latex] (0:.43) arc[start angle=0,end angle=60,radius=.43];
+      \node[campusgreen] at (25:.78) {\(\pi/3\)};
+      \node[left,inner sep=2pt] at (60:1.32) {\(2\)};
+      \node[left,inner sep=2pt] at (0,{sqrt(3)}) {\(\sqrt3\)};
+      \node[below,inner sep=2pt] at (1,0) {\(1\)};
+      \fill[campusgreen] (60:2) circle[radius=1.7pt]
+        node[above right,inner sep=2pt] {\(w\)};
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+% 第 12—24 页。第 12 页的乘法性质承接 Needham §2.4.1 的指数运算。
+% 第 13—18、23—24 页参考本地第 2 章 PDF，§2.4.2，书页 89—90，
+% 图 2.19（章节文件第 30 页）。课堂数值、拆解证明、练习与 TikZ 图为重绘改编。
+
+% 16:00—18:00。时间紧时由学生口述两条旧规律。
+\begin{frame}[t]{指数相加怎样变成相乘}
+  设 \(z_1=x_1+\mathrm{i}y_1\)，\(z_2=x_2+\mathrm{i}y_2\)。先按复指数的定义拆开。
   \[
     \begin{aligned}
-      \mathrm{e}^{\,z_1}\mathrm{e}^{\,z_2}
-      &= \bigl(\mathrm{e}^{\,x_1}\mathrm{e}^{\,x_2}\bigr)
-          \bigl(C(y_1)C(y_2)\bigr)\\[2pt]
-      &= \mathrm{e}^{\,x_1+x_2}C(y_1+y_2)\\[2pt]
+    \mathrm{e}^{z_1}\mathrm{e}^{z_2}
+      &= \bigl(\mathrm{e}^{x_1}\mathrm{e}^{x_2}\bigr)
+         \bigl(C(y_1)C(y_2)\bigr)\\[3pt]
+      &= \mathrm{e}^{\,x_1+x_2}C(y_1+y_2)\\[3pt]
       &= \mathrm{e}^{\,z_1+z_2}.
     \end{aligned}
   \]
-  \par\medskip
-  第一对因子使用实指数的乘法性质，
-  第二对因子使用单位圆上的角相加。
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+    \begin{block}{模相乘}
+      \(\mathrm{e}^{x_1}\mathrm{e}^{x_2}=\mathrm{e}^{x_1+x_2}\)
+    \end{block}
+    \column{.48\textwidth}
+    \begin{block}{角相加}
+      \(C(y_1)C(y_2)=C(y_1+y_2)\)
+    \end{block}
+  \end{columns}
 \end{frame}
 
-% 21–27 分钟：先连成连续的运动，再论证完整像集。
-\begin{frame}[t]{竖直线上移，输出绕圆}
-  输入写成 \(1+\mathrm{i}y\)。当 \(y\) 从 \(0\) 走到 \(2\pi\)，观察两张图。
+% 18:00—21:00。图 2.19 的横向、竖向运动分开观察。
+\begin{frame}[t]{只改实部，或只改虚部}
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+    \centering
+    \textbf{左、右移动：固定 \(y=\pi/3\)}\par\medskip
+    \begin{tikzpicture}[x=8.3mm,y=8.3mm,font=\small]
+      \path[use as bounding box] (-2.45,-2.5) rectangle (2.65,2.5);
+      \draw[gray,-latex] (-2.28,0)--(2.33,0) node[right] {\(u\)};
+      \draw[gray,-latex] (0,-2.33)--(0,2.26) node[above] {\(v\)};
+      \node[below left,inner sep=2pt] at (0,0) {\(0\)};
+      \draw[campusgreen,thick,-latex] (0,0)--(60:2.38);
+      \draw[campusgreen] (.32,0) arc[start angle=0,end angle=60,radius=.32];
+      \node[campusgreen,below] at (.65,0) {\(\pi/3\)};
+      \foreach \rr/\rrlabel in {.5/{\frac12},1/1,2/2}{
+        \fill[campusgreen] (60:\rr) circle (1.6pt);
+        \node[campusgreen,right,inner sep=2.5pt] at (60:\rr) {\(\rrlabel\)};
+      }
+    \end{tikzpicture}\par
+    取 \(x=-\ln 2,\,0,\,\ln 2\)，像点沿同一方向，\par
+    到原点的距离依次为 \(\frac12,\,1,\,2\)。
+    \column{.48\textwidth}
+    \centering
+    \textbf{上、下移动：固定 \(x=\ln 2\)}\par\medskip
+    \begin{tikzpicture}[x=8.3mm,y=8.3mm,font=\small]
+      \path[use as bounding box] (-2.45,-2.5) rectangle (2.65,2.5);
+      \draw[gray,-latex] (-2.28,0)--(2.33,0) node[right] {\(u\)};
+      \draw[gray,-latex] (0,-2.33)--(0,2.26) node[above] {\(v\)};
+      \node[below left,inner sep=2pt] at (0,0) {\(0\)};
+      \draw[campusgreen!58] (0,0) circle[radius=2];
+      \draw[campusgreen,very thick,-latex] (5:2) arc[start angle=5,end angle=40,radius=2];
+      \draw[campusgreen!72,dashed] (0,0)--(60:2);
+      \fill[campusgreen] (0:2) circle (1.6pt) node[below right,inner sep=1pt] {\(2\)};
+      \fill[campusgreen] (60:2) circle (1.6pt)
+        node[above right,inner sep=1pt] {\(1+\sqrt{3}\,\mathrm{i}\)};
+      \fill[campusgreen] (90:2) circle (1.6pt) node[above left,inner sep=1pt] {\(2\mathrm{i}\)};
+    \end{tikzpicture}\par
+    取 \(y=0,\,\pi/3,\,\pi/2\)，像点方向改变，\par
+    到原点的距离始终为 \(2\)。
+  \end{columns}
+\end{frame}
+
+% 21:00—22:00。旧课已经逐点算过时，可以直接读最后一列。
+\begin{frame}[t]{先算直线上的五个像点}
+  在输入平面上，直线 \(x=1\) 上的点可以写成 \(z=1+\mathrm{i}y\)。
+  \[
+    \mathrm{e}^{\,1+\mathrm{i}y}
+    =\mathrm{e}\bigl(\cos y+\mathrm{i}\sin y\bigr).
+  \]
+  \medskip
+  {\centering
+    \renewcommand{\arraystretch}{1.65}
+    \setlength{\tabcolsep}{9pt}
+    \begin{tabular}{lccccc}
+      \hline
+      方向角 \(y\) & \(0\) & \(\pi/2\) & \(\pi\) & \(3\pi/2\) & \(2\pi\) \\
+      单位点 \(C(y)\) & \(1\) & \(\mathrm{i}\) & \(-1\) & \(-\mathrm{i}\) & \(1\) \\
+      像点 \(w\) & \(\mathrm{e}\) & \(\mathrm{e}\mathrm{i}\) & \(-\mathrm{e}\) &
+        \(-\mathrm{e}\mathrm{i}\) & \(\mathrm{e}\) \\
+      \hline
+    \end{tabular}\par
+  }
+  \bigskip
+  从 \(y=0\) 走到 \(y=2\pi\)，输入所在的点变了，输出又回到 \(\mathrm{e}\)。
+\end{frame}
+
+% 22:00—23:30。图 2.19 的一条竖线取一个非轴向角，与右图对照。
+\begin{frame}[t]{竖直线上移，输出怎样绕圆}
+  \(z=1+\mathrm{i}y\) 在直线上向上走时，像点 \(w=\mathrm{e}C(y)\) 绕原点逆时针转。
   \par\medskip
   {\centering
-  \begin{tikzpicture}[x=6mm,y=6mm,font=\small]
-    \draw[gray,-latex] (-1.05,0)--(3.3,0) node[right] {\(x\)};
-    \draw[gray,-latex] (0,-.53)--(0,6.75) node[above] {\(y\)};
-    \node[below left,inner sep=1pt] at (0,0) {\(0\)};
-    \draw[blue!68!black,line width=1.3pt,-latex] (1,0)--(1,6.56);
-    \foreach \th/\ang in {0/0,1/{\pi/2},2/{\pi},3/{3\pi/2},4/{2\pi}} {
-      \fill[blue!68!black] (1,{pi*\th/2}) circle (1.45pt);
-      \node[blue!68!black,right] at (1,{pi*\th/2}) {\(\ang\)};
-    }
-    \node[blue!68!black] at (2.92,6.36) {\(x=1\)};
-    \node at (1,-.88) {输入平面};
-    \node at (5.8,3.1) {\(\xrightarrow{\ w=\mathrm{e}^{z}\ }\)};
-    \begin{scope}[shift={(10.5,3.15)}]
-      \draw[gray,-latex] (-3.45,0)--(3.56,0) node[right] {\(u\)};
-      \draw[gray,-latex] (0,-3.30)--(0,3.38) node[above] {\(v\)};
+    \begin{tikzpicture}[x=6.8mm,y=5.32mm,font=\small]
+      \draw[gray,-latex] (-1.15,0)--(3.55,0) node[right] {\(x\)};
+      \draw[gray,-latex] (0,-.42)--(0,6.82) node[above] {\(y\)};
       \node[below left,inner sep=1pt] at (0,0) {\(0\)};
-      \draw[campusgreen,line width=1.15pt] (0,0) circle[radius=2.71828];
-      \draw[campusgreen,line width=1.15pt,-latex]
-        (15:2.71828) arc[start angle=15,end angle=56,radius=2.71828];
-      \foreach \ang/\anchor/\pointname in {0/{below right}/{\mathrm{e}},
-        90/{above right}/{\mathrm{e}\mathrm{i}},
-        180/{above left}/{-\mathrm{e}},270/{below right}/{-\mathrm{e}\mathrm{i}}} {
-        \fill[campusgreen] (\ang:2.71828) circle (1.45pt);
-        \node[campusgreen,\anchor,inner sep=1.5pt] at (\ang:2.71828) {\(\pointname\)};
+      \draw[blue!65!black,very thick,-latex] (1,0)--(1,6.62);
+      \foreach \yy/\yylabel in {0/0,3.14159/{\pi},6.28318/{2\pi}} {
+        \fill[blue!65!black] (1,\yy) circle (1.6pt);
+        \node[blue!65!black,right,inner sep=2pt] at (1,\yy) {\(\yylabel\)};
       }
-    \end{scope}
-    \node at (10.5,-.88) {输出平面};
-  \end{tikzpicture}\par}
+      \fill[orange!80!black] (1,1.04720) circle (2pt)
+        node[right,inner sep=3pt] {\(\pi/3\)};
+      \node[blue!65!black,left,inner sep=2pt] at (1,4.75) {\(x=1\)};
+      \node at (1.18,-.88) {输入平面};
+      \node at (5.05,3.3) {\(\xrightarrow{\ w=\mathrm{e}^z\ }\)};
+      \begin{scope}[shift={(10.35,3.22)},x=5.32mm,y=5.32mm]
+        \draw[gray,-latex] (-3.23,0)--(3.3,0) node[right] {\(u\)};
+        \draw[gray,-latex] (0,-3.03)--(0,3.25) node[above] {\(v\)};
+        \node[below left,inner sep=1pt] at (0,0) {\(0\)};
+        \draw[campusgreen] (0,0) circle[radius=2.71828];
+        \draw[campusgreen,very thick,-latex] (116:2.71828)
+          arc[start angle=116,end angle=154,radius=2.71828];
+        \draw[orange!80!black,dashed] (0,0)--(60:2.71828);
+        \foreach \ang/\anchor/\pointname in {
+          0/{below right}/{\mathrm{e}},
+          90/{above left}/{\mathrm{e}\mathrm{i}},
+          180/{below left}/{-\mathrm{e}},
+          270/{below right}/{-\mathrm{e}\mathrm{i}}} {
+          \fill[campusgreen] (\ang:2.71828) circle (1.5pt);
+          \node[campusgreen,\anchor,inner sep=1.5pt] at (\ang:2.71828) {\(\pointname\)};
+        }
+        \fill[orange!80!black] (60:2.71828) circle (2pt)
+          node[above right,inner sep=2pt] {\(\mathrm{e}C(\pi/3)\)};
+      \end{scope}
+      \node at (10.35,-.88) {输出平面};
+    \end{tikzpicture}\par
+  }
+  \medskip
+  橙色标记对应 \(y=\pi/3\)。在两个标记之间，\(y\) 还可以连续取值。
 \end{frame}
 
-\begin{frame}[t]{怎样证明像恰好是整个圆}
-  \begin{block}{从输入看输出}
-    任取 \(z=1+\mathrm{i}y\)，
-    \(\lvert\mathrm{e}^{\,1+\mathrm{i}y}\rvert=\mathrm{e}\)，所以像点都在圆上。
+% 23:30—24:30。区分“像包含在圆周中”和“覆盖整条圆周”。
+\begin{frame}[t]{第一步：所有像点都在圆上}
+  \begin{columns}[T,onlytextwidth]
+    \column{.59\textwidth}
+    直线 \(x=1\) 上任取 \(z=1+\mathrm{i}y\)，有
+    \[
+      \lvert \mathrm{e}^z\rvert
+      =\mathrm{e}\sqrt{\cos^2y+\sin^2y}
+      =\mathrm{e}.
+    \]
+    因而像只能落在以原点为圆心、半径为 \(\mathrm{e}\) 的圆周上。
+    \par\bigskip
+    \textbf{只取半圈作比较}\par\medskip
+    若 \(0\le y\le\pi\)，模仍为 \(\mathrm{e}\)，像只扫过上半圆周。
+    \column{.37\textwidth}
+    \centering
+    \begin{tikzpicture}[x=9mm,y=9mm,font=\small]
+      \draw[gray,-latex] (-2.52,0)--(2.4,0) node[right] {\(u\)};
+      \draw[gray,-latex] (0,-2.17)--(0,2.54) node[above] {\(v\)};
+      \draw[gray!65,dashed] (180:1.8) arc[start angle=180,end angle=360,radius=1.8];
+      \draw[campusgreen,very thick] (0:1.8) arc[start angle=0,end angle=180,radius=1.8];
+      \fill[campusgreen] (0:1.8) circle (1.8pt) node[below,inner sep=3pt] {\(\mathrm{e}\)};
+      \fill[campusgreen] (180:1.8) circle (1.8pt) node[below,inner sep=3pt] {\(-\mathrm{e}\)};
+      \node[below left,inner sep=2pt] at (0,0) {\(0\)};
+    \end{tikzpicture}\par
+    \(0\le y\le\pi\)
+  \end{columns}
+\end{frame}
+
+% 24:30—25:30。等待学生给出一个能代回的输入。
+\begin{campuspractice}{从这个圆上的一点找输入}
+  给定圆上的点 \(w=-\mathrm{e}\mathrm{i}\)。在输入直线 \(x=1\) 上，
+  找一个 \(z\) 使 \(\mathrm{e}^z=w\)，并用模和方向核对。
+\end{campuspractice}
+
+% 25:30—27:00。把一个具体角推广为任意圆周点的方向角。
+\begin{frame}[t]{第二步：圆上每一点都有原像}
+  \begin{block}{先找 \(-\mathrm{e}\mathrm{i}\) 的一个原像}
+    取方向角 \(3\pi/2\)，在线上选 \(z=1+3\pi\mathrm{i}/2\)。
+    此时 \(\mathrm{e}^z=\mathrm{e}C(3\pi/2)=-\mathrm{e}\mathrm{i}\)。
   \end{block}
   \medskip
-  \begin{block}<2->{从圆上任一点找输入}
-    若 \(|w|=\mathrm{e}\)，取 \(w\) 的方向角 \(y\in[0,2\pi)\)。
-    则 \(w=\mathrm{e}C(y)=\mathrm{e}^{\,1+\mathrm{i}y}\)，
-    所以这个点能由线上输入 \(1+\mathrm{i}y\) 得到。
+  \begin{block}{再从圆上任取一点 \(w\)}
+    若 \(\lvert w\rvert=\mathrm{e}\)，取它的一个方向角 \(\theta\in[0,2\pi)\)。
+    选 \(z=1+\mathrm{i}\theta\)，就有
+    \(\mathrm{e}^z=\mathrm{e}C(\theta)=w\)。
   \end{block}
+  \bigskip
+  \textbf{合起来}　每个像点都在圆上，这个圆上的每一点也都能取到。
+  因此整条 \(x=1\) 的像恰好是圆周 \(\lvert w\rvert=\mathrm{e}\)。
 \end{frame}
 
-% 27–33 分钟：独立练习。E1-1 约 2 分钟，E1-2 约 4 分钟。
+% 27:00—29:00。E1-1，独立作答。
 \begin{campuspractice}{独立练习 1}
   求 \(\mathrm{e}^{\,\ln 2+\mathrm{i}\pi/2}\)，写成 \(a+b\mathrm{i}\) 的形式。
 \end{campuspractice}
 
+% 29:00—33:00。E1-2，独立作答。答案见教师参考。
 \begin{campuspractice}{独立练习 2}
   求整条直线 \(x=\ln 3\) 在 \(w=\mathrm{e}^z\) 下的像。
   说明你得到的图形上每一点为何都能取到。
 \end{campuspractice}
 
-% 33–37 分钟：请学生展示原稿，再对照教师参考修订。
+% 33:00—37:00。先看学生的原始作答，再选一处遗漏讲评。
 \begin{frame}[t]{核对计算和像的范围}
-  \begin{itemize}
-    \item 圈出计算中决定距离、决定方向的部分。
-    \medskip
-    \item 从你画出的圆上任取一点，说出怎样在线上找到它的一个输入。
-  \end{itemize}
+  \begin{block}{核对练习 1}
+    圈出决定距离的因子，划出决定方向的因子。再检查所得复数在哪条轴上。
+  \end{block}
+  \medskip
+  \begin{block}{核对练习 2}
+    检查你的第一步说明了像点在哪里。然后在图上任选一点，
+    说出怎样构造它的输入，并代回验证。
+  \end{block}
 \end{frame}
 
-% 37–40 分钟：先由学生回答，再写下一句完整解释。
+% 37:00—40:00。先由学生回答再翻页，主课到此结束。
 \begin{campussummary}
   \begin{itemize}
-    \item 输入的哪一部分决定距离？哪一部分决定方向？
+    \item 用 \(z=x+\mathrm{i}y\) 说清楚模是怎样确定的，方向又是怎样确定的。
     \medskip
-    \item 证明一整条竖直线的像时，要从哪两个方向说理？
+    \item 要说“整条竖直线的像恰好是整圆”，
+      从输入看输出时要证明什么，从圆上找输入时又要证明什么？
   \end{itemize}
 \end{campussummary}
+
+% 课后拓展。图 2.19 的直角坐标网到极坐标网，取参数简单的几条线。
+\begin{frame}[t]{拓展：换一条竖直线}
+  \begin{columns}[T,onlytextwidth]
+    \column{.53\textwidth}
+    固定 \(x=a\)，则像点的模恒为 \(\mathrm{e}^{\,a}\)。
+    圆上每个方向 \(\theta\) 都可以选输入 \(a+\mathrm{i}\theta\)。
+    \par\bigskip
+    \textbf{竖直线的像}\par\medskip
+    整条直线 \(x=a\) 映成圆周 \(\lvert w\rvert=\mathrm{e}^{\,a}\)。
+    \par\bigskip
+    \textbf{水平线的像}\par\medskip
+    固定 \(y=b\)，\(\mathrm{e}^{\,x}\) 取遍正数。
+    整条直线 \(y=b\) 映成方向角为 \(b\) 的射线，去掉起点。
+    \column{.43\textwidth}
+    \centering
+    \begin{tikzpicture}[x=11mm,y=11mm,font=\small]
+      \draw[gray,-latex] (-2.36,0)--(2.4,0) node[right] {\(u\)};
+      \draw[gray,-latex] (0,-2.25)--(0,2.42) node[above] {\(v\)};
+      \foreach \ang in {30,60,120,150,210,240,300,330} {
+        \draw[gray!55] (0,0)--(\ang:2);
+      }
+      \foreach \rr/\rrlabel in {.5/{\frac12},1/1,2/2} {
+        \draw[campusgreen,thick] (0,0) circle[radius=\rr];
+        \node[campusgreen,below right,fill=white,inner sep=1pt] at (\rr,0) {\(\rrlabel\)};
+      }
+      \node[below left,inner sep=1pt,fill=white] at (0,0) {\(0\)};
+    \end{tikzpicture}\par\smallskip
+    \(x=-\ln 2,\,0,\,\ln 2\) 的三个像圆
+  \end{columns}
+\end{frame}
+
+% 课后拓展。图 2.19 的圆周运动限制在长为 \pi 的输入线段上。
+\begin{frame}[t]{拓展：如果直线只取一段}
+  \begin{columns}[T,onlytextwidth]
+    \column{.56\textwidth}
+    输入为 \(z=1+\mathrm{i}y\)，并且
+    \(-\pi/2\le y\le\pi/2\)。
+    \par\medskip
+    模仍为 \(\mathrm{e}\)。方向从负虚轴转到正虚轴，
+    经过正实轴，两个端点都取到。
+    \par\medskip
+    右半圆周上每一点都能取一个
+    \([-\pi/2,\pi/2]\) 内的方向角作为 \(y\)。
+    \par\bigskip
+    \textbf{像集}　右半圆周，含两个端点。
+    \[
+       \lvert w\rvert=\mathrm{e},\qquad \operatorname{Re}w\ge0.
+    \]
+    \column{.4\textwidth}
+    \centering
+    \begin{tikzpicture}[x=10mm,y=10mm,font=\small]
+      \draw[gray,-latex] (-2.3,0)--(2.55,0) node[right] {\(u\)};
+      \draw[gray,-latex] (0,-2.27)--(0,2.45) node[above] {\(v\)};
+      \draw[gray!65,dashed] (90:1.92) arc[start angle=90,end angle=270,radius=1.92];
+      \draw[campusgreen,very thick] (-90:1.92) arc[start angle=-90,end angle=90,radius=1.92];
+      \draw[campusgreen,very thick,-latex] (18:1.92)
+        arc[start angle=18,end angle=53,radius=1.92];
+      \fill[campusgreen] (90:1.92) circle (2pt)
+        node[above right,inner sep=2pt] {\(\mathrm{e}\mathrm{i}\)};
+      \fill[campusgreen] (-90:1.92) circle (2pt)
+        node[below right,inner sep=2pt] {\(-\mathrm{e}\mathrm{i}\)};
+      \fill[campusgreen] (0:1.92) circle (1.5pt)
+        node[below right,inner sep=2pt] {\(\mathrm{e}\)};
+      \node[below left,inner sep=2pt] at (0,0) {\(0\)};
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+% Needham, Visual Complex Analysis, 25th anniversary ed., §2.4.2, Fig. 2.19 (p. 90).
+% 网格取值和高亮方格为课堂重绘。放大局部的对照接 §4.2 和 §4.3.1。
+\begin{frame}[t]{拓展：一张直角网格的像}
+设 \(\delta=\pi/4\)。输入平面相邻网格线的间隔都是 \(\delta\)。
+
+{\centering
+\begin{tikzpicture}[x=9.1mm,y=9.1mm,font=\small,>=Latex]
+  \def\step{0.7853981634}
+  \fill[orange!24] (0,\step) rectangle (\step,{2*\step});
+  \foreach \j in {-1,0,1} {
+    \draw[blue!63!black] ({\j*\step},0)--({\j*\step},{4*\step});
+  }
+  \foreach \j in {0,1,2,3,4} {
+    \draw[campusgreen!90!black] (-\step,{\j*\step})--(\step,{\j*\step});
+  }
+  \draw[gray,->] (-1.32,0)--(1.30,0) node[right] {\(x\)};
+  \draw[gray,->] (0,-.24)--(0,3.53) node[above] {\(y\)};
+  \node at (-\step,-.26) {\(-\delta\)};
+  \node at (0,-.26) {\(0\)};
+  \node at (\step,-.26) {\(\delta\)};
+  \node[left] at (-\step,\step) {\(\delta\)};
+  \node[left] at (-\step,{2*\step}) {\(2\delta\)};
+  \node[left] at (-\step,{4*\step}) {\(\pi\)};
+  \node at (0,-.77) {输入 \(z=x+\mathrm{i}y\)};
+
+  \node at (2.60,1.70) {\(\xrightarrow{\ w=\mathrm{e}^z\ }\)};
+  \begin{scope}[shift={(6.37,.33)}]
+    \pgfmathsetmacro{\outerradius}{exp(\step)}
+    \pgfmathsetmacro{\innerradius}{exp(-\step)}
+    \fill[orange!24] (45:1) -- (45:\outerradius)
+       arc[start angle=45,end angle=90,radius=\outerradius] -- (90:1)
+       arc[start angle=90,end angle=45,radius=1] -- cycle;
+    \foreach \r in {\innerradius,1,\outerradius} {
+      \draw[blue!63!black] (\r,0) arc[start angle=0,end angle=180,radius=\r];
+    }
+    \foreach \ang in {0,45,90,135,180} {
+      \draw[campusgreen!90!black] (\ang:\innerradius)--(\ang:\outerradius);
+    }
+    \draw[gray,->] (-2.58,0)--(2.58,0) node[right] {\(u\)};
+    \draw[gray,->] (0,-.25)--(0,2.61) node[above] {\(v\)};
+    \node[below left,inner sep=1pt] at (0,0) {\(0\)};
+    \node[below] at (\innerradius,0) {\(\mathrm{e}^{-\delta}\)};
+    \node[below] at (1.34,0) {\(1\)};
+    \node[below] at (\outerradius,0) {\(\mathrm{e}^{\delta}\)};
+    \draw[gray,thin] (1,0)--(1.29,-.08);
+    \node at (0,-1.10) {输出 \(w=u+\mathrm{i}v\)};
+  \end{scope}
+\end{tikzpicture}\par}
+
+蓝色竖线段变成圆弧，绿色横线段变成射线上的线段。\\
+橙色方格的像有两条弧边。把方格缩小，像的形状会怎样？
+\end{frame}
