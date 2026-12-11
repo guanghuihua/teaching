@@ -1,0 +1,113 @@
+% Needham 第 2 章 §2.4.2、第 3 章 §3.2.2。对照与迁移题为课堂自编。
+\LessonCover{同一条直线的两种像}{同是把直线变成圆，两幅图有什么不同？}
+
+% 0–3 分钟
+\begin{campuspractice}{同一个点，两种变换}
+在输入直线 $x=1$ 上取 $z=1$。分别标出复指数 $w=e^z$ 和单位圆反演
+$w=I_1(z)$ 得到的像点。
+\end{campuspractice}
+
+% 3–10 分钟
+\begin{frame}[t]{同一条直线在两幅图里}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\centering
+\textbf{复指数 $w=e^z$}\par\smallskip
+\begin{tikzpicture}[x=0.89cm,y=0.89cm,>=Latex]
+  \draw[->,gray] (-2.23,0)--(2.33,0) node[right] {$u$};
+  \draw[->,gray] (0,-2.03)--(0,2.13) node[above] {$v$};
+  \draw[campusgreen,very thick] (0,0) circle[radius=1.62];
+  \fill (0,0) circle[radius=1.3pt] node[below left] {$O$};
+  \fill[campusgreen] (1.62,0) circle[radius=1.9pt] node[below right] {$e$};
+\end{tikzpicture}\par
+圆心是 $O$，半径是 $e$，圆周全部取到。
+\column{.48\textwidth}
+\centering
+\textbf{单位圆反演 $w=I_1(z)$}\par\smallskip
+\begin{tikzpicture}[x=0.89cm,y=0.89cm,>=Latex]
+  \draw[->,gray] (-1.4,0)--(3.16,0) node[right] {$u$};
+  \draw[->,gray] (0,-2.03)--(0,2.13) node[above] {$v$};
+  \draw[campusgreen,very thick] (1.30,0) circle[radius=1.30];
+  \filldraw[campusgreen,fill=white,thick] (0,0) circle[radius=2.4pt]
+    node[below left,text=black] {$O$};
+  \fill[campusgreen] (2.60,0) circle[radius=1.9pt] node[below right] {$1$};
+\end{tikzpicture}\par
+圆的直径是 $O$ 到 $(1,0)$，圆周去掉 $O$。
+\end{columns}
+\vspace{1mm}
+\centering\small 两图比例不同。空心点表示该点不在像集中。
+\end{frame}
+
+% 10–16 分钟
+\begin{frame}[t]{图上的点，怎样找它的输入？}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{在圆 $\lvert w\rvert=e$ 上任取一点}
+取一个方向角 $\theta$。\\[2mm]
+令 $z=1+i\theta$，则 $e^z=w$。
+\end{block}
+\column{.48\textwidth}
+\begin{block}{在直径圆上任取非零点}
+令 $z=I_1(w)$。\\[2mm]
+由圆线互换，$z$ 在 $x=1$ 上，且 $I_1(z)=w$。
+\end{block}
+\end{columns}
+\medskip
+在图上指出 $O$。两种变换能得到 $O$ 吗？
+\end{frame}
+
+% 16–21 分钟，可跳过此页。
+\begin{frame}[t]{把输入直线移到虚轴}
+输入改为 $z=iy$，$y$ 取实数。沿虚轴移动时，两种输出沿什么图形运动？
+\medskip
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{复指数}
+$e^{iy}=\cos y+i\sin y$，$y\in\mathbb R$。
+\end{block}
+\column{.48\textwidth}
+\begin{block}{单位圆反演}
+$I_1(iy)=\dfrac{i}{y}$，$y\ne0$。
+\end{block}
+\end{columns}
+\medskip
+把定义域和像集分别说清楚。
+\end{frame}
+
+% 21–27 分钟
+\begin{frame}[t]{两个不同的输入能有同一个像吗？}
+仍取输入直线 $x=1$。考察 $z_1=1$ 和 $z_2=1+2\pi i$。
+\begin{block}{复指数}
+$e^{z_1}$ 与 $e^{z_2}$ 相同吗？用转过的角度解释。
+\end{block}
+\begin{block}{单位圆反演}
+如果两个像相同，再反演一次会得到什么？
+\end{block}
+\end{frame}
+
+% 27–33 分钟，独立作答。E5-1、E5-2 为课堂自编。
+\begin{campuspractice}{独立练习 1}
+输入直线改为 $x=2$。求它在 $w=e^z$ 下的完整像集，并说明图形上的点怎样找到原像。
+\end{campuspractice}
+
+\begin{campuspractice}{独立练习 2}
+仍取整条直线 $x=2$，改做单位圆反演。用图或方程给出完整像集，并说明圆周上哪些点能够取到。
+\end{campuspractice}
+
+% 33–37 分钟，保留原作答再修改。
+\begin{frame}[t]{用原像检查自己的图}
+\begin{itemize}
+\item 圆的位置和大小是由输入直线上的什么信息定下来的？
+\medskip
+\item 任选一个你画出的像点。你能在原直线上找到它的输入吗？
+\end{itemize}
+\end{frame}
+
+% 37–40 分钟
+\begin{campussummary}
+\begin{itemize}
+\item 用一个图或一句话，解释两种变换怎样分别得到圆。
+\medskip
+\item 给出一个判断像集是否完整的方法。
+\end{itemize}
+\end{campussummary}

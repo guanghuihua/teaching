@@ -1,0 +1,41 @@
+% !TeX program = xelatex
+% 默认第 1 课。用 build.ps1 选择其他课时或编译全套。
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\IfFontExistsTF{Microsoft YaHei}{\setCJKsansfont{Microsoft YaHei}}{}
+\makeatletter
+\def\input@path{{../../高中园Beamer模板/}}
+\makeatother
+\graphicspath{{../../高中园Beamer模板/}}
+\usetheme{GaoZhongYuan}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,positioning}
+\hypersetup{pdftitle={复分析选修课：学期末五课时}}
+
+\setbeamertemplate{footline}{%
+  \hfill\usebeamerfont{page number in head/foot}%
+  \color{campusgreen}\insertframenumber\hspace*{7mm}\vspace*{2mm}}
+\setbeamertemplate{blocks}[default]
+
+\newcommand{\LessonCover}[2]{%
+  \title{#1}\author{}\date{}%
+  \begin{frame}[plain]
+    \titlepage
+    \begin{campuscanvas}
+      \node[text=campusgreen,align=center,text width=143mm,
+        font=\fontsize{12}{17}\selectfont] at (640,570) {#2};
+    \end{campuscanvas}
+  \end{frame}}
+
+\providecommand{\LessonNumber}{1}
+\begin{document}
+\ifcase\LessonNumber\relax
+  \input{教师参考.tex}
+\or \input{01-复指数续讲.tex}
+\or \input{02-指数方程.tex}
+\or \input{03-圆反演取像.tex}
+\or \input{04-两圆求交.tex}
+\or \input{05-同一直线的两种像.tex}
+\else
+  \PackageError{复分析选修课}{LessonNumber must be between 0 and 5}{Run build.ps1 to select a lesson.}
+\fi
+\end{document}

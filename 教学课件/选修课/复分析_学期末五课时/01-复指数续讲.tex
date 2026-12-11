@@ -1,0 +1,165 @@
+% Needham, Visual Complex Analysis, 25th anniversary ed., §2.4.2 (pp. 89–90), §2.4.3.
+% 复指数作为平面映射的组织取自原书。图形为课堂重绘，练习为教学改编。
+\LessonCover{复指数续讲}{一整条竖直线会变成什么？}
+
+% 0–3 分钟：先口答第 2 页，再让全班在纸上写第 3 页的判断和理由。
+% 两处均能说明理由时可略过第 4 页，把时间给第 9 页的逆向论证。
+\begin{campuspractice}{单位圆上的四分之一圈}
+  从正实轴逆时针转 \(\pi/2\) 弧度，单位圆上到达哪个复数？
+  \[
+    C(\theta)=\cos\theta+\mathrm{i}\sin\theta.
+  \]
+\end{campuspractice}
+
+\begin{campuspractice}{先判断输出的距离}
+  \(w=\mathrm{e}^{\,1+\mathrm{i}\pi/2}\) 在输出平面上离原点多远？
+  写出判断依据。
+\end{campuspractice}
+
+% 3–10 分钟：补单位圆和角相加，同一符号延续本课。
+\begin{frame}[t]{单位圆上的点怎样相乘}
+  \begin{columns}[T,onlytextwidth]
+    \column{.56\textwidth}
+    \[
+      C(\theta)=\cos\theta+\mathrm{i}\sin\theta
+    \]
+    这个点的模是 \(1\)，方向角是 \(\theta\)。
+    \par\medskip
+    乘 \(C(\theta)\) 的几何效果是绕原点转 \(\theta\)。
+    \par\bigskip
+    先后旋转 \(\alpha,\beta\)，合起来转 \(\alpha+\beta\)。
+    \[
+      C(\alpha)C(\beta)=C(\alpha+\beta).
+    \]
+    \column{.40\textwidth}
+    \centering
+    \begin{tikzpicture}[x=19mm,y=19mm,font=\small]
+      \draw[gray,-latex] (-1.19,0)--(1.19,0) node[right] {\(\operatorname{Re}\)};
+      \draw[gray,-latex] (0,-1.17)--(0,1.18) node[above] {\(\operatorname{Im}\)};
+      \draw[gray!50] (0,0) circle[radius=1];
+      \draw[campusgreen,line width=1.2pt,-latex] (0,0)--(38:1);
+      \draw[campusgreen,-latex] (.40,0) arc[start angle=0,end angle=38,radius=.40];
+      \node[campusgreen] at (.57,.16) {\(\theta\)};
+      \node[campusgreen,above right,inner sep=1pt] at (38:1) {\(C(\theta)\)};
+      \node[below right,inner sep=1pt] at (1,0) {\(1\)};
+      \node[below left,inner sep=1pt] at (0,0) {\(0\)};
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{实部定距离，虚部定方向}
+  \begin{block}{复指数的定义}
+    对 \(x,y\in\mathbb R\)，定义
+    \[
+      \mathrm{e}^{\,x+\mathrm{i}y}
+      =\mathrm{e}^{\,x}C(y)
+      =\mathrm{e}^{\,x}\bigl(\cos y+\mathrm{i}\sin y\bigr).
+    \]
+  \end{block}
+  \par\smallskip
+  \(y=0\) 时得到熟悉的实指数 \(\mathrm{e}^{\,x}\)。
+  取 \(x=0\) 就得到欧拉公式 \(\mathrm{e}^{\,\mathrm{i}y}=C(y)\)。
+  \par\bigskip
+  \textbf{距离}\quad \(\lvert\mathrm{e}^{\,x+\mathrm{i}y}\rvert=\mathrm{e}^{\,x}\)
+  \par\medskip
+  \textbf{方向}\quad 从正实轴转 \(y\) 弧度
+\end{frame}
+
+% 10–16 分钟：先算再画。板演 e^1·(-1)=-e，回看「先判断输出的距离」。
+\begin{campuspractice}{从一个像点出发}
+  把输入 \(z=1+\mathrm{i}\pi\) 代入 \(w=\mathrm{e}^z\)，
+  在输出平面上标出 \(w\)。
+\end{campuspractice}
+
+% 16–21 分钟：先由学生说两个乘式分别用了哪条旧规律。
+\begin{frame}[t]{指数相加仍对应相乘}
+  用 \(z_1=x_1+\mathrm{i}y_1\)、\(z_2=x_2+\mathrm{i}y_2\) 表示两个输入。
+  \[
+    \begin{aligned}
+      \mathrm{e}^{\,z_1}\mathrm{e}^{\,z_2}
+      &= \bigl(\mathrm{e}^{\,x_1}\mathrm{e}^{\,x_2}\bigr)
+          \bigl(C(y_1)C(y_2)\bigr)\\[2pt]
+      &= \mathrm{e}^{\,x_1+x_2}C(y_1+y_2)\\[2pt]
+      &= \mathrm{e}^{\,z_1+z_2}.
+    \end{aligned}
+  \]
+  \par\medskip
+  第一对因子使用实指数的乘法性质，
+  第二对因子使用单位圆上的角相加。
+\end{frame}
+
+% 21–27 分钟：先连成连续的运动，再论证完整像集。
+\begin{frame}[t]{竖直线上移，输出绕圆}
+  输入写成 \(1+\mathrm{i}y\)。当 \(y\) 从 \(0\) 走到 \(2\pi\)，观察两张图。
+  \par\medskip
+  {\centering
+  \begin{tikzpicture}[x=6mm,y=6mm,font=\small]
+    \draw[gray,-latex] (-1.05,0)--(3.3,0) node[right] {\(x\)};
+    \draw[gray,-latex] (0,-.53)--(0,6.75) node[above] {\(y\)};
+    \node[below left,inner sep=1pt] at (0,0) {\(0\)};
+    \draw[blue!68!black,line width=1.3pt,-latex] (1,0)--(1,6.56);
+    \foreach \th/\ang in {0/0,1/{\pi/2},2/{\pi},3/{3\pi/2},4/{2\pi}} {
+      \fill[blue!68!black] (1,{pi*\th/2}) circle (1.45pt);
+      \node[blue!68!black,right] at (1,{pi*\th/2}) {\(\ang\)};
+    }
+    \node[blue!68!black] at (2.92,6.36) {\(x=1\)};
+    \node at (1,-.88) {输入平面};
+    \node at (5.8,3.1) {\(\xrightarrow{\ w=\mathrm{e}^{z}\ }\)};
+    \begin{scope}[shift={(10.5,3.15)}]
+      \draw[gray,-latex] (-3.45,0)--(3.56,0) node[right] {\(u\)};
+      \draw[gray,-latex] (0,-3.30)--(0,3.38) node[above] {\(v\)};
+      \node[below left,inner sep=1pt] at (0,0) {\(0\)};
+      \draw[campusgreen,line width=1.15pt] (0,0) circle[radius=2.71828];
+      \draw[campusgreen,line width=1.15pt,-latex]
+        (15:2.71828) arc[start angle=15,end angle=56,radius=2.71828];
+      \foreach \ang/\anchor/\pointname in {0/{below right}/{\mathrm{e}},
+        90/{above right}/{\mathrm{e}\mathrm{i}},
+        180/{above left}/{-\mathrm{e}},270/{below right}/{-\mathrm{e}\mathrm{i}}} {
+        \fill[campusgreen] (\ang:2.71828) circle (1.45pt);
+        \node[campusgreen,\anchor,inner sep=1.5pt] at (\ang:2.71828) {\(\pointname\)};
+      }
+    \end{scope}
+    \node at (10.5,-.88) {输出平面};
+  \end{tikzpicture}\par}
+\end{frame}
+
+\begin{frame}[t]{怎样证明像恰好是整个圆}
+  \begin{block}{从输入看输出}
+    任取 \(z=1+\mathrm{i}y\)，
+    \(\lvert\mathrm{e}^{\,1+\mathrm{i}y}\rvert=\mathrm{e}\)，所以像点都在圆上。
+  \end{block}
+  \medskip
+  \begin{block}<2->{从圆上任一点找输入}
+    若 \(|w|=\mathrm{e}\)，取 \(w\) 的方向角 \(y\in[0,2\pi)\)。
+    则 \(w=\mathrm{e}C(y)=\mathrm{e}^{\,1+\mathrm{i}y}\)，
+    所以这个点能由线上输入 \(1+\mathrm{i}y\) 得到。
+  \end{block}
+\end{frame}
+
+% 27–33 分钟：独立练习。E1-1 约 2 分钟，E1-2 约 4 分钟。
+\begin{campuspractice}{独立练习 1}
+  求 \(\mathrm{e}^{\,\ln 2+\mathrm{i}\pi/2}\)，写成 \(a+b\mathrm{i}\) 的形式。
+\end{campuspractice}
+
+\begin{campuspractice}{独立练习 2}
+  求整条直线 \(x=\ln 3\) 在 \(w=\mathrm{e}^z\) 下的像。
+  说明你得到的图形上每一点为何都能取到。
+\end{campuspractice}
+
+% 33–37 分钟：请学生展示原稿，再对照教师参考修订。
+\begin{frame}[t]{核对计算和像的范围}
+  \begin{itemize}
+    \item 圈出计算中决定距离、决定方向的部分。
+    \medskip
+    \item 从你画出的圆上任取一点，说出怎样在线上找到它的一个输入。
+  \end{itemize}
+\end{frame}
+
+% 37–40 分钟：先由学生回答，再写下一句完整解释。
+\begin{campussummary}
+  \begin{itemize}
+    \item 输入的哪一部分决定距离？哪一部分决定方向？
+    \medskip
+    \item 证明一整条竖直线的像时，要从哪两个方向说理？
+  \end{itemize}
+\end{campussummary}

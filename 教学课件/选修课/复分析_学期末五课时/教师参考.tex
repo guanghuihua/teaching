@@ -1,0 +1,112 @@
+% 题源与教学安排见《五课时教师教案》；备课或反馈时按题号翻页。
+\LessonCover{复分析选修课教师参考}{课堂练习与圆反演例题}
+
+\begin{frame}[t]{第 1 课　E1-1 计算一个像点}
+\[
+e^{\ln 2+i\pi/2}=e^{\ln 2}(\cos\tfrac{\pi}{2}+i\sin\tfrac{\pi}{2})=2i.
+\]
+\begin{block}{检查两件事}
+像点在正虚轴上，到原点的距离为 $2$。
+\end{block}
+\end{frame}
+
+\begin{frame}[t]{第 1 课　E1-2 直线的完整像集}
+输入 $z=\ln 3+iy$，$y\in\mathbb R$。有
+\[
+w=3(\cos y+i\sin y),\qquad \lvert w\rvert=3.
+\]
+任取圆 $\lvert w\rvert=3$ 上一点。取它的一个方向角 $\theta$，
+输入 $z=\ln 3+i\theta$ 就会得到该点。
+\end{frame}
+
+\begin{frame}[t]{第 2 课　E2-1 找出全部输入}
+\[
+e^z=2i
+\quad\Longleftrightarrow\quad
+e^x=2,\quad y=\tfrac{\pi}{2}+2k\pi,\quad k\in\mathbb Z.
+\]
+\[
+z=\ln 2+i\bigl(\tfrac{\pi}{2}+2k\pi\bigr),\qquad k\in\mathbb Z.
+\]
+$k=0$ 给出一个解，同一方向的所有角相差整数个 $2\pi$。
+\end{frame}
+
+\begin{frame}[t]{第 2 课　E2-2 零有没有原像？}
+设 $z=x+iy$。
+\[
+\lvert e^z\rvert=e^x>0
+\qquad(x\in\mathbb R).
+\]
+零的模为 $0$，所以 $e^z=0$ 无解。
+\end{frame}
+
+\begin{frame}[t]{第 3 课　INV-01 在同一射线上量距离}
+反演圆半径为 $2$，所以
+\[
+8\cdot OP'=2^2,\qquad OP'=\tfrac12.
+\]
+从 $O$ 沿 $OP$ 的方向量取半个长度单位，就得到 $P'$。
+\end{frame}
+
+\begin{frame}[t]{第 3 课　INV-02 圆周点保持固定}
+$i$ 对应的点在单位圆上，所以 $I_1(i)=i$。
+\[
+\frac1i=-i,\qquad \frac1{\bar i}=\frac1{-i}=i.
+\]
+两个候选结果的模相同。分别在图上标出它们，再检查射线方向。
+\end{frame}
+
+\begin{frame}[t]{第 3 课　INV-03 选出像点}
+令 $P=(-2,2)$，$U=(-1,1)$，$V=(-1,-1)$。
+\[
+OP=2\sqrt2,\qquad OU=OV=\sqrt2 .
+\]
+两个候选都满足距离乘积为 $4$。只有 $U=\tfrac12 P$ 在射线 $OP$ 上，
+所以 $P'=U$。
+\end{frame}
+
+\begin{frame}[t]{第 3 课　I3-1 找回原来的点}
+已知像点 $Q=(0,-\tfrac12)$，对 $Q$ 再做一次半径为 $2$ 的反演。
+\[
+OP=\frac{4}{OQ}=8 .
+\]
+射线 $OQ$ 指向负虚轴，故 $P=(0,-8)$。
+\end{frame}
+
+\begin{frame}[t]{第 4 课　INV-E01 找回两圆交点}
+\begin{align*}
+A=(4,0)&\longmapsto A'=(1,0), & \text{像直线为 }x=1;\\
+B=(0,2)&\longmapsto B'=(0,2), & \text{像直线为 }y=2.
+\end{align*}
+两线交于 $T=(1,2)$，$X=I_2(T)=(\tfrac45,\tfrac85)$。
+\[
+x_X^2+y_X^2=\tfrac{16}{5}=4x_X=2y_X .
+\]
+\end{frame}
+
+\begin{frame}[t]{第 4 课　INV-04 确定完整像直线}
+直径端点 $B=(0,-8)$，它的像为 $B'=(0,-\tfrac12)$。
+像是过 $B'$ 且垂直于 $OB$ 的整条直线。
+\[
+y=-\tfrac12.
+\]
+由圆线互换，这条直线上的每一点都能反演回原圆上的一个非零点。
+\end{frame}
+
+\begin{frame}[t]{第 5 课　E5-1 用方向角找回输入}
+$z=2+iy$，因此 $|e^z|=e^2$。反过来，对圆 $|w|=e^2$ 上任一点 $w$，
+取它的一个方向角 $\theta$，有
+\[
+e^{2+i\theta}=w .
+\]
+像是圆心 $O$、半径 $e^2$ 的整条圆周。
+\end{frame}
+
+\begin{frame}[t]{第 5 课　E5-2 用圆线互换找回输入}
+垂足 $H=(2,0)$，在单位圆反演下 $H'=(\tfrac12,0)$。
+像是以 $OH'$ 为直径、去掉 $O$ 的圆周。
+\[
+\left(u-\tfrac14\right)^2+v^2=\tfrac1{16},\qquad (u,v)\ne (0,0).
+\]
+圆周上任取非零点，反演后落在 $x=2$ 上。再反演一次即回到该点。
+\end{frame}

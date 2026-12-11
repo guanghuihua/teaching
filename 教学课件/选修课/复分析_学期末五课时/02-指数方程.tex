@@ -1,0 +1,141 @@
+% Needham, Visual Complex Analysis, 25th anniversary ed., §2.4.2 (pp. 89–90)
+% 和 §2.7.1 (p. 110)。平面映射与倒推输入取自原书，图形为课堂重绘。
+\LessonCover{复指数方程}{看到一个输出，怎样找全输入？}
+
+% 0–3 分钟：借上一课的一整圈回忆同一个输出对应不同的输入。
+\begin{frame}[t]{两个输入可以到同一点}
+  \[
+    z_1=1,\qquad z_2=1+2\pi\mathrm{i}.
+  \]
+  指出两个输入的实部和虚部。你能用上次的圆形轨迹解释
+  为什么它们的指数值相同吗？
+\end{frame}
+
+% 3–10 分钟：读图，问在已标两点之间是否还有一个输入能得到 i；
+% 再把一般式中的 2πi 与图中的竖直位移对应起来。
+\begin{frame}[t]{虚部增加一圈，输出重合}
+  \[
+    \mathrm{e}^{\,z+2\pi\mathrm{i}}=\mathrm{e}^{\,z}
+    \qquad(z\in\mathbb C)
+  \]
+  {\centering
+  \begin{tikzpicture}[x=4.6mm,y=4.6mm,font=\small]
+    \draw[gray,-latex] (-2.8,0)--(4.4,0) node[right] {\(x\)};
+    \draw[gray,-latex] (0,-.55)--(0,8.43) node[above] {\(y\)};
+    \node[below left,inner sep=1pt] at (0,0) {\(0\)};
+    \fill[blue!68!black] (0,{pi/2}) circle (1.65pt);
+    \fill[blue!68!black] (0,{5*pi/2}) circle (1.65pt);
+    \node[blue!68!black,left] at (0,{pi/2}) {\(\frac{\pi}{2}\mathrm{i}\)};
+    \node[blue!68!black,left] at (0,{5*pi/2}) {\(\frac{5\pi}{2}\mathrm{i}\)};
+    \draw[blue!68!black,line width=1.1pt,-latex] (1.05,{pi/2})--(1.05,{5*pi/2})
+      node[midway,right] {\(\text{增加 }2\pi\)};
+    \node at (0,-1.05) {输入平面};
+    \node at (8.7,4.2) {\(\xrightarrow{\ w=\mathrm{e}^{z}\ }\)};
+    \begin{scope}[shift={(16.45,3.28)},x=13mm,y=13mm]
+      \draw[gray,-latex] (-1.22,0)--(1.36,0) node[right] {\(u\)};
+      \draw[gray,-latex] (0,-1.21)--(0,1.25) node[above] {\(v\)};
+      \node[below left,inner sep=1pt] at (0,0) {\(0\)};
+      \draw[campusgreen!75,line width=.8pt] (0,0) circle[radius=1];
+      \draw[campusgreen,line width=1.1pt,-latex] (12:1)
+        arc[start angle=12,end angle=68,radius=1];
+      \fill[campusgreen] (0,1) circle (1.65pt);
+      \node[campusgreen,above right] at (0,1) {\(\mathrm{i}\)};
+    \end{scope}
+    \node at (16.45,-1.05) {输出平面};
+  \end{tikzpicture}\par}
+\end{frame}
+
+% 10–16 分钟：先留 90 秒在第 4 页，收集一个只写了一个答案的原稿，
+% 或由教师板写一个候选值，再用第 5 页解释解集。
+\begin{campuspractice}{从正虚轴上的 \(\mathrm{i}\) 倒推}
+  求满足 \(\mathrm{e}^z=\mathrm{i}\) 的所有复数 \(z\)。
+\end{campuspractice}
+
+\begin{frame}[t]{先找实部，再找所有角}
+  写 \(z=x+\mathrm{i}y\)，其中 \(x,y\in\mathbb R\)。
+  \begin{block}<2->{距离为 \(1\)}
+    \(\mathrm{e}^{\,x}=|\mathrm{i}|=1\)，所以 \(x=0\)。
+  \end{block}
+  \begin{block}<3->{方向朝正虚轴}
+    \(y=\dfrac{\pi}{2}+2k\pi\)，其中 \(k\in\mathbb Z\)。
+  \end{block}
+  \only<4->{%
+    \[
+      z=\mathrm{i}\left(\frac{\pi}{2}+2k\pi\right),\qquad k\in\mathbb Z.
+    \]
+  }
+\end{frame}
+
+% 16–21 分钟：从实指数的严格递增与单位圆的整圈重合给出必要性，
+% 反过来代入定义给出充分性。
+\begin{frame}[t]{什么时候输出完全相同}
+  设 \(z_1=x_1+\mathrm{i}y_1\)，\(z_2=x_2+\mathrm{i}y_2\)。
+  \begin{block}{距离相同}
+    \(\mathrm{e}^{\,x_1}=\mathrm{e}^{\,x_2}\) 即 \(x_1=x_2\)。
+  \end{block}
+  \begin{block}{方向相同}
+    \(C(y_1)=C(y_2)\) 即 \(y_2-y_1=2k\pi\)，其中 \(k\in\mathbb Z\)。
+  \end{block}
+  \[
+    \mathrm{e}^{\,z_1}=\mathrm{e}^{\,z_2}
+    \quad\Longleftrightarrow\quad
+    z_2-z_1=2k\pi\mathrm{i}\quad(k\in\mathbb Z).
+  \]
+\end{frame}
+
+% 21–27 分钟：示范非零输出的复原方法。同桌各讲一步再交换，
+% 将「可代回」与「已经找全」两件事分开核对。
+\begin{frame}[t]{给定任意非零输出}
+  设输出 \(w\neq 0\) 的模为 \(r>0\)，取它的一个方向角 \(\theta\)。
+  \begin{columns}[T,onlytextwidth]
+    \column{.62\textwidth}
+    \begin{block}{用实对数还原距离}
+      \(\mathrm{e}^{\,x}=r\)，所以 \(x=\ln r\)。
+    \end{block}
+    \begin{block}{把方向还原成所有角}
+      \(y=\theta+2k\pi\)，其中 \(k\in\mathbb Z\)。
+    \end{block}
+    \column{.34\textwidth}
+    \centering
+    \begin{tikzpicture}[x=15mm,y=15mm,font=\small]
+      \draw[gray,-latex] (-.30,0)--(1.84,0) node[right] {\(u\)};
+      \draw[gray,-latex] (0,-.27)--(0,1.52) node[above] {\(v\)};
+      \draw[campusgreen,line width=1.1pt,-latex] (0,0)--(39:1.65);
+      \draw[campusgreen,-latex] (.57,0) arc[start angle=0,end angle=39,radius=.57];
+      \node[campusgreen] at (.74,.25) {\(\theta\)};
+      \node[campusgreen,above left] at (39:.93) {\(r\)};
+      \node[campusgreen,above right] at (39:1.65) {\(w\)};
+      \node[below left,inner sep=1pt] at (0,0) {\(0\)};
+    \end{tikzpicture}
+  \end{columns}
+  \[
+    z=\ln r+\mathrm{i}(\theta+2k\pi),\qquad k\in\mathbb Z.
+  \]
+\end{frame}
+
+% 27–33 分钟：独立练习。E2-1 约 4 分钟，E2-2 约 2 分钟。
+\begin{campuspractice}{独立练习 1}
+  求所有满足 \(\mathrm{e}^z=2\mathrm{i}\) 的 \(z\)。
+\end{campuspractice}
+
+\begin{campuspractice}{独立练习 2}
+  方程 \(\mathrm{e}^z=0\) 有解吗？用模说明理由。
+\end{campuspractice}
+
+% 33–37 分钟：让两位学生分别汇报找全理由与零输出的判断。
+\begin{frame}[t]{核对所有解}
+  \begin{itemize}
+    \item 圈出解中由模决定的部分，给虚部中的整数参数作个解释。
+    \medskip
+    \item 对照输出为 \(0\) 的情形，检查取实对数前用了什么条件。
+  \end{itemize}
+\end{frame}
+
+% 37–40 分钟：先听学生完整解释，再让全班各写一句。
+\begin{campussummary}
+  \begin{itemize}
+    \item 给定一个非零输出，你怎样确定实部，又怎样找全虚部？
+    \medskip
+    \item 每个输入只有一个输出。为什么同一个输出仍可有多个输入？
+  \end{itemize}
+\end{campussummary}

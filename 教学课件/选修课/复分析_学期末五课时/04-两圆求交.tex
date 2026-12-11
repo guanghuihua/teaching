@@ -1,0 +1,157 @@
+% 教材：Needham, Visual Complex Analysis, 25th anniversary ed., §3.2.2，第142–143页。
+% 例题和独立练习来自 ../复数几何专题_圆反演/题库.md。
+\LessonCover{圆反演：两圆怎样求交？}{把两个过原点的圆变成两条直线。}
+\definecolor{InversionOrange}{HTML}{A34A1D}
+
+% 0—3 分钟。由第3课点反演形成轨迹猜想。
+\begin{frame}[t]{三个像点提示了什么？}
+  \begin{columns}[c,onlytextwidth]
+    \column{.47\textwidth}
+    \centering
+    \begin{tikzpicture}[x=1.03cm,y=1.03cm,font=\small,>=stealth]
+      \draw[->,gray] (-.4,0)--(4.5,0) node[right]{$x$};
+      \draw[->,gray] (0,-2.12)--(0,2.21) node[above]{$y$};
+      \draw[campusgreen,thick] (1,-2.04)--(1,2.08) node[above right]{$x=1$};
+      \foreach \h in {-1,1}{
+        \draw[gray,dashed] (0,0)--(2,{2*\h});
+        \fill[campusgreen] (1,\h) circle(2pt);
+        \fill[InversionOrange] (2,{2*\h}) circle(2pt);
+      }
+      \fill (0,0) circle(1.5pt) node[below left]{$O$};
+      \fill[campusgreen] (1,0) circle(2pt);
+      \fill[InversionOrange] (4,0) circle(2pt);
+    \end{tikzpicture}
+    \column{.50\textwidth}
+    以原点为反演中心，半径为 $2$。
+    \[
+      \begin{array}{rcl}
+        (1,1)&\longmapsto&(2,2)\\
+        (1,0)&\longmapsto&(4,0)\\
+        (1,-1)&\longmapsto&(2,-2)
+      \end{array}
+    \]
+    直线上所有点的像可能落在哪条曲线上？
+  \end{columns}
+\end{frame}
+
+% 3—10 分钟。已知 Q 是像，从 Q 反演回 P 更容易利用 x=1 条件。
+\begin{frame}[t]{从整条直线出发}
+  设 $P=(1,y)$ 是直线上的任意一点，反演像为 $Q=(u,v)$。
+  因为 $Q\ne O$，且再次反演可以找回 $P$，所以
+  \[
+    P=\frac{4}{u^2+v^2}(u,v).
+  \]
+  比较横坐标，得到
+  \[
+    1=\frac{4u}{u^2+v^2},
+    \qquad (u-2)^2+v^2=4.
+  \]
+  因此每个像点都在以 $(2,0)$ 为圆心、$2$ 为半径的圆上。
+\end{frame}
+
+% 10—16 分钟。让学生说出反过来的起点与需要排除的点。
+\begin{frame}[t]{圆上的点能否找回原像？}
+  \begin{columns}[c,onlytextwidth]
+    \column{.54\textwidth}
+    反过来，取圆上任意一点 $Q=(u,v)\ne O$。由圆的方程得到
+    \[
+      \frac{4u}{u^2+v^2}=1.
+    \]
+    所以 $I_2(Q)$ 在直线 $x=1$ 上，且 $I_2(I_2(Q))=Q$。
+    \par\medskip
+    像恰好覆盖图中的圆周，\alert{端点 $O$ 除外}。
+    \column{.43\textwidth}
+    \centering
+    \begin{tikzpicture}[x=1.01cm,y=1.01cm,font=\small,>=stealth]
+      \draw[->,gray] (-.43,0)--(4.58,0) node[right]{$u$};
+      \draw[->,gray] (0,-2.12)--(0,2.22) node[above]{$v$};
+      \draw[InversionOrange,thick] (2,0) circle(2);
+      \draw[InversionOrange] (0,0)--(4,0);
+      \fill[white] (0,0) circle(2.4pt);
+      \draw[InversionOrange] (0,0) circle(2.4pt) node[below left]{$O$};
+      \fill[InversionOrange] (4,0) circle(2pt) node[below right]{$(4,0)$};
+      \fill[InversionOrange] (2,2) circle(2pt) node[above right]{$Q$};
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+% 16—21 分钟。旋转坐标轴只改变读数方向，保留图形与反演条件。
+\begin{frame}[t]{换一条直线，圆的直径怎样定？}
+  \begin{columns}[c,onlytextwidth]
+    \column{.42\textwidth}
+    \centering
+    \begin{tikzpicture}[x=1.02cm,y=1.02cm,font=\small,>=stealth]
+      \draw[->,gray] (-.5,0)--(4.62,0) node[right]{$x$};
+      \draw[InversionOrange,thick] (2,0) circle(2);
+      \draw[campusgreen,thick] (1,-2.09)--(1,2.12) node[right]{$\ell$};
+      \draw[campusgreen] (1,.15)--(1.15,.15)--(1.15,0);
+      \fill[white] (0,0) circle(2.4pt);
+      \draw[InversionOrange] (0,0) circle(2.4pt) node[below left]{$O$};
+      \fill[campusgreen] (1,0) circle(2pt) node[below right]{$H$};
+      \fill[InversionOrange] (4,0) circle(2pt) node[below right]{$H'$};
+    \end{tikzpicture}
+    \column{.55\textwidth}
+    直线 $\ell$ 过垂足 $H$，且 $O\notin\ell$。沿射线 $OH$ 选正横轴，则 $\ell$ 的方程为 $x=d$，其中 $d=OH>0$。
+    \[
+      d=\frac{R^2u}{u^2+v^2}
+      \quad\Longleftrightarrow\quad
+      u^2+v^2=\frac{R^2}{d}u
+      \qquad (Q\ne O).
+    \]
+    直径端点为 $O$ 与 $H'=I_R(H)$。反过来，这个圆去掉 $O$ 后，像是过 $H$ 且垂直 $OH$ 的整条直线。
+  \end{columns}
+\end{frame}
+
+% 21—27 分钟。INV-E01：先让学生想出至少一个端点的像。
+\begin{campuspractice}{两圆的另一个交点在哪里？}
+  $O=(0,0)$，$A=(4,0)$，$B=(0,2)$。以 $OA,OB$ 为直径的两圆交于 $O$ 和 $X$。
+  以 $O$ 为中心、半径 $2$ 作圆反演，求 $X$。
+\end{campuspractice}
+
+\begin{frame}[t]{把两条直线的交点反演回去}
+  \begin{columns}[c,onlytextwidth]
+    \column{.51\textwidth}
+    两个圆各去掉 $O$，取反演像。
+    \[
+      \begin{array}{c@{\;\longmapsto\;}c}
+        \text{过 } A'=(1,0)\text{，垂直 }OA&x=1\\[1mm]
+        \text{过 } B'=(0,2)\text{，垂直 }OB&y=2
+      \end{array}
+    \]
+    两条像直线交于 $T=(1,2)$。
+    \[
+      X=I_2(T)=\frac{4}{1^2+2^2}(1,2)
+       =\left(\frac45,\frac85\right).
+    \]
+    \column{.46\textwidth}
+    \centering
+    \begin{tikzpicture}[x=.96cm,y=.96cm,font=\small,>=stealth]
+      \draw[->,gray] (-1.25,0)--(4.45,0) node[right]{$x$};
+      \draw[->,gray] (0,-2.12)--(0,2.55) node[above]{$y$};
+      \draw[campusgreen,thick] (2,0) circle(2);
+      \draw[InversionOrange,thick] (0,1) circle(1);
+      \draw[campusgreen,thick,dashed] (1,-2.02)--(1,2.40);
+      \draw[InversionOrange,thick,dashed] (-1.18,2)--(4.23,2);
+      \draw[gray,densely dotted] (0,0)--(1,2);
+      \fill (0,0) circle(1.5pt) node[below left]{$O$};
+      \fill[campusgreen] (4,0) circle(2pt) node[below right]{$A$};
+      \fill[InversionOrange] (0,2) circle(2pt) node[above left]{$B$};
+      \fill (1,2) circle(1.9pt) node[above right]{$T$};
+      \fill (0.8,1.6) circle(1.9pt) node[below left]{$X$};
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+% 27—33 分钟。INV-04。33—37 分钟停在题面，依据原始作答板演反馈。
+\begin{campuspractice}{负半轴上的直径怎样定位像直线？}
+  以原点 $O$ 为反演中心，半径为 $2$。令 $B=(0,-8)$。
+  点 $P$ 遍历以 $OB$ 为直径的圆，且 $P\ne O$。求 $P'$ 的完整轨迹。
+\end{campuspractice}
+
+% 37—40 分钟。口述原图与像图的关系，最后写一句解释。
+\begin{campussummary}
+  \begin{itemize}
+    \item 过反演中心的圆去掉中心后，怎样用直径确定那条像直线？
+    \item 为什么还要把两条直线的交点再反演一次？
+  \end{itemize}
+\end{campussummary}

@@ -1,0 +1,123 @@
+% 教材：Needham, Visual Complex Analysis, 25th anniversary ed., §3.2.1，第139–140页。
+% 改编自 ../复数几何专题_圆反演/圆反演.tex 与 题库.md。
+\LessonCover{圆反演：一个点怎样取像？}{沿原方向移动，远近怎样互换？}
+\definecolor{InversionOrange}{HTML}{A34A1D}
+
+% 0—3 分钟。学生分别指出原射线和新的方向。
+\begin{frame}[t]{哪一种移动保留了方向？}
+  上一课用模和方向读一个点。下面两种移动，哪一种保留了从 $O$ 出发的方向？
+  \begin{center}
+    \begin{tikzpicture}[x=.95cm,y=.95cm,font=\small,>=stealth]
+      \begin{scope}
+        \draw[->,gray] (-.28,0)--(3.48,0);
+        \draw[->,gray] (0,-.33)--(0,1.95);
+        \draw[campusgreen,thick] (0,0)--(2.75,1.38);
+        \fill (0,0) circle(1.5pt) node[below left]{$O$};
+        \fill[campusgreen] (2.75,1.38) circle(2pt) node[above right]{$P$};
+        \fill[InversionOrange] (1.1,.552) circle(2pt) node[above left]{$Q$};
+        \node[below] at (1.5,-.56) {甲};
+      \end{scope}
+      \begin{scope}[shift={(5,0)}]
+        \draw[->,gray] (-.28,0)--(3.48,0);
+        \draw[->,gray] (0,-.33)--(0,1.95);
+        \draw[campusgreen,thick] (0,0)--(2.75,1.38);
+        \draw[InversionOrange,thick] (0,0)--(1.1,1.31);
+        \fill (0,0) circle(1.5pt) node[below left]{$O$};
+        \fill[campusgreen] (2.75,1.38) circle(2pt) node[above right]{$P$};
+        \fill[InversionOrange] (1.1,1.31) circle(2pt) node[above left]{$Q$};
+        \node[below] at (1.5,-.56) {乙};
+      \end{scope}
+    \end{tikzpicture}
+  \end{center}
+  用手比画从 $O$ 出发的两条射线。
+\end{frame}
+
+% 3—10 分钟。示例 P=(4,0)；重心是两条件共同确定唯一像点。
+\begin{frame}[t]{两条条件确定反演点}
+  \begin{columns}[c,onlytextwidth]
+    \column{.45\textwidth}
+    \centering
+    \begin{tikzpicture}[x=.81cm,y=.81cm,font=\small,>=stealth]
+      \draw[gray,dashed] (0,0) circle(2);
+      \draw[->,gray] (-.2,0)--(4.6,0);
+      \fill (0,0) circle(1.6pt) node[below left]{$O$};
+      \draw[gray] (2,-.09)--(2,.09);
+      \node[below] at (2,-.10) {$2$};
+      \fill[InversionOrange] (1,0) circle(2pt) node[above]{$P'$};
+      \fill[campusgreen] (4,0) circle(2pt) node[above]{$P$};
+      \node[below] at (4,-.10) {$4$};
+      \node[text=gray] at (-.44,-1.45) {$R=2$};
+    \end{tikzpicture}
+    \column{.52\textwidth}
+    以 $O$ 为圆心、$R>0$ 为半径。
+    \par\medskip
+    给定 $P\ne O$，反演点 $P'$ 满足两条条件。
+    \begin{enumerate}
+      \item $P'$ 在射线 $OP$ 上。
+      \item $OP\cdot OP'=R^2$。
+    \end{enumerate}
+    图中 $OP=4$，所以 $OP'=1$。
+  \end{columns}
+\end{frame}
+
+% 10—16 分钟。先停留于 INV-01，让学生独立画图并写式。
+\begin{campuspractice}{在射线上标出像点}
+  反演圆的半径为 $2$。点 $P$ 到圆心 $O$ 的距离为 $8$。
+  \par 画出射线 $OP$，标出像点 $P'$，并写出距离 $OP'$。
+\end{campuspractice}
+
+\begin{frame}[t]{再反演一次会回到哪里？}
+  设 $OP=t>0$。沿同一条射线连续反演两次。
+  \[
+    t \ \longmapsto\ \frac{R^2}{t}
+      \ \longmapsto\ \frac{R^2}{R^2/t}=t .
+  \]
+  \begin{center}
+    \begin{tabular}{c@{\qquad}c@{\qquad}c}
+      圆内的非圆心点 & 圆周上的点 & 圆外的点 \\[1mm]
+      $0<t<R$ & $t=R$ & $t>R$ \\
+      $OP'>R$ & $P'=P$ & $OP'<R$
+    \end{tabular}
+  \end{center}
+  \medskip
+  因为 $R^2>0$，圆心 $O$ 无法满足距离乘积条件。
+\end{frame}
+
+% 16—21 分钟。先学生补出正实数伸缩倍数，再介绍共轭。
+\begin{frame}[t]{用复数表示同射线上的伸缩}
+  以 $O$ 为原点，令 $P$ 对应 $z=x+iy\ne0$。
+  \par\medskip
+  从 $P$ 到 $P'$ 的伸缩倍数是正实数
+  \[
+    \frac{OP'}{OP}=\frac{R^2}{OP^2}=\frac{R^2}{|z|^2}.
+  \]
+  把 $x-iy$ 记作共轭复数 $\overline z$，由 $z\overline z=|z|^2$ 得
+  \[
+     I_R(z)=\frac{R^2}{|z|^2}\,z=\frac{R^2}{\overline z}
+     \qquad (z\ne0).
+  \]
+\end{frame}
+
+% 21—27 分钟。INV-02；学生先依据圆周点固定判断，再验算。
+\begin{campuspractice}{用一个圆周点检验公式}
+  以单位圆为反演圆。用 $z=i$ 检查 $1/z$ 和 $1/\overline z$ 哪个符合圆反演的定义。
+\end{campuspractice}
+
+% 27—33 分钟。INV-03 两个候选点等距，必须检验方向。
+\begin{campuspractice}{两个候选点中，谁是像点？}
+  以原点为反演中心，半径为 $2$。给定 $P=(-2,2)$，
+  候选像点是 $U=(-1,1)$ 和 $V=(-1,-1)$。请选出一个并说明理由。
+\end{campuspractice}
+
+% I3-1 本组课时自编。33—37 分钟保留此页，由教师组织板演反馈。
+\begin{campuspractice}{已知像点，怎样找回原来的点？}
+  以原点为反演中心，半径为 $2$。若 $Q=(0,-\tfrac12)$ 是 $P$ 的反演点，求 $P$ 的坐标并说明依据。
+\end{campuspractice}
+
+% 37—40 分钟。学生先说，再请同伴根据定义核对。
+\begin{campussummary}
+  \begin{itemize}
+    \item 画出一对原像与像点，在图上指出两条定义条件。
+    \item 用这两条条件解释，怎样从像点找回原来的点？
+  \end{itemize}
+\end{campussummary}
