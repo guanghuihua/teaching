@@ -2,6 +2,7 @@
 % 高中园习题课模板。main.tex 为逐题讲评，practice.tex 仅放映题面。
 % 题源：《三维设计 数学 必修 第一册（人教 A 版适用）》教师用书
 % 5.3 诱导公式，PDF 164–165、168–170 页。原题分层及题号与纸书一致。
+% 补充题按两张勾选照片取自湘教版教材第 174–175 页，详见 textbook.tex。
 \documentclass[UTF8,10pt,aspectratio=169,fontset=none]{ctexbeamer}
 \newcommand{\GYPracticeTemplatePath}{../../../习题课模板/高中园版/}
 \input{\GYPracticeTemplatePath 高中园习题课版式.tex}
@@ -12,7 +13,7 @@
 \definecolor{GuideBlue}{HTML}{245CA7}
 \hypersetup{pdfpagemode=UseNone,bookmarksopen=true}
 \title{课时跟踪检测 38、39}
-\subtitle{《三维设计》必修第一册　　5.3　诱导公式}
+\subtitle{《三维设计》5.3 诱导公式　　湘教版教材第 174、175 页}
 \author{}
 \ifdefined\PracticeOnly
   \date{课堂练习}
@@ -46,16 +47,17 @@
 \newcommand{\Base}{\def\GroupID{A}\def\GroupName{四基落实练}}
 \newcommand{\Plus}{\def\GroupID{B}\def\GroupName{能力提升练}}
 \newcommand{\Extra}{\def\GroupID{C}\def\GroupName{素养培优练}}
+\newcommand{\SetTitle}{检测 \SetID}
 % 每个小问有独立定位点。讲解另起一页，白板书写区域不叠加答案。
 % 参数为定位号、原题号、讲解标题、题面和讲解。
 \NewDocumentCommand{\Task}{m m m +m +m}{%
   \begin{frame}[t,label=Q\SetID\GroupID#1]
-    \frametitle{检测 \SetID\quad \GroupName\enspace #2}
+    \frametitle{\SetTitle\quad \GroupName\enspace #2}
     \Setup #4\par\vspace*{35mm}
   \end{frame}
   \ifdefined\PracticeOnly\else
     \begin{frame}[t]
-      \frametitle{检测 \SetID\quad \GroupName\enspace #2\quad #3}
+      \frametitle{\SetTitle\quad \GroupName\enspace #2\quad #3}
       \Setup #5\par
     \end{frame}
   \fi}
@@ -67,7 +69,7 @@
   \addtobeamertemplate{footline}{}{%
     \begin{GYCanvas}
       \node[anchor=west,inner sep=0pt,font=\footnotesize,text=InkGreen]
-        at (25,86) {\hyperlink{M38}{#1}\qquad\hyperlink{M39}{#2}\qquad\hyperlink{Summary}{课堂小结}};
+        at (25,86) {\hyperlink{M38}{#1}\qquad\hyperlink{M39}{#2}\qquad\hyperlink{MBook}{教材习题}\qquad\hyperlink{Summary}{课堂小结}};
     \end{GYCanvas}}}
 \MenuFoot{检测 38}{检测 39}
 \input{figures.tex}
@@ -134,6 +136,7 @@
   \end{columns}
 \end{frame}
 \input{test39.tex}
+\input{textbook.tex}
 
 \section{课堂小结}
 \begin{frame}[t,label=Summary]{课堂小结}

@@ -1,0 +1,303 @@
+% 选题依据为 教学课件/必修一/ 下的原始照片，勾选标在大题号旁，保留全部小问。
+% 微信图片_20261215082803_1123_12.jpg  第 174 页练习 1、2、3。
+% 微信图片_20261215082804_1124_12.jpg  第 175 页习题 5.2 第 5、6、7、8、9 题。
+% 逐式对照《湘教版高中数学必修 第一册.pdf》第 181、182 页。讲解独立推导。
+\section{湘教版教材　第 174、175 页}
+\def\SetID{T}
+\newcommand{\BookRow}[3]{%
+  \noindent\hyperlink{QT#1}{\makebox[14mm][l]{\Key{#2}}#3}\par\vspace{1.65mm}}
+\newcommand{\BookPart}[2]{\hyperlink{QT#1}{\Point{（#2）}}}
+\begin{frame}[t,label=MBook]{教材习题\quad 同角三角函数的基本关系与诱导公式}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.48\textwidth}
+      \large\IndexHead{第 174 页\quad 练习}
+      \vspace{2mm}
+      \BookRow{A1a}{1（1）}{余弦的化简}
+      \BookRow{A1b}{1（2）}{正弦的化简}
+      \BookRow{A2a}{2（1）}{已知正弦求另一角的正弦}
+      \BookRow{A2b}{2（2）}{已知正弦求另一角的正切}
+      \BookRow{A3a}{3（1）}{分式化简}
+      \BookRow{A3b}{3（2）}{含正切的乘积化简}
+    \end{column}
+    \begin{column}{.48\textwidth}
+      \large\IndexHead{第 175 页\quad 习题 5.2}
+      \vspace{2mm}
+      \BookRow{B5}{5}{由正弦求余弦和正切}
+      \BookRow{B6a}{6（1）}{证明分式恒等式}
+      \BookRow{B6b}{6（2）}{证明平方关系式}
+      \BookRow{B7a}{7}{求三角函数值}
+      \hspace*{5mm}\BookPart{B7a}{1}\BookPart{B7b}{2}\BookPart{B7c}{3}\BookPart{B7d}{4}\BookPart{B7e}{5}
+      \par\vspace{1.65mm}
+      \BookRow{B8}{8}{特殊角的混合运算}
+      \BookRow{B9a}{9（1）}{两个角的正弦值}
+      \BookRow{B9b}{9（2）}{相差半周的两个角}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 第 174 页，练习 1–3。
+\renewcommand{\SetTitle}{教材 174 页}
+\def\GroupID{A}\def\GroupName{练习}
+\Task{1a}{1（1）}{先分出一个半周}{
+  化简 $\cos\left(\dfrac{3\pi}{2}-\alpha\right)$。
+}{
+  记 $u=\dfrac{\pi}{2}-\alpha$，则 $\dfrac{3\pi}{2}-\alpha=\pi+u$。
+  \[
+    \begin{aligned}
+      \cos\left(\frac{3\pi}{2}-\alpha\right)
+        &=\cos(\pi+u)\\
+        &=\Point{-\cos u}\\
+        &=-\cos\left(\frac{\pi}{2}-\alpha\right)
+         =\Key{-\sin\alpha}.
+    \end{aligned}
+  \]
+  取 $\alpha=\dfrac{\pi}{2}$ 检验，原式为 $\cos\pi=-1$。
+}
+
+\Task{1b}{1（2）}{角增加半周，正弦变号}{
+  化简 $\sin\left(\dfrac{3\pi}{2}+\alpha\right)$。
+}{
+  把 $\dfrac{\pi}{2}+\alpha$ 看成一个角。
+  \[
+    \begin{aligned}
+      \sin\left(\frac{3\pi}{2}+\alpha\right)
+        &=\sin\left[\pi+\left(\frac{\pi}{2}+\alpha\right)\right]\\
+        &=-\sin\left(\frac{\pi}{2}+\alpha\right)
+         =\Key{-\cos\alpha}.
+    \end{aligned}
+  \]
+  取 $\alpha=0$ 检验，原式为 $\sin\dfrac{3\pi}{2}=-1$。
+}
+
+\Task{2a}{2（1）}{能确定余弦的符号吗？}{
+  已知 $\sin(\pi+\alpha)=\dfrac13$，计算
+  $\sin\left(\dfrac{\pi}{2}+\alpha\right)$。
+}{
+  由 $\sin(\pi+\alpha)=-\sin\alpha$，得 $\sin\alpha=-\dfrac13$。
+  \[
+    \cos^2\alpha=1-\sin^2\alpha=1-\frac19=\frac89.
+  \]
+  角 $\alpha$ 的终边可能在第三象限，也可能在第四象限，余弦有两个可能值。
+  \[
+    \sin\left(\frac{\pi}{2}+\alpha\right)
+      =\cos\alpha=\Key{\pm\frac{2\sqrt2}{3}}.
+  \]
+}
+
+\Task{2b}{2（2）}{两个结果的符号怎样配对？}{
+  已知 $\sin(\pi+\alpha)=\dfrac13$，计算
+  $\tan\left(\dfrac{\pi}{2}-\alpha\right)$。
+}{
+  $\sin\alpha=-\dfrac13$，所以分母 $\sin\alpha$ 不为零。
+  \[
+    \tan\left(\frac{\pi}{2}-\alpha\right)
+     =\frac{\cos\alpha}{\sin\alpha}=\Point{-3\cos\alpha}.
+  \]
+  第（1）问的结果是 $\cos\alpha$，两问的结果必异号。
+  \[
+    \begin{array}{c@{\qquad}c@{\qquad}c}
+      \text{终边位置}&\cos\alpha&\tan\left(\frac{\pi}{2}-\alpha\right)\\[2mm]
+      \text{第三象限}&-\dfrac{2\sqrt2}{3}&\Key{2\sqrt2}\\[2mm]
+      \text{第四象限}&\dfrac{2\sqrt2}{3}&\Key{-2\sqrt2}
+    \end{array}
+  \]
+}
+
+\Task{3a}{3（1）}{分母的两个因子相同}{
+  化简 $\dfrac{\sin^2\left(\alpha-\frac{\pi}{2}\right)}
+    {\cos(\alpha-3\pi)\sin\left(\frac{3\pi}{2}+\alpha\right)}$。
+}{
+  $\sin\left(\alpha-\dfrac\pi2\right)=-\cos\alpha$，平方后得到 $\cos^2\alpha$。
+  \Space
+  分母中，$\cos(\alpha-3\pi)=-\cos\alpha$，
+  $\sin\left(\dfrac{3\pi}{2}+\alpha\right)=-\cos\alpha$。
+  \[
+    \text{原式}=\frac{(-\cos\alpha)^2}{(-\cos\alpha)(-\cos\alpha)}
+         =\Key{1}\qquad(\cos\alpha\ne0).
+  \]
+  若 $\cos\alpha=0$，原分母为零，此时不能约分。
+}
+
+\Task{3b}{3（2）}{把正切写成正弦与余弦的比}{
+  化简 $1+\cos\left(\dfrac{\pi}{2}+\alpha\right)
+     \sin\left(\dfrac{\pi}{2}-\alpha\right)\tan(\pi+\alpha)$。
+}{
+  原式中的 $\tan(\pi+\alpha)$ 有意义，故 $\cos\alpha\ne0$。
+  \[
+    \begin{aligned}
+      \text{原式}
+        &=1+\Point{(-\sin\alpha)}\cos\alpha\tan\alpha\\
+        &=1-\sin\alpha\cos\alpha\cdot\frac{\sin\alpha}{\cos\alpha}\\
+        &=1-\sin^2\alpha\\
+        &=\Key{\cos^2\alpha}\qquad(\cos\alpha\ne0).
+    \end{aligned}
+  \]
+}
+
+% 第 175 页，习题 5.2 第 5–9 题。
+\renewcommand{\SetTitle}{教材 175 页}
+\def\GroupID{B}\def\GroupName{习题 5.2\enspace}
+\Task{5}{5}{余弦与正切必须异号}{
+  已知 $\sin\alpha=-\dfrac13$，求 $\cos\alpha$，$\tan\alpha$ 的值。
+}{
+  由 $\sin\alpha=-\dfrac13$ 得 $\cos^2\alpha=\dfrac89$。又
+  $\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}=-\dfrac{1}{3\cos\alpha}$。
+  \Space
+  因为 $\sin\alpha<0$，终边在第三或第四象限，两种情况分别为
+  \[
+  \begin{array}{c@{\qquad}c@{\qquad}c}
+    \text{终边位置}&\cos\alpha&\tan\alpha\\[2mm]
+    \text{第三象限}&-\dfrac{2\sqrt2}{3}&\Key{\dfrac{\sqrt2}{4}}\\[2mm]
+    \text{第四象限}&\dfrac{2\sqrt2}{3}&\Key{-\dfrac{\sqrt2}{4}}
+  \end{array}
+  \]
+  检验每一组，$\cos\alpha\tan\alpha$ 都等于 $-\dfrac13$。
+}
+
+\Task{6a}{6（1）}{把分母化为平方差}{
+  求证 $\dfrac{\cos\alpha}{1-\sin\alpha}=\dfrac{1+\sin\alpha}{\cos\alpha}$。
+}{
+  两边均有意义时，$\cos\alpha\ne0$，从而 $\sin\alpha\ne\pm1$。
+  \Space
+  左边的分子、分母同乘 $1+\sin\alpha$，得到
+  \[
+    \begin{aligned}
+      \frac{\cos\alpha}{1-\sin\alpha}
+       &=\frac{\cos\alpha(1+\sin\alpha)}{(1-\sin\alpha)(1+\sin\alpha)}\\
+       &=\frac{\cos\alpha(1+\sin\alpha)}{\Point{1-\sin^2\alpha}}
+        =\frac{\cos\alpha(1+\sin\alpha)}{\Point{\cos^2\alpha}}\\
+       &=\Key{\frac{1+\sin\alpha}{\cos\alpha}}.
+    \end{aligned}
+  \]
+}
+
+\Task{6b}{6（2）}{从右边提取正切的平方}{
+  求证 $\tan^2\beta\cdot\sin^2\beta=\tan^2\beta-\sin^2\beta$。
+}{
+  当 $\cos\beta\ne0$ 时，由 $\tan\beta=\dfrac{\sin\beta}{\cos\beta}$ 得
+  $\Point{\sin^2\beta=\tan^2\beta\cos^2\beta}$。
+  \Space
+  从右边出发，
+  \[
+    \begin{aligned}
+      \tan^2\beta-\sin^2\beta
+       &=\tan^2\beta-\tan^2\beta\cos^2\beta\\
+       &=\tan^2\beta\,(1-\cos^2\beta)\\
+       &=\Key{\tan^2\beta\cdot\sin^2\beta}.
+    \end{aligned}
+  \]
+  全程没有除以 $\sin\beta$，因此也保留了 $\sin\beta=0$ 的情形。
+}
+
+\Task{7a}{7（1）}{去掉五个周角}{
+  求 $\sin1920\degc$ 的值。
+}{
+  $1920\degc=5\times360\degc+120\degc$，终边在第二象限。
+  \[
+    \begin{aligned}
+      \sin1920\degc&=\sin120\degc\\
+       &=\sin(180\degc-60\degc)\\
+       &=\sin60\degc=\Key{\frac{\sqrt3}{2}}.
+    \end{aligned}
+  \]
+}
+
+\Task{7b}{7（2）}{利用余弦的偶性}{
+  求 $\cos\left(-\dfrac{26}{3}\pi\right)$ 的值。
+}{
+  由 $\cos(-x)=\cos x$，先把负角化为正角。
+  \[
+    \begin{aligned}
+      \cos\left(-\frac{26}{3}\pi\right)
+       &=\cos\left(4\times2\pi+\frac{2\pi}{3}\right)\\
+       &=\cos\left(\pi-\frac{\pi}{3}\right)\\
+       &=-\cos\frac{\pi}{3}=\Key{-\frac12}.
+    \end{aligned}
+  \]
+  $\dfrac{2\pi}{3}$ 在第二象限，余弦值为负。
+}
+
+\Task{7c}{7（3）}{原角比 $8\pi$ 少多少？}{
+  求 $\tan\left(\dfrac{47}{6}\pi\right)$ 的值。
+}{
+  $\dfrac{47\pi}{6}$ 比 $8\pi$ 少 $\dfrac{\pi}{6}$。正切的周期是 $\pi$，因此
+  \[
+    \begin{aligned}
+      \tan\frac{47\pi}{6}
+       &=\tan\left(8\pi-\frac{\pi}{6}\right)\\
+       &=\tan\left(-\frac{\pi}{6}\right)\\
+       &=-\tan\frac{\pi}{6}=\Key{-\frac{\sqrt3}{3}}.
+    \end{aligned}
+  \]
+}
+
+\Task{7d}{7（4）}{负角加上三个周角}{
+  求 $\cos\left(-\dfrac{23\pi}{4}\right)$ 的值。
+}{
+  将原角加上三个周角，得到同终边角
+  \[
+    -\frac{23\pi}{4}+3\times2\pi
+       =-\frac{23\pi}{4}+\frac{24\pi}{4}=\Point{\frac\pi4}.
+  \]
+  因此
+  \[
+    \cos\left(-\frac{23\pi}{4}\right)
+       =\cos\frac\pi4=\Key{\frac{\sqrt2}{2}}.
+  \]
+}
+
+\Task{7e}{7（5）}{用正切的奇性确定符号}{
+  求 $\tan\left(-\dfrac{16\pi}{3}\right)$ 的值。
+}{
+  利用正切的周期 $\pi$，在原角上加 $5\pi$，得 $-\dfrac{\pi}{3}$。
+  \[
+    \begin{aligned}
+      \tan\left(-\frac{16\pi}{3}\right)
+       &=\tan\left(-\frac{16\pi}{3}+5\pi\right)\\
+       &=\tan\left(-\frac{\pi}{3}\right)\\
+       &=-\tan\frac{\pi}{3}=\Key{-\sqrt3}.
+    \end{aligned}
+  \]
+  加上 $5\pi$ 后终边反向，正切值保持不变。
+}
+
+\Task{8}{8}{哪些项可以相消？}{
+  求值 $\sqrt3\cos420\degc+\tan330\degc+\sin(-60\degc)$。
+}{
+  $420\degc=360\degc+60\degc$，$330\degc=360\degc-30\degc$。
+  \[
+    \begin{aligned}
+      \text{原式}&=\sqrt3\cos60\degc-\tan30\degc-\sin60\degc\\
+      &=\Point{\frac{\sqrt3}{2}}-\frac{\sqrt3}{3}-\Point{\frac{\sqrt3}{2}}\\
+      &=\Key{-\frac{\sqrt3}{3}}.
+    \end{aligned}
+  \]
+  首项与末项相消，结果正好等于 $\tan330\degc$。
+}
+
+\Task{9a}{9（1）}{两个角的和为 $\pi$}{
+  已知 $\sin\left(\dfrac{\pi}{2}-\alpha\right)=\dfrac12$，计算
+  $\sin\left(\dfrac{\pi}{2}+\alpha\right)$。
+}{
+  设 $u=\dfrac\pi2-\alpha$，则 $\dfrac{\pi}{2}+\alpha=\pi-u$。
+  \[
+    \sin\left(\frac{\pi}{2}+\alpha\right)
+      =\sin(\pi-u)=\sin u=\Key{\frac12}.
+  \]
+  也可以把两个正弦都化成 $\cos\alpha$，直接得到它们相等。
+}
+
+\Task{9b}{9（2）}{两个角的差为 $\pi$}{
+  已知 $\sin\left(\dfrac{\pi}{2}-\alpha\right)=\dfrac12$，计算
+  $\sin\left(\dfrac{3\pi}{2}-\alpha\right)$。
+}{
+  仍记 $u=\dfrac\pi2-\alpha$，所求角比 $u$ 大 $\pi$。
+  \[
+    \begin{aligned}
+      \sin\left(\frac{3\pi}{2}-\alpha\right)
+        &=\sin\left[\pi+\left(\frac{\pi}{2}-\alpha\right)\right]\\
+        &=\sin(\pi+u)=-\sin u=\Key{-\frac12}.
+    \end{aligned}
+  \]
+  \Result{两角之和为 $\pi$ 时，正弦相等。两角之差为 $\pi$ 时，正弦互为相反数。}
+}
