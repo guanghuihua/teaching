@@ -1,0 +1,78 @@
+% 检测 38、39 的讲解示意图。所有长度均以毫米为单位。
+\tikzset{
+  detect diagram/.style={x=1mm,y=1mm,>={Stealth[length=1.7mm,width=1.15mm]},
+    line cap=round,every node/.style={font=\small,inner sep=1pt}},
+  detect axis/.style={->,black!80,line width=.45pt},
+  detect circle/.style={black!65,line width=.55pt},
+  detect guide/.style={GuideBlue,densely dashed,line width=.65pt},
+  detect ray/.style={InkGreen,line width=1pt}
+}
+
+% 38 四基 3。P 的横纵坐标同为负，终边与负半轴的夹角为 60 度。
+\newcommand{\RayFigure}{%
+  \begin{tikzpicture}[detect diagram]
+    \coordinate (P) at (240:22mm);
+    \draw[detect axis] (-23,0) -- (17,0) node[below] {$x$};
+    \draw[detect axis] (0,-23) -- (0,13) node[left] {$y$};
+    \node[above right] at (0,0) {$O$};
+    \draw[detect guide] (-11,0) node[above] {$a$} -- (P)
+      -- (0,{-11*sqrt(3)}) node[right] {$-3$};
+    \draw[detect ray,->] (0,0) -- (240:27mm);
+    \draw[GuideBlue,->,line width=.65pt] (180:5.5mm)
+      arc[start angle=180,end angle=240,radius=5.5mm];
+    \node[GuideBlue] at (210:9mm) {$60^\circ$};
+    \fill[InkGreen] (P) circle[radius=.65mm]
+      node[left=1mm] {$P(a,-3)$};
+  \end{tikzpicture}%
+}
+
+% 38 提升 1。取一对关于 y 轴对称的终边，虚线连接等高的单位圆交点。
+\newcommand{\MirrorFigure}{%
+  \begin{tikzpicture}[detect diagram]
+    \draw[detect circle] (0,0) circle[radius=16mm];
+    \draw[detect axis] (-20,0) -- (21,0) node[below] {$x$};
+    \draw[detect axis] (0,-19) -- (0,21) node[left] {$y$};
+    \node[below left] at (0,0) {$O$};
+    \draw[detect guide] (42:16mm) -- (138:16mm);
+    \draw[detect ray,->] (0,0) -- (42:21mm) node[right] {$\alpha$};
+    \draw[detect ray,->] (0,0) -- (138:21mm) node[left] {$\beta$};
+    \foreach \a in {42,138}
+      \fill[GuideBlue] (\a:16mm) circle[radius=.75mm];
+  \end{tikzpicture}%
+}
+
+% 38 提升 5（2）。两个点都满足 y=-2x，且在单位圆上。
+\newcommand{\ParityFigure}{%
+  \begin{tikzpicture}[detect diagram]
+    \coordinate (E) at ({-16/sqrt(5)},{32/sqrt(5)});
+    \coordinate (D) at ({16/sqrt(5)},{-32/sqrt(5)});
+    \draw[detect circle] (0,0) circle[radius=16mm];
+    \draw[detect axis] (-20,0) -- (21,0) node[below] {$x$};
+    \draw[detect axis] (0,-20) -- (0,21) node[right] {$y$};
+    \node[below left] at (0,0) {$O$};
+    \draw[detect ray] (0,0) -- (E);
+    \draw[GuideBlue,line width=1pt] (0,0) -- (D);
+    \fill[InkGreen] (E) circle[radius=.75mm]
+      node[above left=.6mm] {$k$ 为偶数};
+    \fill[GuideBlue] (D) circle[radius=.75mm]
+      node[below right=.6mm] {$k$ 为奇数};
+  \end{tikzpicture}%
+}
+
+% 39 提升 2。空心点表示开区间的两个端点。
+\newcommand{\RangeFigure}{%
+  \begin{tikzpicture}[detect diagram]
+    \draw[detect circle] (0,0) circle[radius=16mm];
+    \draw[detect axis] (-20,0) -- (21,0) node[below] {$x$};
+    \draw[detect axis] (0,-20) -- (0,21) node[left] {$y$};
+    \node[above left] at (0,0) {$O$};
+    \draw[detect guide] (-120:16mm) -- (0,0) -- (-30:16mm);
+    \draw[InkGreen,line width=1.7pt] (-120:16mm)
+      arc[start angle=-120,end angle=-30,radius=16mm];
+    \foreach \a in {-120,-30}
+      \draw[draw=InkGreen,fill=white,line width=.85pt]
+        (\a:16mm) circle[radius=.85mm];
+    \node[InkGreen,below left=1mm] at (-120:16mm) {$-120^\circ$};
+    \node[InkGreen,below right=1mm] at (-30:16mm) {$-30^\circ$};
+  \end{tikzpicture}%
+}

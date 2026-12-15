@@ -1,0 +1,317 @@
+% 检测 38，第一课时 诱导公式二、三、四。纸书 162 页，PDF 164 页。
+\Base
+\Task{1}{1}{先确定余弦的符号}{
+  已知 $\sin(\alpha-\pi)=-\dfrac8{17}$，$\alpha\in\left(\dfrac\pi2,\dfrac{3\pi}2\right)$，则 $\cos\alpha$ 的值为\Pick
+  \Four{$-\dfrac{15}{17}$}{$\dfrac{15}{17}$}{$\pm\dfrac{15}{17}$}{$-\dfrac8{15}$}
+}{
+  由 $\sin(\alpha-\pi)=-\sin\alpha$ 得
+  \[
+    \sin\alpha=\frac8{17}.
+  \]
+  在区间 $\left(\dfrac\pi2,\dfrac{3\pi}2\right)$ 内，终边落在左半平面，故 \Point{$\cos\alpha<0$}。
+  \[
+    \cos\alpha=-\sqrt{1-\sin^2\alpha}
+        =-\sqrt{1-\left(\frac8{17}\right)^2}
+        =\Key{-\frac{15}{17}}.
+  \]
+  \Result{选 A。}
+}
+
+\Task{2}{2}{负角加上整周角}{
+  $\dfrac{\tan150\degc\,(-\cos420\degc)}{\sin(-1050\degc)}$ 的值为\Pick
+  \Four{$\dfrac12$}{$-\dfrac12$}{$\dfrac{\sqrt3}3$}{$-\dfrac{\sqrt3}3$}
+}{
+  分母中的角加上三个周角，$-1050\degc+3\times360\degc=30\degc$。
+  \Space
+  分子中，$\tan150\degc=-\tan30\degc$，而 $-\cos420\degc=-\cos60\degc$。
+  \[
+    \frac{(-\tan30\degc)(-\cos60\degc)}{\sin30\degc}
+    =\frac{\left(-\frac{\sqrt3}{3}\right)\left(-\frac12\right)}{\frac12}
+    =\Key{\frac{\sqrt3}{3}}.
+  \]
+  \Result{选 C。两个负因子相乘，结果为正。}
+}
+
+\Task{3}{3}{由终边上的点求正切}{
+  已知 $600\degc$ 角的终边上有一点 $P(a,-3)$，则 $a$ 的值为\Pick
+  \Four{$\sqrt3$}{$-\sqrt3$}{$\dfrac{\sqrt3}3$}{$-\dfrac{\sqrt3}3$}
+}{
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.60\linewidth}
+      $600\degc=360\degc+240\degc$，终边在第三象限，所以 $a<0$。
+      \[
+        \frac{-3}{a}=\tan240\degc=\tan60\degc=\sqrt3.
+      \]
+      所以 $a=-\dfrac3{\sqrt3}=-\sqrt3$。
+      \Result{选 B。}
+    \end{column}
+    \begin{column}{.38\linewidth}\centering\RayFigure\end{column}
+  \end{columns}
+}
+
+\Task{4}{4}{逐项检查负号}{
+  （多选）下列化简正确的是\Pick
+  \TwoRows{$\tan(\pi+1)=\tan1$}
+    {$\dfrac{\sin(-\alpha)}{\tan(360\degc-\alpha)}=\cos\alpha$}
+    {$\dfrac{\sin(\pi-\alpha)}{\cos(\pi+\alpha)}=\tan\alpha$}
+    {$\dfrac{\cos(\pi-\alpha)\tan(-\pi-\alpha)}{\sin(2\pi-\alpha)}=1$}
+}{
+  在各式有意义的条件下，逐项化简左边。
+  \[
+  \begin{aligned}
+    \text{A}\quad &\tan(\pi+1)=\tan1,
+    &\text{B}\quad &\frac{-\sin\alpha}{-\tan\alpha}=\cos\alpha,\\[2mm]
+    \text{C}\quad &\frac{\sin\alpha}{-\cos\alpha}=\Point{-\tan\alpha},
+    &\text{D}\quad &\frac{(-\cos\alpha)(-\tan\alpha)}{-\sin\alpha}=\Point{-1}.
+  \end{aligned}
+  \]
+  D 项分子中的两个负号相消，分母还保留一个负号。
+  \Result{选 A、B。}
+}
+
+\Task{5}{5}{分子、分母同除以余弦}{
+  设 $\tan(5\pi+\alpha)=m$，则
+  $\dfrac{\sin(\alpha+3\pi)+\cos(\pi+\alpha)}{\sin(-\alpha)-\cos(\pi+\alpha)}$ 的值等于\Pick
+  \Four{$\dfrac{m+1}{m-1}$}{$\dfrac{m-1}{m+1}$}{$-1$}{$1$}
+}{
+  因为 $\tan(5\pi+\alpha)=\tan\alpha=m$，所以 $\cos\alpha\ne0$。
+  \[
+    \begin{aligned}
+    \text{原式}
+    &=\frac{-\sin\alpha-\cos\alpha}{-\sin\alpha+\cos\alpha}\\
+    &=\frac{\tan\alpha+1}{\tan\alpha-1}
+      =\Key{\frac{m+1}{m-1}}.
+    \end{aligned}
+  \]
+  \Result{选 A。原分母不为零，故 $m\ne1$。}
+}
+
+\Task{6}{6}{由角的范围确定正负}{
+  已知 $\sin(\pi-\alpha)=\log_8\dfrac14$，且 $\alpha\in\left(-\dfrac\pi2,0\right)$，则
+  $\tan(2\pi-\alpha)$ 的值为\Blank 。
+}{
+  $\sin\alpha=\sin(\pi-\alpha)=\log_8\dfrac14=-\dfrac23$。
+  \Space
+  角 $\alpha$ 在第四象限，所以 $\cos\alpha=\sqrt{1-\sin^2\alpha}=\dfrac{\sqrt5}{3}$。
+  \[
+    \tan(2\pi-\alpha)=-\tan\alpha
+    =-\frac{\sin\alpha}{\cos\alpha}
+    =\frac{2}{\sqrt5}=\Key{\frac{2\sqrt5}{5}}.
+  \]
+  \Result{检验时可看终边。$2\pi-\alpha$ 的终边在第一象限，正切为正。}
+}
+
+\Task{7}{7}{两个角的和为 $\pi$}{
+  已知 $\sin\left(\alpha+\dfrac\pi6\right)=\dfrac13$，则
+  $\sin\left(\dfrac{5\pi}6-\alpha\right)$ 的值为\Blank 。
+}{
+  把已知角看成一个整体，记 $u=\alpha+\dfrac\pi6$。
+  \[
+     \frac{5\pi}6-\alpha=\pi-\Point{\left(\alpha+\frac\pi6\right)}=\pi-u.
+  \]
+  两角互补，正弦值相等。
+  \[
+     \sin\left(\frac{5\pi}6-\alpha\right)
+        =\sin(\pi-u)=\sin u=\Key{\frac13}.
+  \]
+}
+
+\Task{8}{8}{由乘积的符号确定象限}{
+  已知 $\sin(\alpha+\pi)=\dfrac45$，且 $\sin\alpha\cos\alpha<0$，
+  \Space
+  求 $\dfrac{2\sin(\alpha-\pi)+3\tan(3\pi-\alpha)}{4\cos(\alpha-3\pi)}$ 的值。
+}{
+  $\sin\alpha=-\dfrac45$，又 $\sin\alpha\cos\alpha<0$，故 \Point{$\cos\alpha>0$}。
+  \Space
+  由平方关系得 $\cos\alpha=\dfrac35$，于是 $\tan\alpha=-\dfrac43$。
+  \[
+    \begin{aligned}
+      \text{原式}
+      &=\frac{-2\sin\alpha-3\tan\alpha}{-4\cos\alpha}\\
+      &=\frac{2\left(-\frac45\right)+3\left(-\frac43\right)}{4\cdot\frac35}
+       =\Key{-\frac73}.
+    \end{aligned}
+  \]
+}
+
+% 纸书 162–163 页（PDF 164–165 页）。提升第 1 题的题干与选项跨页。
+\Plus
+\Task{1}{1}{对称点的纵坐标相同}{
+  （多选）在平面直角坐标系中，若角 $\alpha$ 与角 $\beta$ 的始边均与\par
+  $x$ 轴的非负半轴重合，终边关于 $y$ 轴对称，则下列等式恒成立的是\Pick
+  \TwoRows{$\sin(\alpha+\pi)=\sin\beta$}{$\sin(\alpha-\pi)=-\sin\beta$}
+    {$\sin(-\alpha)=\sin\beta$}{$\sin(2\pi-\alpha)=-\sin\beta$}
+}{
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.60\linewidth}
+      两终边与单位圆的交点关于 $y$ 轴对称，\par
+      纵坐标相同，故 \Point{$\sin\beta=\sin\alpha$}。
+      \Space
+      四个左式都等于 $-\sin\alpha$，即 $-\sin\beta$。
+      \Space
+      取 $\alpha=\dfrac\pi6$，$\beta=\dfrac{5\pi}6$，即可排除 A、C。
+      \Result{选 B、D。}
+    \end{column}
+    \begin{column}{.38\linewidth}\centering\MirrorFigure\end{column}
+  \end{columns}
+}
+
+\Task{2}{2}{开平方时保留绝对值}{
+  化简 $\sqrt{1+2\sin(\pi-2)\cdot\cos(\pi-2)}$ 得\Pick
+  \TwoRows{$\sin2+\cos2$}{$\cos2-\sin2$}{$\sin2-\cos2$}{$\pm(\cos2-\sin2)$}
+}{
+  因为 $\sin(\pi-2)=\sin2$，$\cos(\pi-2)=-\cos2$，所以
+  \[
+  \begin{aligned}
+    \text{原式}&=\sqrt{\sin^2 2+\cos^2 2-2\sin2\cos2}\\
+               &=\sqrt{(\sin2-\cos2)^2}=\Point{|\sin2-\cos2|}.
+  \end{aligned}
+  \]
+  这里的 $2$ 表示 $2$ 弧度。由 $\dfrac\pi2<2<\pi$ 得 $\sin2>0$，$\cos2<0$。
+  \Result{原式为 $\sin2-\cos2$，选 C。}
+}
+
+\Task{3}{3}{自变量增加 1 后哪些项变号？}{
+  设 $f(x)=a\sin(\pi x+\alpha)+b\cos(\pi x+\beta)+5$，$\alpha,\beta$ 均为实数，
+  若 $f(2024)=10$，则 $f(2025)$ 的值为\Blank 。
+}{
+  将 $x$ 换成 $x+1$，正弦、余弦的角都增加了 $\pi$。
+  \[
+    \begin{aligned}
+      f(x)&=\phantom{-}a\sin(\pi x+\alpha)+b\cos(\pi x+\beta)+\Point{5},\\
+      f(x+1)&=-a\sin(\pi x+\alpha)-b\cos(\pi x+\beta)+\Point{5}.
+    \end{aligned}
+  \]
+  两式相加，三角函数项相消，$f(x)+f(x+1)=10$。
+  \Result{因此 $f(2025)=10-f(2024)=0$。}
+}
+
+\newcommand{\FuncThirtyEight}{%
+  已知 $f(\alpha)=\dfrac{\sin(\pi+\alpha)\cos(2\pi-\alpha)\tan(-\alpha)}
+    {\tan(-\pi-\alpha)\sin(-\pi-\alpha)}$。\Space}
+\Task{4a}{4（1）}{约分前检查分母}{
+  \FuncThirtyEight
+  （1）化简 $f(\alpha)$。
+}{
+  原式中正切有意义且分母不为零，所以 $\sin\alpha\ne0$，$\cos\alpha\ne0$。
+  \Space
+  分母中的两个因子分别为
+  \[
+     \tan(-\pi-\alpha)=-\tan\alpha,\qquad
+     \sin(-\pi-\alpha)=\Point{\sin\alpha}.
+  \]
+  \[
+    f(\alpha)=\frac{(-\sin\alpha)\cos\alpha(-\tan\alpha)}
+       {(-\tan\alpha)\sin\alpha}
+    =\Key{-\cos\alpha}\qquad
+    \left(\alpha\ne\frac{k\pi}2,\ k\in\mathbb Z\right).
+  \]
+}
+
+\Task{4b}{4（2）}{第三象限的余弦为负}{
+  \FuncThirtyEight
+  （2）若 $\alpha$ 是第三象限角，且 $\sin(\alpha-\pi)=\dfrac15$，求 $f(\alpha)$ 的值。
+}{
+  由 $\sin(\alpha-\pi)=-\sin\alpha=\dfrac15$ 得 $\sin\alpha=-\dfrac15$。
+  \Space
+  $\alpha$ 是第三象限角，故
+  \[
+    \cos\alpha=-\sqrt{1-\sin^2\alpha}
+       =-\sqrt{1-\frac1{25}}=-\frac{2\sqrt6}{5}.
+  \]
+  代入第（1）问的结果，得
+  \[
+    f(\alpha)=-\cos\alpha=\Key{\frac{2\sqrt6}{5}}.
+  \]
+}
+
+\Task{4c}{4（3）}{负角如何化到一周内？}{
+  \FuncThirtyEight
+  （3）若 $\alpha=-\dfrac{31\pi}3$，求 $f(\alpha)$ 的值。
+}{
+  将 $-\dfrac{31\pi}3$ 加上 $6$ 个周角，得
+  \[
+    -\frac{31\pi}3+6\times2\pi=\frac{5\pi}3.
+  \]
+  由第（1）问，$f(\alpha)=-\cos\alpha$。因此
+  \[
+    f\left(-\frac{31\pi}3\right)
+        =-\cos\frac{5\pi}3=-\cos\frac\pi3=\Key{-\frac12}.
+  \]
+}
+
+\newcommand{\SecondQuadrant}{已知 $\alpha$ 是第二象限角，且 $\tan\alpha=-2$。\Space}
+\Task{5a}{5（1）}{先用平方差公式降次}{
+  \SecondQuadrant
+  （1）求 $\cos^4\alpha-\sin^4\alpha$ 的值。
+}{
+  用平方差公式分解，再利用 $\cos^2\alpha+\sin^2\alpha=1$。
+  \[
+    \begin{aligned}
+      \cos^4\alpha-\sin^4\alpha
+      &=(\cos^2\alpha+\sin^2\alpha)(\cos^2\alpha-\sin^2\alpha)\\
+      &=\frac{\cos^2\alpha-\sin^2\alpha}{\cos^2\alpha+\sin^2\alpha}\\
+      &=\frac{1-\tan^2\alpha}{1+\tan^2\alpha}
+        =\frac{1-4}{1+4}=\Key{-\frac35}.
+    \end{aligned}
+  \]
+  这一步只用到了 $\tan^2\alpha$，无须分别求正弦和余弦。
+}
+
+\Task{5b}{5（2）}{按整数的奇偶性分两类}{
+  \SecondQuadrant
+  （2）设角 $k\pi+\alpha\ (k\in\mathbb Z)$ 的终边与单位圆 $x^2+y^2=1$ 交于点 $P$，\par
+  求点 $P$ 的坐标。
+}{
+  $\sin\alpha=-2\cos\alpha$，所以 $5\cos^2\alpha=1$。第二象限内 $\cos\alpha<0$。
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.59\linewidth}
+      \Key{$k$ 为偶数时}，终边与 $\alpha$ 的终边重合。
+      \[
+        P\left(-\frac{\sqrt5}{5},\frac{2\sqrt5}{5}\right).
+      \]
+      \Point{$k$ 为奇数时}，终边反向，两坐标都变号。
+      \[
+        P\left(\frac{\sqrt5}{5},-\frac{2\sqrt5}{5}\right).
+      \]
+    \end{column}
+    \begin{column}{.39\linewidth}\centering\ParityFigure\end{column}
+  \end{columns}
+}
+
+% 纸书 163 页（PDF 165 页）。原书培优练仅一道题，原题未编号。
+\Extra
+\newcommand{\ChooseOne}{%
+  从下列三个条件中任选一个，所选条件为\Blank 。\par\vspace{1.5mm}
+  ① 点 $P(1,3)$ 在角 $\alpha$ 的终边上\qquad ② $\sin\alpha=3\cos\alpha$\qquad
+  ③ $\dfrac{\sin\alpha+\cos\alpha}{\sin\alpha-\cos\alpha}=2$\par\vspace{2mm}}
+\Task{a}{（1）}{三个条件都能求出正切}{
+  \ChooseOne
+  （1）计算 $\dfrac{2\cos(\pi-\alpha)-3\sin(\pi+\alpha)}{4\cos(-\alpha)+\sin(2\pi-\alpha)}$ 的值。
+}{
+  选①，由终边上点的坐标得 $\tan\alpha=\dfrac31=3$。
+  \Space
+  选②，由 $\sin\alpha=3\cos\alpha$ 知 $\cos\alpha\ne0$，故 $\tan\alpha=3$。
+  \Space
+  选③，交叉相乘得 $\sin\alpha+\cos\alpha=2(\sin\alpha-\cos\alpha)$，即条件②。
+  \[
+     \text{原式}=\frac{-2\cos\alpha+3\sin\alpha}{4\cos\alpha-\sin\alpha}
+       =\frac{-2+3\tan\alpha}{4-\tan\alpha}=\Key{7}.
+  \]
+  条件①还限定了象限，计算这个分式只需知道正切值。
+}
+
+\Task{b}{（2）}{用平方关系构造分母}{
+  \ChooseOne
+  （2）计算 $4\sin\alpha\cos\alpha+2\cos^2\alpha$ 的值。
+}{
+  已知 $\tan\alpha=3$。用 $\sin^2\alpha+\cos^2\alpha$ 作分母，再同除以 $\cos^2\alpha$。
+  \[
+    \begin{aligned}
+      4\sin\alpha\cos\alpha+2\cos^2\alpha
+       &=\frac{4\sin\alpha\cos\alpha+2\cos^2\alpha}{\sin^2\alpha+\cos^2\alpha}\\
+       &=\frac{4\tan\alpha+2}{\tan^2\alpha+1}
+        =\frac{4\times3+2}{3^2+1}=\Key{\frac75}.
+    \end{aligned}
+  \]
+}
