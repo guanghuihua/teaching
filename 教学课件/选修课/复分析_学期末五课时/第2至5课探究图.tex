@@ -1,0 +1,394 @@
+% !TeX program = xelatex
+% 本文件为原第 2 至 5 课的插图与课堂练习，页序见配套教案。
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\IfFontExistsTF{Microsoft YaHei}{\setCJKsansfont{Microsoft YaHei}}{}
+\makeatletter
+\def\input@path{{../../高中园Beamer模板/}}
+\makeatother
+\graphicspath{{../../高中园Beamer模板/}}
+\usetheme{GaoZhongYuan}
+\usefonttheme{professionalfonts}
+\usepackage{unicode-math}
+\setmathfont{STIX Two Math}
+\usetikzlibrary{arrows.meta,calc,angles,decorations.markings}
+\hypersetup{pdftitle={复分析选修课第 2 至 5 课探究图}}
+\ProvideDocumentEnvironment{campuspractice}{m +b}
+  {\begin{frame}[t]{#1}#2\par\vspace*{35mm}\end{frame}}{}
+\definecolor{pine}{HTML}{126831}
+\definecolor{rust}{HTML}{A3461E}
+\definecolor{axis}{HTML}{435355}
+\definecolor{band}{HTML}{EDF5EF}
+\definecolor{before}{HTML}{126831}
+\definecolor{after}{HTML}{A3461E}
+\definecolor{guide}{HTML}{677672}
+\definecolor{orig}{HTML}{126831}
+\definecolor{dest}{HTML}{A3461E}
+\definecolor{ink}{HTML}{203532}
+\definecolor{auxil}{HTML}{747D82}
+\definecolor{minor}{HTML}{D4DDDB}
+\tikzset{
+  shapeOrig/.style={draw=orig,line width=.92pt},
+  shapeDest/.style={draw=dest,line width=.92pt},
+  refline/.style={line width=.46pt,auxil},
+  plotaxis/.style={refline,-{Stealth[length=1.45mm]}},
+  helper/.style={line width=.58pt,auxil,dash pattern=on 2.3pt off 1.8pt},
+  legend/.style={font=\fontsize{9.8pt}{12pt}\selectfont,text=ink},
+  marklabel/.style={font=\fontsize{10pt}{12pt}\selectfont,inner sep=1.3pt},
+  dot/.style={circle,draw=white,line width=.4pt,fill=#1,inner sep=0pt,minimum size=3.9pt},
+}
+\newcommand{\startfig}{\begin{tikzpicture}[x=1cm,y=1cm,text=ink,font=\fontsize{10pt}{12pt}\selectfont]
+\path[use as bounding box] (0,0) rectangle (16,6.1);
+\draw[minor,line width=.4pt] (8,.42)--(8,5.75);}
+\newcommand{\stopfig}{\end{tikzpicture}}
+\tikzset{halfarrow/.style={postaction={decorate},
+  decoration={markings,mark=at position .50 with {\arrow{Stealth[length=1.7mm,width=1.4mm]}}}},
+  guidebox/.style={line width=.78pt,guide,dash pattern=on 3.3pt off 2pt},
+  edge/.style={line width=1.18pt,line join=round,line cap=round},
+  lab/.style={inner sep=1.6pt,font=\fontsize{10.2}{11.5}\selectfont},
+  panel/.style={font=\fontsize{10.5}{12}\selectfont\bfseries,inner sep=0pt}}
+
+\begin{document}
+% 第 2 课原第 9 页后。Needham §2.4.2 图 2.19、§2.7.1 图 2.36，以及第 5 章图 5.13。
+\begin{frame}{两个输入为什么落在同一点？}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,text=ink,font=\fontsize{10}{12}\selectfont,
+    arrow/.style={-{Stealth[length=1.85mm,width=1.4mm]}},
+    coord/.style={axis,line width=.5pt,arrow},
+    guide/.style={axis,line width=.55pt,dash pattern=on 3.3pt off 2.2pt},
+    main/.style={pine,line width=1.12pt},
+    second/.style={rust,line width=1.12pt},
+    every node/.style={inner sep=1.1pt}]
+  \path[use as bounding box] (0,0) rectangle (16,6.1);
+  \fill[white] (0,0) rectangle (16,6.1);
+  \node[font=\bfseries\fontsize{10.5}{12}\selectfont] at (3.46,5.73) {输入平面};
+  \node[font=\bfseries\fontsize{10.5}{12}\selectfont] at (12.48,5.73) {输出平面};
+  \pgfmathsetmacro{\xx}{3.03+.5*ln(2)}
+  \pgfmathsetmacro{\yy}{1.36+.75*pi}
+  \pgfmathsetmacro{\yb}{1.36-.25*pi}
+  \pgfmathsetmacro{\yt}{1.36+pi}
+  \fill[band] (.35,1.36) rectangle (6.55,\yt);
+  \draw[guide] (.35,\yt)--(6.55,\yt);
+  \draw[coord] (.31,1.36)--(6.68,1.36) node[below left=2pt] {$x$};
+  \draw[coord] (3.03,.20)--(3.03,5.23) node[left=2pt] {$y$};
+  \node[anchor=south east] at (2.98,{\yt+.03}) {$2\pi$};
+  \node[below left=1pt] at (3.03,1.36) {$0$};
+  \draw[axis,line width=.55pt] (2.95,\yb)--(3.09,\yb);
+  \node[left] at (2.94,\yb) {$-\pi/2$};
+  \draw[main] (\xx,.15)--(\xx,5.21);
+  \node[pine,right] at ({\xx+.05},4.94) {$x=\ln 2$};
+  \draw[second] (.35,\yy)--(6.55,\yy);
+  \node[rust,anchor=south east] at (6.50,{\yy+.035}) {$y=3\pi/2$};
+  \filldraw[draw=white,fill=ink,line width=.55pt] (\xx,\yy) circle (2.4pt);
+  \filldraw[draw=white,fill=ink,line width=.55pt] (\xx,\yb) circle (2.4pt);
+  \draw[axis,thin] (3.55,\yb)--(4.10,\yb);
+  \draw[axis,line width=.45pt,{Stealth[length=1.50mm]}-{Stealth[length=1.50mm]}]
+    (4.03,{\yb+.02}) -- (4.03,{\yy-.02}) node[midway,right] {$2\pi$};
+  \draw[axis,arrow,line width=.78pt] (7.1,2.89)--(8.93,2.89) node[midway,above=2pt,text=ink] {$w=\mathrm{e}^{z}$};
+  \begin{scope}[shift={(12.48,2.97)},x=.91cm,y=.91cm]
+    \draw[coord] (-3.28,0)--(3.36,0) node[below left=2pt] {$u$};
+    \draw[coord] (0,-2.88)--(0,2.55) node[right=2pt] {$v$};
+    \draw[main] (0,0) circle[radius=2];
+    \node[pine,anchor=west] at (1.52,1.64) {$|w|=2$};
+    \draw[second,arrow] (0,0)--(0,-2.93);
+    \draw[rust,fill=white,line width=.86pt] (0,0) circle[radius=2.2pt];
+    \node[above left] at (-.075,.07) {$O$};
+    \draw[guide] (-2.95,-2)--(2.95,-2);
+    \draw[axis,line width=.6pt] (0,-1.74)--(.26,-1.74)--(.26,-2);
+    \filldraw[draw=white,fill=ink,line width=.6pt] (0,-2) circle[radius=2.5pt];
+    \node[below left] at (-.04,-2.04) {$-2\mathrm{i}$};
+  \end{scope}
+\end{tikzpicture}}\par
+\smallskip
+只保留 $0\leqslant y<2\pi$ 这一带，哪个点留下来？为什么上边界要去掉？
+\end{frame}
+
+% 第 3 课原第 3 页后看左图，第 7 页后回看右图。教材第 3 章图 3.1。
+\begin{frame}{怎样找到同一条射线上的反演点？}
+\centering
+\resizebox{\linewidth}{!}{%
+\startfig
+\node[legend] at (4,5.76) {半径为 $2$ 的圆与切线 $PT$};
+\node[legend] at (12,5.76) {单位圆反演与复倒数};
+\begin{scope}[shift={(2.89,2.90)},x=1.075cm,y=1.075cm]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (4,0);
+  \coordinate (T) at (1,{sqrt(3)});
+  \coordinate (H) at (1,0);
+  \draw[shapeOrig] (O) circle[radius=2];
+  \draw[refline] (O)--(P);
+  \draw[shapeOrig] (O)--(T)--(P);
+  \draw[dest,line width=.8pt] (O)--(H);
+  \draw[dest,line width=.65pt,dashed] (T)--(H);
+  \pic[draw=auxil,line width=.46pt,angle radius=2.45mm]{right angle=O--T--P};
+  \pic[draw=auxil,line width=.46pt,angle radius=2.15mm]{right angle=P--H--T};
+  \node[dot=ink] at (O) {}; \node[below left,marklabel] at (O) {$O$};
+  \node[dot=orig] at (P) {}; \node[below,marklabel,text=orig,yshift=-1pt] at (P) {$P$};
+  \node[dot=orig] at (T) {}; \node[above right,marklabel,text=orig] at (T) {$T$};
+  \node[dot=dest] at (H) {}; \node[below,marklabel,text=dest,yshift=-1pt] at (H) {$H$};
+\end{scope}
+\node at (4,.34) {$OT=2,\quad OP=4,\quad TH\perp OP$};
+\begin{scope}[shift={(11.26,2.12)},x=1.41cm,y=1.41cm]
+  \draw[plotaxis] (-1.6,0)--(2.77,0) node[right,marklabel] {$x$};
+  \draw[plotaxis] (0,-1.25)--(0,2.23) node[left,marklabel,xshift=-1pt] {$y$};
+  \draw[shapeOrig] (0,0) circle[radius=1];
+  \node[below left,marklabel] at (0,0) {$O$};
+  \node[dot=orig] at (0,2) {};
+  \node[right,marklabel,text=orig,xshift=3pt] at (0,2) {$P=2i$};
+  \node[dot=dest] at (0,.5) {};
+  \draw[auxil,line width=.33pt,densely dotted] (.08,.5)--(1.16,.5);
+  \node[right,marklabel,text=dest] at (1.18,.5) {$U=i/2$};
+  \node[dot=ink] at (0,-.5) {};
+  \draw[auxil,line width=.33pt,densely dotted] (.08,-.5)--(1.16,-.5);
+  \node[right,marklabel] at (1.18,-.5) {$V=-i/2$};
+\end{scope}
+\stopfig}\par
+\smallskip
+左图中哪两个三角形相似？右图中哪个点是 $P$ 的反演点？
+\end{frame}
+
+% 第 4 课原第 6 页后。教材第 3 章图 3.3，课堂例题 INV-E01。
+\begin{frame}{两条直线的交点怎样回到原图？}
+\centering
+\resizebox{\linewidth}{!}{%
+\startfig
+\node[legend] at (4,5.76) {原图\quad 过 $O$ 的两个圆};
+\node[legend] at (12,5.76) {像图\quad 两条直线};
+\begin{scope}[shift={(2.40,2.79)},x=1.07cm,y=1.07cm]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (4,0);
+  \coordinate (B) at (0,2);
+  \coordinate (X) at (.8,1.6);
+  \draw[refline] (A)--(O)--(B);
+  \draw[shapeOrig] (2,0) circle[radius=2];
+  \draw[shapeOrig] (0,1) circle[radius=1];
+  \draw[helper] (O)--(1.08,2.16);
+  \node[dot=ink] at (O) {}; \node[below left,marklabel] at (O) {$O$};
+  \node[dot=orig] at (A) {}; \node[right,marklabel,text=orig,xshift=1pt] at (A) {$A$};
+  \node[dot=orig] at (B) {}; \node[above,marklabel,text=orig,yshift=1pt] at (B) {$B$};
+  \node[dot=orig] at (X) {}; \node[above right,marklabel,text=orig,xshift=6.5pt,yshift=9pt] at (X) {$X$};
+\end{scope}
+\begin{scope}[shift={(11.05,2.79)},x=1.07cm,y=1.07cm]
+  \coordinate (O) at (0,0);
+  \coordinate (Ap) at (1,0);
+  \coordinate (Bp) at (0,2);
+  \coordinate (T) at (1,2);
+  \draw[plotaxis] (-1.88,0)--(3.56,0) node[right,marklabel] {$x$};
+  \draw[plotaxis] (0,-1.93)--(0,2.35) node[left,marklabel] {$y$};
+  \draw[shapeDest] (1,-1.93)--(1,2.35);
+  \draw[shapeDest] (-1.88,2)--(3.56,2);
+  \draw[helper] (O)--(T);
+  \node[dot=ink] at (O) {}; \node[below left,marklabel] at (O) {$O$};
+  \node[dot=dest] at (Ap) {}; \node[below right,marklabel,text=dest] at (Ap) {$A'$};
+  \node[dot=dest] at (Bp) {}; \node[below left,marklabel,text=dest] at (Bp) {$B'$};
+  \node[dot=dest] at (T) {}; \node[above right,marklabel,text=dest,xshift=1pt] at (T) {$T$};
+  \node[right,marklabel,text=dest,xshift=1pt] at (1,-1.64) {$x=1$};
+  \node[below,marklabel,text=dest,yshift=-1pt] at (3.03,2) {$y=2$};
+\end{scope}
+\stopfig}\par
+\smallskip
+反演半径为 $2$。已知 $T=(1,2)$，请沿虚线定位原图中的 $X$。
+\end{frame}
+
+% 第 5 课原第 3 页后插入。第 4 章图 4.5 与第 5 章图 5.1。
+\begin{frame}{正方形经过平方后，哪条边还是直的？}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,text=ink,lab]
+\path[use as bounding box] (0,0) rectangle (16,6.1);
+\fill[white] (0,0) rectangle (16,6.1);
+\node[panel] at (2.53,5.69) {输入正方形};
+\node[panel] at (8.0,5.69) {平方后的像\quad $s=\tfrac12$};
+\node[panel] at (13.42,5.69) {平方后的像\quad $s=\tfrac1{10}$};
+\begin{scope}[shift={(1.43,1.35)},x=2.2cm,y=2.2cm]
+\fill[before!5] (0,0) rectangle (1,1);
+\draw[edge,before] (0,1)--(1,1)--(1,0);
+\draw[edge,before,halfarrow] (0,0)--(1,0);
+\draw[edge,before,halfarrow] (0,0)--(0,1);
+\foreach \x/\y in {0/0,1/0,0/1,1/1} \fill[before] (\x,\y) circle(1.65pt);
+\node[below left] at (0,0) {$A=i$};
+\node[below right] at (1,0) {$B$};
+\node[above right] at (1,1) {$C$};
+\node[above left] at (0,1) {$D$};
+\node[left] at (0,.5) {$s$};
+\node[below] at (.5,0) {$s$};
+\end{scope}
+% With z=i+s(a+bi), the exact normalised image is
+% (-b+s*(a*a-b*b)/2, a+s*a*b). Each boundary is a quadratic arc.
+\foreach \step/\origin in {.5/9.10,.1/14.52}{
+  \begin{scope}[shift={(\origin,1.35)},x=2.2cm,y=2.2cm]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at ({\step/2},1);
+  \coordinate (C) at (-1,{1+\step});
+  \coordinate (D) at ({-1-\step/2},0);
+  % Exact quadratic Bezier control points are obtained from the initial tangent.
+  \coordinate (AB) at (0,.5);
+  \coordinate (BC) at ({\step/2-.5},{1+\step/2});
+  \coordinate (CD) at ({-1-\step/2},{(1+\step)/2});
+  \coordinate (DA) at (-.5,0);
+  \fill[after!5] (A) .. controls ($(A)!{2/3}!(AB)$) and ($(B)!{2/3}!(AB)$) .. (B) .. controls ($(B)!{2/3}!(BC)$) and ($(C)!{2/3}!(BC)$) .. (C) .. controls ($(C)!{2/3}!(CD)$) and ($(D)!{2/3}!(CD)$) .. (D) .. controls ($(D)!{2/3}!(DA)$) and ($(A)!{2/3}!(DA)$) .. (A)--cycle;
+  \draw[guidebox] (0,0) rectangle (-1,1);
+  \draw[edge,after] (B) .. controls ($(B)!{2/3}!(BC)$) and ($(C)!{2/3}!(BC)$) .. (C) .. controls ($(C)!{2/3}!(CD)$) and ($(D)!{2/3}!(CD)$) .. (D);
+  \draw[edge,after,halfarrow] (A) .. controls ($(A)!{2/3}!(AB)$) and ($(B)!{2/3}!(AB)$) .. (B);
+  \draw[edge,after,halfarrow] (A) .. controls ($(A)!{2/3}!(DA)$) and ($(D)!{2/3}!(DA)$) .. (D);
+  \foreach \pt in {A,B,C,D} \fill[after] (\pt) circle(1.65pt);
+  \node[below right] at (A) {$A'$};
+  \node[above right] at (B) {$B'$};
+  \node[above left] at (C) {$C'$};
+  \node[below left] at (D) {$D'$};
+  \end{scope}
+}
+\node[font=\fontsize{9.5}{11}\selectfont] at (8,.35)
+  {两幅像都从 $A'=-1$ 量起，把长度 $2s$ 画成同样长。灰色虚线是用来比较的正方形。};
+\end{tikzpicture}}\par
+\smallskip
+当 $s$ 变小时，哪一幅像更接近虚线正方形？你能用平方展开解释吗？
+\end{frame}
+
+% 第 5 课 27–33 分钟。答案及讲评见第 2 至 5 课探究教案第 8 页。
+\begin{campuspractice}{独立练习　从 $i$ 出发的短箭头}
+在 $w=z^2$ 下，从 $i$ 出发走 $h$，像箭头为 $\Delta w=2ih+h^2$。\par\medskip
+分别取 $h=0.1$ 和 $h=0.1i$，写出实际像箭头，
+并求偏差 $h^2$ 的长度占 $2ih$ 长度的百分比。
+\end{campuspractice}
+
+\begin{campuspractice}{独立练习　把起点移到原点}
+仍取 $w=z^2$。从 $0$ 向右、向上各画一支长为 $s$ 的箭头，$s>0$。\par\medskip
+将每支箭头的起点和终点分别平方，画出两支新的箭头，标明夹角。
+\end{campuspractice}
+
+% 第 2 课备用。比较连续跟随的输入和每次只在半开带里选出的输入。
+\begin{frame}{输出绕了一圈，输入也回到起点了吗？}
+\centering
+令 $w=e^z$。从 $z=\ln 2$ 出发，让右图的点逆时针走一圈。\par
+\smallskip
+\begin{tikzpicture}[x=1cm,y=1cm,text=ink,font=\small]
+  \path[use as bounding box] (0,0) rectangle (13,4.65);
+  \draw[plotaxis] (.7,.55)--(5.1,.55) node[right] {$x$};
+  \draw[plotaxis] (2.4,.26)--(2.4,4.34) node[left] {$y$};
+  \draw[before,line width=1pt] (2.76,.26)--(2.76,4.34);
+  \foreach \j/\lab in {1/{\pi/2},2/{\pi},3/{3\pi/2},4/{2\pi}}{
+    \draw[helper] (2.4,{.55+.82*\j})--(2.76,{.55+.82*\j});
+    \node[left] at (2.4,{.55+.82*\j}) {$\lab$};
+  }
+  \node[dot=before] at (2.76,.55) {};
+  \node[above right] at (2.76,.55) {起点 $\ln 2$};
+  \draw[plotaxis] (5.8,2.22)--(7.2,2.22) node[midway,above] {$e^z$};
+  \begin{scope}[shift={(10.25,2.22)}]
+    \draw[refline] (-2,0)--(2,0) (0,-1.74)--(0,1.74);
+    \foreach \a in {0,90,180,270}{
+      \draw[dest,line width=1pt,halfarrow] (\a:1.68) arc (\a:{\a+90}:1.68);
+      \node[dot=dest] at (\a:1.68) {};
+    }
+    \node[right,fill=white,inner sep=1.8pt] at (1.73,0) {$2$};
+    \node[left,fill=white,inner sep=1.8pt] at (-1.73,0) {$-2$};
+    \node[above] at (0,1.68) {$2i$};
+    \node[below] at (0,-1.68) {$-2i$};
+  \end{scope}
+\end{tikzpicture}\par
+请在左图中连续跟着走，每过四分之一圈标出一个输入。最后停在哪里？
+\end{frame}
+
+% 第 4 课，独立练习的最后两分钟。
+\begin{campuspractice}{两圆在反演中心相切，像线会怎样？}
+两个不同的圆在 $O$ 相切。以 $O$ 为反演中心，半径为 $2$。\par\medskip
+两个圆都去掉 $O$ 后，各自的像是一条直线。判断这两条直线的位置关系，并说明理由。
+\end{campuspractice}
+
+% 第 4 课备用。Needham 图 3.15 的课堂特例，左侧圆链由右侧等圆反演得到。
+\begin{frame}{反演后，五个圆为何一样大？}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,text=ink,font=\small]
+  \path[use as bounding box] (0,0) rectangle (13,5.6);
+  \node[legend] at (3.15,5.35) {原图\quad 两圆在 $O$ 相切};
+  \node[legend] at (10.0,5.35) {像图\quad 两条平行线};
+  \begin{scope}[shift={(1.05,2.57)},x=1.07cm,y=1.07cm]
+    \draw[shapeOrig] (1,0) circle[radius=1] (2,0) circle[radius=2];
+    \foreach \n in {-2,...,2}{
+      \pgfmathsetmacro{\denom}{2+\n*\n}
+      \draw[dest,fill=dest!7,line width=.67pt]
+        ({6/\denom},{4*\n/\denom}) circle[radius={2/\denom}];
+    }
+    \node[dot=ink] at (0,0) {};
+    \node[left] at (0,0) {$O$};
+  \end{scope}
+  \draw[plotaxis] (5.91,2.57)--(7.2,2.57) node[midway,above] {$I_2$};
+  \begin{scope}[shift={(8.5,2.57)},x=1cm,y=1cm]
+    \foreach \x in {1,2}{
+      \draw[shapeOrig] (\x,-2.33)--(\x,2.33);
+    }
+    \node[left] at (1,1.73) {$x=1$};
+    \node[right] at (2,1.73) {$x=2$};
+    \foreach \n in {-2,...,2}{
+      \draw[dest,fill=dest!7,line width=.67pt] (1.5,\n) circle[radius=.5];
+    }
+    \draw[refline,dashed] (1,0)--(2,0);
+    \node[dot=ink] at (0,0) {};
+    \node[below] at (0,0) {$O$};
+  \end{scope}
+\end{tikzpicture}\par
+已知这些小圆的像仍是圆，且相切关系不变。\par
+右图中，每个圆的直径由什么决定？由此能读出半径吗？
+\end{frame}
+
+% 第 5 课，先让学生展开，再用这页比较两个量级。
+\begin{frame}{平方以后，短箭头怎样转动？}
+从 $i$ 走到 $i+h$，起点的像是 $-1$。用终点的像减去起点的像。
+\[
+  \Delta w=(i+h)^2-i^2
+       =\textcolor{pine}{2ih}+\textcolor{rust}{h^2}.
+\]
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.48\linewidth}
+    \textcolor{pine}{\bfseries 先看 $2ih$}\par\smallskip
+    把 $h$ 逆时针旋转 $90^\circ$，再把长度变为原来的 $2$ 倍。
+  \end{column}
+  \begin{column}{.47\linewidth}
+    \textcolor{rust}{\bfseries 再看偏差 $h^2$}\par\smallskip
+    若 $|h|=s>0$，偏差与前一项的长度比为 $\dfrac{s^2}{2s}=\dfrac{s}{2}$。
+  \end{column}
+\end{columns}
+\vspace{5mm}
+取 $s=1/2$，这个比值是 $25\%$。若让步长缩小到原来的五分之一呢？
+\end{frame}
+
+\begin{frame}{课堂小结　直角去哪儿了？}
+\large
+请画两组从同一点出发的箭头，向同桌解释你的图。\par
+\vspace{6mm}
+在 $i$ 附近，步子越小，平方映射越像哪一次旋转和伸缩？\par
+\vspace{6mm}
+换到 $0$，向右、向上各走一步。为什么刚才的解释不再适用？
+\end{frame}
+
+% 仅供教师备课，连续放映稿不含以下两页。
+\begin{frame}{教师参考　从 $i$ 出发的短箭头}
+两支箭头都从 $i^2=-1$ 出发。分别把位移代入 $\Delta w=2ih+h^2$。
+\begin{align*}
+  h=0.1&\quad\Longrightarrow\quad\Delta w=0.2i+0.01,\\
+  h=0.1i&\quad\Longrightarrow\quad\Delta w=-0.2-0.01=-0.21.
+\end{align*}
+两次的长度比都为 $0.01/0.2=5\%$。\par\medskip
+若学生写出 $-0.99+0.2i$ 和 $-1.21$，请他在图上先标出起点，再读位移。
+\end{frame}
+
+\begin{frame}{教师参考　把起点移到原点}
+在 $0$ 处，起点的像仍是 $0$。对 $s>0$，两支像箭头分别为
+\[
+   s^2-0=s^2,\qquad (is)^2-0=-s^2.
+\]
+\centering
+\begin{tikzpicture}[font=\small,text=ink,>=Stealth]
+  \draw[shapeOrig,->] (0,0)--(1.35,0) node[right] {$s$};
+  \draw[shapeOrig,->] (0,0)--(0,1.35) node[above] {$is$};
+  \draw[refline] (0,.2)--(.2,.2)--(.2,0);
+  \draw[plotaxis] (2.7,.45)--(4.5,.45) node[midway,above] {$w=z^2$};
+  \draw[shapeDest,->] (7.5,0)--(9.15,0) node[right] {$s^2$};
+  \draw[shapeDest,->] (7.5,0)--(5.85,0) node[left] {$-s^2$};
+  \node[dot=ink] at (7.5,0) {};
+  \node[below] at (7.5,0) {$0$};
+\end{tikzpicture}\par
+两支箭头方向相反，夹角为 $180^\circ$。此处只剩平方项。
+\end{frame}
+\end{document}
