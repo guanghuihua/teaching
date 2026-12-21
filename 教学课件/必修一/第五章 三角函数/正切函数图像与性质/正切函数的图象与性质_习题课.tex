@@ -1,0 +1,519 @@
+% !TeX program = xelatex
+% 在本目录用 XeLaTeX 编译两次。第 2 页可选题，题页下方的“查看解析”跳到独立教师页。
+% 题源：《三维设计 数学 必修第一册（人教 A 版适用）》5.4.3 师生共研。
+% 同目录微信图片_20261221092111_1188_12.jpg（第 107 页，题型一和典例 2）、
+% 微信图片_20261221092112_1189_12.jpg（续页，题型二对点练清和题型三）。
+% 对校：教学课件/必修一/三维设计 数学 必修 第一册(人教A版适用)教师用书.pdf
+% PDF 第 185、186 页（印刷页 183、184）。保留两图全部典例和对点练清，按小问拆页。
+% 仅典例 2（1）按书中解法补足“最小正周期”，原文与反例见该题讲解。
+\documentclass[UTF8,10pt,aspectratio=169,fontset=none]{ctexbeamer}
+\newcommand{\GYPracticeTemplatePath}{../../../习题课模板/高中园版/}
+\input{\GYPracticeTemplatePath 高中园习题课版式.tex}
+\setmathfont{STIXTwoMath-Regular.otf}
+\xeCJKDeclareCharClass{CJK}{"2460 -> "2461}
+\usetikzlibrary{arrows.meta}
+\hypersetup{pdfpagemode=UseNone,bookmarksopen=true}
+\title{正切函数的图象与性质}
+\subtitle{必修第一册　第五章　三角函数}
+\author{}
+\date{习题课}
+
+\definecolor{InkGreen}{HTML}{126533}
+\definecolor{GuideBlue}{HTML}{1F59A3}
+\newcommand{\Key}[1]{\textcolor{InkGreen}{#1}}
+\newcommand{\Point}[1]{\textcolor{GuideBlue}{#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pick}{\mbox{（\hspace{7mm}）}}
+\newcommand{\Blank}{\underline{\hspace{22mm}}}
+\newcommand{\Gap}{\par\vspace{3mm}}
+\newcommand{\Setup}{%
+  \large\raggedright
+  \setlength{\abovedisplayskip}{2.4mm}\setlength{\belowdisplayskip}{2.4mm}%
+  \setlength{\abovedisplayshortskip}{2.4mm}\setlength{\belowdisplayshortskip}{2.4mm}%
+  \setlength{\jot}{2mm}}
+\newcommand{\Four}[4]{%
+  \par\vspace{3.2mm}\noindent
+  \makebox[.25\linewidth][l]{A.\enspace $#1$}%
+  \makebox[.25\linewidth][l]{B.\enspace $#2$}%
+  \makebox[.25\linewidth][l]{C.\enspace $#3$}%
+  \makebox[.25\linewidth][l]{D.\enspace $#4$}\par}
+
+% 同一小问的题目和讲解在源码中相邻。顺序放映时，所有讲解统一排在小结之后。
+\newcommand{\LessonLinks}{\hyperlink{Menu}{题目目录}\qquad\hyperlink{Recap}{课堂小结}}
+\newcommand{\LocalLinks}{\LessonLinks}
+\addtobeamertemplate{footline}{}{%
+  \begin{GYCanvas}
+    \node[anchor=west,inner sep=0pt,text=InkGreen,font=\footnotesize]
+      at (25,86) {\LocalLinks};
+  \end{GYCanvas}}
+\newcommand{\SolutionPages}{}
+\makeatletter
+\NewDocumentCommand{\Exercise}{m m m +m +m}{%
+  \begingroup
+  \renewcommand{\LocalLinks}{\LessonLinks\qquad\hyperlink{A#1}{\Point{查看解析}}}%
+  \begin{frame}[t,label=Q#1]
+    \frametitle{#2}
+    \Setup #4\par\vspace*{35mm}
+  \end{frame}
+  \endgroup
+  \g@addto@macro\SolutionPages{\SolutionPage{#1}{#2}{#3}{#5}}}
+\makeatother
+\NewDocumentCommand{\SolutionPage}{m m m +m}{%
+  \begingroup
+  \renewcommand{\LocalLinks}{\LessonLinks\qquad\hyperlink{Q#1}{\Point{返回原题}}}%
+  \begin{frame}[t,label=A#1]
+    \frametitle{#2\quad #3}
+    \Setup #4\par
+  \end{frame}
+  \endgroup}
+
+% 图中横坐标用角度参数定位，所有标注均为弧度。分支在渐近线处断开。
+\tikzset{
+  tanplot/.style={x=1mm,y=1mm,>={Stealth[length=1.6mm,width=1.2mm]},
+    line cap=round,line join=round,every node/.style={font=\normalsize,inner sep=1.2pt}},
+  axis/.style={->,black!80,line width=.45pt},
+  asymp/.style={black!50,densely dashed,line width=.5pt},
+  auxline/.style={GuideBlue,densely dashed,line width=.65pt},
+  curve/.style={InkGreen,line width=1.05pt},
+  highlight/.style={GuideBlue,line width=1.05pt}}
+% 正切函数在一个周期内的图象，横向每 π 为 44 mm，纵向每单位为 8 mm。
+\newcommand{\BaseAxes}{%
+  \draw[axis] (-27,0)--(28,0) node[below] {$x$};
+  \draw[axis] (0,-23)--(0,24) node[left] {$y$};
+  \node at (2.4,-5.3) {$O$};
+  \foreach \s in {-22,22}{\draw[asymp] (\s,-22)--(\s,22);}
+  \node[below left] at (-22,0) {$-\frac{\pi}{2}$};
+  \node[below right] at (22,0) {$\frac{\pi}{2}$};}
+\newcommand{\BaseCurve}{%
+  \draw[curve,domain=-70:70,samples=101] plot ({44*\x/180},{8*tan(\x)});}
+\newcommand{\InequalityGraph}{%
+  \begin{tikzpicture}[tanplot]
+    \BaseAxes \BaseCurve
+    \draw[auxline] (-24,8)--(24,8);
+    \node[text=GuideBlue] at (-11,10.6) {$y=a$};
+    \draw[auxline] (11,8)--(11,0);
+    \fill[GuideBlue] (11,8) circle[radius=.7mm];
+    \draw[highlight,line width=1.6pt] (11,0)--(22,0);
+    \foreach \t in {11,22}{\draw[GuideBlue,line width=.65pt,fill=white] (\t,0) circle[radius=.72mm];}
+    \node[below=1mm,text=GuideBlue] at (11,0) {$\alpha$};
+    \node[text=InkGreen] at (-11,17) {$y=\tan x$};
+  \end{tikzpicture}}
+% 两支的间距为 28 mm。参数 1 标相邻交点，参数 0 标中心对称的一对点。
+\newcommand{\TwoBranches}[1]{%
+  \begin{tikzpicture}[tanplot]
+    \draw[axis] (-15.5,0)--(45,0) node[below] {$x$};
+    \draw[axis] (0,-21)--(0,23.5) node[left] {$y$};
+    \node[below right=.5mm] at (0,0) {$O$};
+    \foreach \t in {-14,14,42}{\draw[asymp] (\t,-20)--(\t,20);}
+    \foreach \t in {0,28}{
+      \draw[curve,domain=-70:70,samples=101] plot ({\t+28*\x/180},{7*tan(\x)});}
+    \ifnum#1=1
+      \draw[auxline] (-14,7) node[above right] {$y=1$}--(43,7);
+      \foreach \t in {7,35}{
+        \fill[GuideBlue] (\t,7) circle[radius=.7mm];
+        \draw[auxline] (\t,7)--(\t,0);}
+      \node[below] at (7,0) {$x_k$};
+      \node[below] at (35,0) {$x_{k+1}$};
+      \draw[GuideBlue,<->,line width=.7pt] (7,7)--(35,7)
+        node[midway,above,fill=white,text=GuideBlue] {$T$};
+    \else
+      \draw[auxline] (7,7)--(21,-7);
+      \foreach \t/\h in {7/7,21/-7}{\fill[GuideBlue] (\t,\h) circle[radius=.72mm];}
+      \draw[GuideBlue,fill=white,line width=.8pt] (14,0) circle[radius=.85mm];
+      \node[below left=1.1mm,text=GuideBlue] at (14,0) {$\frac{\pi}{2}$};
+      \node[below right=1mm] at (28,0) {$\pi$};
+      \node[above left=1mm,text=GuideBlue] at (7,7) {$P$};
+      \node[below right=1mm,text=GuideBlue] at (21,-7) {$P'$};
+      \node[text=InkGreen] at (23,16) {$y=\tan x$};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\SignGraph}{%
+  \begin{tikzpicture}[tanplot,y=.83mm]
+    \BaseAxes \BaseCurve
+    \draw[highlight,domain=-70:70,samples=101] plot ({44*\x/180},{-8*tan(\x)});
+    \node[text=InkGreen] at (8.5,20) {$\tan x$};
+    \node[text=GuideBlue] at (-8.5,20) {$-\tan x$};
+  \end{tikzpicture}}
+
+\newcommand{\Topic}[2]{{\GYHeadingFont\large\hyperlink{#1}{\Key{#2}}}\par\vspace{3mm}}
+\newcommand{\Entry}[2]{\hyperlink{Q#1}{#2}\par\vspace{2.8mm}}
+\newcommand{\Method}[2]{\hyperlink{#1}{\Point{#2}}\par}
+
+\begin{document}
+\GYPracticeCover
+\setcounter{framenumber}{1}
+\begin{frame}[t,label=Menu]{题目目录}
+  \vspace{2mm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.306\textwidth}
+      \Topic{QE11}{定义域与值域}
+      \Entry{E11}{例 1（1）正切型函数}
+      \Entry{E12}{例 1（2）根式函数}
+      \Method{M1}{怎样解正切不等式？}
+      \vspace{2.8mm}
+      \Entry{P11}{练 1\quad 最值之差}
+      \Entry{P12}{练 2\quad 根式作分母}
+    \end{column}
+    \begin{column}{.345\textwidth}
+      \Topic{QE21}{周期、奇偶性与对称性}
+      \Entry{E21}{例 2（1）由周期求值}
+      \Entry{E22a}{例 2（2）①\quad 乘积与差}
+      \Entry{E22b}{例 2（2）②\quad 三角函数的和}
+      \Method{M2}{对称中心在哪里？}
+      \vspace{2.8mm}
+      \Entry{P21}{练 1\quad 性质辨析（多选）}
+      \Entry{P22}{练 2\quad 已知 $f(b)$ 求 $f(-b)$}
+      \Entry{P23}{练 3\quad 相邻交点的距离}
+    \end{column}
+    \begin{column}{.315\textwidth}
+      \Topic{QE31}{单调性及应用}
+      \Entry{E31}{例 3（1）单调递减区间}
+      \Entry{E32a}{例 3（2）①\quad 角度制}
+      \Entry{E32b}{例 3（2）②\quad 弧度制}
+      \Method{M3}{怎样确定单调区间？}
+      \vspace{2.8mm}
+      \Entry{P31}{练 1\quad 单调递增区间}
+      \Entry{P32}{练 2\quad 比较负角的正切值}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{定义域与值域}
+% 题型一。各题备注依次记录目标、方法、预判易错点、难度和检查依据。
+% E11 定义域与值域，整体代换，漏乘 2，基础，检查排除点的间距和两个集合。
+\Exercise{E11}{典例 1（1）\quad 定义域与值域}{整体代换}{
+  求函数 $f(x)=\tan\left(\dfrac12 x+\dfrac{\pi}{4}\right)$ 的定义域和值域。
+}{
+  令 $u=\dfrac12 x+\dfrac{\pi}{4}$。当 $u=\dfrac{\pi}{2}+k\pi$ 时，正切无意义。
+  \[
+    \frac12 x+\frac{\pi}{4}=\frac{\pi}{2}+k\pi
+    \quad\Longleftrightarrow\quad x=\frac{\pi}{2}+2k\pi,\quad k\in\Z.
+  \]
+  因此定义域为 $\displaystyle\Key{\R\setminus
+    \left\{\frac{\pi}{2}+2k\pi\;\middle|\;k\in\Z\right\}}$。
+  \Gap
+  当 $u$ 取遍 $\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)$ 时，
+  $\tan u$ 取遍全体实数，故值域为 $\Key{\R}$。
+}
+
+% E12 根式函数，先解正切不等式，误把渐近线端点取到，中档，核查开闭和 0 能否取到。
+\Exercise{E12}{典例 1（2）\quad 定义域与值域}{根号内非负}{
+  求函数 $f(x)=\sqrt{\sqrt{3}-\tan x}$ 的定义域和值域。
+}{
+  由 $\sqrt{3}-\tan x\geqslant 0$ 得 $\tan x\leqslant\sqrt{3}=\tan\dfrac{\pi}{3}$。
+  \Gap
+  在 $\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)$ 上，正切函数递增，
+  因此 $-\dfrac{\pi}{2}<x\leqslant\dfrac{\pi}{3}$。
+  \[
+    \text{定义域为}\quad\Key{\bigcup_{k\in\Z}
+        \left(k\pi-\frac{\pi}{2},\,k\pi+\frac{\pi}{3}\right]}.
+  \]
+  在此定义域内，$\tan x$ 取遍 $(-\infty,\sqrt3]$，故值域为 $\Key{[0,+\infty)}$。
+}
+
+\begin{frame}[t,label=M1]{方法一\quad 怎样解正切不等式？}
+  \Setup
+  求 $\tan x>a$ 的解集。先在 $\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)$ 上画出一支图象。
+  \par\vspace{2mm}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.43\linewidth}
+      \centering\InequalityGraph
+    \end{column}
+    \begin{column}{.55\linewidth}
+      设直线 $y=a$ 与这一支的交点为 $(\alpha,a)$。
+      \Gap
+      曲线在直线上方时，$\Point{\alpha<x<\dfrac{\pi}{2}}$。
+      \Gap
+      把区间两端同时平移 $k\pi$，得到解集
+      \[
+        \Key{\bigcup_{k\in\Z}\left(k\pi+\alpha,\,k\pi+\frac{\pi}{2}\right)}.
+      \]
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% P11 区间最值，先求 2x 的范围，忽略是否跨渐近线，基础，检查两个端点及相减顺序。
+\Exercise{P11}{题型一\quad 对点练清 1}{最值之差}{
+  函数 $f(x)=\tan 2x$ 在 $\left[-\dfrac{\pi}{6},\dfrac{\pi}{6}\right]$
+  上的最大值与最小值的差为\Pick
+  \Four{2\sqrt3}{\dfrac{2\sqrt3}{3}}{2}{\dfrac23}
+}{
+  当 $-\dfrac{\pi}{6}\leqslant x\leqslant\dfrac{\pi}{6}$ 时，
+  $-\dfrac{\pi}{3}\leqslant 2x\leqslant\dfrac{\pi}{3}$。
+  \Gap
+  $2x$ 始终在正切函数的同一个递增区间内，故
+  \[
+    f_{\max}=\tan\frac{\pi}{3}=\sqrt3,\qquad
+    f_{\min}=\tan\left(-\frac{\pi}{3}\right)=-\sqrt3.
+  \]
+  最大值与最小值的差为 $\Key{\sqrt3-(-\sqrt3)=2\sqrt3}$，选 \Key{A}。
+}
+
+% P12 分母根式，严格不等式和周期延拓，误取等号或只加 2kπ，中档，检查两个端点和相邻分支。
+\Exercise{P12}{题型一\quad 对点练清 2}{根式作分母}{
+  函数 $f(x)=\dfrac{1}{\sqrt{\tan x-1}}$ 的定义域是\Blank。
+}{
+  根式作分母，必须有 $\tan x-1>0$，即 $\tan x>1=\tan\dfrac{\pi}{4}$。
+  \Gap
+  在原点所在的一支上，$\dfrac{\pi}{4}<x<\dfrac{\pi}{2}$。因此定义域为
+  \[
+    \Key{\bigcup_{k\in\Z}\left(k\pi+\frac{\pi}{4},\,k\pi+\frac{\pi}{2}\right)}.
+  \]
+  \Point{为什么两个端点都不能取？}\quad 左端点使分母为零，右端点处正切无意义。
+  \par 相邻两支相差 $\pi$，只平移 $2k\pi$ 会漏掉一半区间。
+}
+
+\section{周期、奇偶性与对称性}
+% E21 最小正周期，由 T 求 ω，把一个周期当作最小正周期，基础，检查条件是否保证答案唯一。
+\Exercise{E21}{典例 2（1）\quad 周期与函数值}{由周期求参数}{
+  若 $f(x)=\tan\omega x\;(\omega>0)$ 的最小正周期为 $1$，
+  则 $f\left(\dfrac13\right)$ 的值为\Pick
+  \Four{-\sqrt3}{-\dfrac{\sqrt3}{3}}{\dfrac{\sqrt3}{3}}{\sqrt3}
+}{
+  函数 $y=A\tan(\omega x+\varphi)$（$A\ne0,\ \omega\ne0$）的最小正周期为
+  $\Key{T=\dfrac{\pi}{|\omega|}}$。
+  \Gap
+  本题中 $\omega>0$，由 $\dfrac{\pi}{\omega}=1$ 得 $\omega=\pi$，所以
+  \[
+    f\left(\frac13\right)=\tan\frac{\pi}{3}=\Key{\sqrt3}\text{，选 \Key{D}。}
+  \]
+  \Gap
+  \Point{若只知道 $1$ 是一个周期，能确定函数值吗？}
+  \par 原题写“周期为 $1$”。当 $\omega=2\pi$ 时，$1$ 也是周期，
+  但 $f\left(\dfrac13\right)=\tan\dfrac{2\pi}{3}=-\sqrt3$。题面补上“最小正”后答案唯一。
+}
+
+% E22a 积与差的奇偶性，先查定义域，忽略 x 因子，基础，检查负号相消和排除点。
+\Exercise{E22a}{典例 2（2）①\quad 奇偶性}{积与差}{
+  判断函数 $y=3x\tan 2x-2x^4$ 的奇偶性。
+}{
+  记 $f(x)=3x\tan 2x-2x^4$。由 $\cos 2x\ne0$ 得定义域
+  \[
+    D=\R\setminus\left\{\frac{\pi}{4}+\frac{k\pi}{2}\;\middle|\;k\in\Z\right\}.
+  \]
+  $D$ 关于原点对称。对任意 $x\in D$，
+  \[
+    f(-x)=3(-x)\tan(-2x)-2(-x)^4=3x\tan 2x-2x^4=f(x).
+  \]
+  因此 $f(x)$ 是\Key{偶函数}。
+}
+
+% E22b 诱导公式与奇偶性，化余弦为正弦，按外层余弦误判，基础，检查定义域与 f(-x)。
+\Exercise{E22b}{典例 2（2）②\quad 奇偶性}{先用诱导公式}{
+  判断函数 $y=\cos\left(\dfrac{\pi}{2}-x\right)+\tan x$ 的奇偶性。
+}{
+  定义域 $D=\R\setminus\left\{\dfrac{\pi}{2}+k\pi\;\middle|\;k\in\Z\right\}$ 关于原点对称。
+  \Gap
+  由诱导公式，$f(x)=\cos\left(\dfrac{\pi}{2}-x\right)+\tan x=\sin x+\tan x$。
+  \Gap
+  对任意 $x\in D$，
+  \[
+    f(-x)=\sin(-x)+\tan(-x)=-\sin x-\tan x=-f(x).
+  \]
+  因此 $f(x)$ 是\Key{奇函数}。
+}
+
+\begin{frame}[t,label=M2]{方法二\quad 正切函数的对称中心在哪里？}
+  \Setup
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.46\textwidth}
+      \centering\TwoBranches{0}
+    \end{column}
+    \begin{column}{.52\textwidth}
+      因为 $\tan(\pi-x)=-\tan x$，所以 $P$ 和 $P'$ 关于点
+      $\Point{\left(\dfrac{\pi}{2},0\right)}$ 对称。
+      \Gap
+      原点也是对称中心。将这两个中心沿 $x$ 轴平移整数个周期，得到
+      \[
+        \Key{\left(\frac{k\pi}{2},0\right)},\quad k\in\Z.
+      \]
+    \end{column}
+  \end{columns}
+  \par\vspace{2mm}
+  判断奇偶性时，先检查定义域是否关于原点对称，再比较 $f(-x)$ 与 $f(x)$。
+\end{frame}
+
+% P21 周期、值域与对称中心，逐项检验，误认对称中心必须在图象上，中档，检查 B 和 D 的理由。
+\Exercise{P21}{题型二\quad 对点练清 1}{逐项判断}{
+  （多选）已知函数 $f(x)=\tan x$，则下列结论正确的是\Pick
+  \Choices{$2\pi$ 是 $f(x)$ 的一个周期}
+          {$f\left(-\dfrac{3\pi}{4}\right)=f\left(\dfrac{3\pi}{4}\right)$}
+          {$f(x)$ 的值域为 $\R$}
+          {$f(x)$ 的图象关于点 $\left(\dfrac{\pi}{2},0\right)$ 对称}
+}{
+  \Key{A}\quad 最小正周期是 $\pi$，所以 $2\pi$ 也是一个周期。
+  \Gap
+  \Point{B}\quad $f\left(-\dfrac{3\pi}{4}\right)=1$，而
+    $f\left(\dfrac{3\pi}{4}\right)=-1$，两者不相等。
+  \Gap
+  \Key{C}\quad 当 $x$ 取遍 $\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)$ 时，$\tan x$ 取遍 $\R$。
+  \Gap
+  \Key{D}\quad $f(\pi-x)=-f(x)$，故 $\left(\dfrac{\pi}{2},0\right)$ 是对称中心。
+  \Gap
+  应选 \Key{A、C、D}。对称中心可以在图象之外。
+}
+
+% P22 平移后的奇函数，作和或去常数，漏掉常数项，基础，检查 f(b)+f(-b)。
+\Exercise{P22}{题型二\quad 对点练清 2}{常数项的作用}{
+  已知 $f(x)=\tan x+\sin x+1$，若 $f(b)=2$，则 $f(-b)$ 的值为\Pick
+  \Four{0}{3}{-1}{-2}
+}{
+  $f(b)$ 有意义时，$f(-b)$ 也有意义。由正切函数和正弦函数的奇偶性，
+  \[
+    \begin{aligned}
+      f(b)  &= \phantom{-}\tan b+\sin b+1,\\
+      f(-b) &= -\tan b-\sin b+1.
+    \end{aligned}
+  \]
+  两式相加，三角函数项相消，两个常数项相加得 $2$。
+  \[
+    \Key{f(-b)=2-f(b)=0}\text{，选 \Key{A}。}
+  \]
+}
+
+% P23 周期的几何意义，联立求相邻交点，误取半周期，中档，检查交点横坐标之差与 ω。
+\Exercise{P23}{题型二\quad 对点练清 3}{相邻交点的距离}{
+  函数 $f(x)=\tan\omega x\;(\omega>0)$ 的图象的相邻两支截直线 $y=1$，\\[1.4mm]
+  所得的线段长为 $\dfrac{\pi}{4}$，则 $f\left(\dfrac{\pi}{12}\right)$ 的值是\Pick
+  \Four{0}{\dfrac{\sqrt3}{3}}{1}{\sqrt3}
+}{
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.46\textwidth}
+      \centering\TwoBranches{1}
+    \end{column}
+    \begin{column}{.52\textwidth}
+      由 $\tan\omega x=1$，得交点的横坐标
+      \[
+        x_k=\frac{\pi/4+k\pi}{\omega},\quad k\in\Z.
+      \]
+      每一支与 $y=1$ 恰有一个交点，故
+      \[
+        x_{k+1}-x_k=\frac{\pi}{\omega}=\frac{\pi}{4}.
+      \]
+    \end{column}
+  \end{columns}
+  \Gap
+  解得 $\omega=4$，从而 $f\left(\dfrac{\pi}{12}\right)=\tan\dfrac{\pi}{3}=\Key{\sqrt3}$，选 \Key{D}。
+}
+
+\section{单调性及应用}
+% E31 负系数与单调性，用奇函数性质提出负号，直接除以负数时符号出错，中档，检查方向和端点。
+\Exercise{E31}{典例 3（1）\quad 单调区间}{自变量的系数为负}{
+  求函数 $y=\tan\left(\dfrac{\pi}{4}-x\right)$ 的单调递减区间。
+}{
+  由正切函数的奇偶性，$y=-\tan\left(x-\dfrac{\pi}{4}\right)$。
+  \Gap
+  在正切函数的每一支上，随 $x$ 增大，$\tan\left(x-\dfrac{\pi}{4}\right)$ 增大，$y$ 减小。
+  \[
+    k\pi-\frac{\pi}{2}<x-\frac{\pi}{4}<k\pi+\frac{\pi}{2},\quad k\in\Z.
+  \]
+  不等式三边同加 $\dfrac{\pi}{4}$，得单调递减区间
+  \[
+    \Key{\left(k\pi-\frac{\pi}{4},\,k\pi+\frac{3\pi}{4}\right)},\quad k\in\Z.
+  \]
+}
+
+% E32a 角度制下的正切值比较，减去 180°，笼统说定义域内递增，基础，检查所用的同一递增区间。
+\Exercise{E32a}{典例 3（2）①\quad 比较大小}{角度制}{
+  利用正切函数的单调性，比较 $\tan 220^\circ$ 与 $\tan 200^\circ$ 的大小。
+}{
+  将两个角分别减去 $180^\circ$，正切值不变。
+  \[
+    \tan 220^\circ=\tan 40^\circ,\qquad
+    \tan 200^\circ=\tan 20^\circ.
+  \]
+  因为 $0^\circ<20^\circ<40^\circ<90^\circ$，且正切函数在 $(0^\circ,90^\circ)$ 上递增，
+  \[
+    \Key{\tan 220^\circ>\tan 200^\circ}.
+  \]
+  \Point{也可以直接比较。}\quad 两个原角都在同一递增区间 $(90^\circ,270^\circ)$ 内。
+}
+
+% E32b 弧度制下的正切值比较，分别减 π 和加 2π，负角化简错号，基础，检查化简后两角的大小。
+\Exercise{E32b}{典例 3（2）②\quad 比较大小}{弧度制}{
+  利用正切函数的单调性，比较 $\tan\dfrac{6\pi}{5}$ 与
+  $\tan\left(-\dfrac{13\pi}{7}\right)$ 的大小。
+}{
+  两个角可以分别加上不同的整数倍 $\pi$。
+  \[
+    \begin{aligned}
+      \tan\frac{6\pi}{5}&=\tan\left(\frac{6\pi}{5}-\pi\right)=\tan\frac{\pi}{5},\\
+      \tan\left(-\frac{13\pi}{7}\right)&=\tan\left(-\frac{13\pi}{7}+2\pi\right)=\tan\frac{\pi}{7}.
+    \end{aligned}
+  \]
+  因为 $0<\dfrac{\pi}{7}<\dfrac{\pi}{5}<\dfrac{\pi}{2}$，且正切函数在 $\left(0,\dfrac{\pi}{2}\right)$ 上递增，所以
+  \[
+    \Key{\tan\frac{6\pi}{5}>\tan\left(-\frac{13\pi}{7}\right)}.
+  \]
+}
+
+\begin{frame}[t,label=M3]{方法三\quad 怎样确定单调区间？}
+  \Setup
+  对于 $y=A\tan(\omega x+\varphi)$，其中 $A\ne0$，$\omega\ne0$，先确定每一支的范围。
+  \[
+    \Key{k\pi-\frac{\pi}{2}<\omega x+\varphi<k\pi+\frac{\pi}{2}},\quad k\in\Z.
+  \]
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.43\textwidth}
+      \centering\SignGraph
+    \end{column}
+    \begin{column}{.55\textwidth}
+      当 $\omega<0$ 时，三边同除以 $\omega$，\Point{两个不等号都要变向}。
+      \Gap
+      $A\omega>0$ 时，每一支都\Key{递增}。\\[1mm]
+      $A\omega<0$ 时，每一支都\Point{递减}。
+      \Gap
+      比较两个正切值时，先把两个角\\化到\Key{同一个单调区间}内。
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% P31 正系数复合函数，整体代换，常数项或 kπ 漏除以 2，基础，检查区间长度和中心。
+\Exercise{P31}{题型三\quad 对点练清 1}{求递增区间}{
+  函数 $f(x)=\tan\left(2x-\dfrac{\pi}{3}\right)$ 的单调递增区间为\Blank。
+}{
+  由于 $2x-\dfrac{\pi}{3}$ 随 $x$ 递增，令
+  \[
+    k\pi-\frac{\pi}{2}<2x-\frac{\pi}{3}<k\pi+\frac{\pi}{2},\quad k\in\Z.
+  \]
+  三边同加 $\dfrac{\pi}{3}$，得 $k\pi-\dfrac{\pi}{6}<2x<k\pi+\dfrac{5\pi}{6}$。
+  \Gap
+  三边同除以 $2$，得单调递增区间
+  \[
+    \Key{\left(\frac{k\pi}{2}-\frac{\pi}{12},\,\frac{k\pi}{2}+\frac{5\pi}{12}\right)},\quad k\in\Z.
+  \]
+}
+
+% P32 负角正切值比较，利用周期性化到同一支，按绝对值比较负数，中档，检查负角不等号和区间依据。
+\Exercise{P32}{题型三\quad 对点练清 2}{两个负角}{
+  比较 $\tan\left(-\dfrac{13\pi}{4}\right)$ 与 $\tan\left(-\dfrac{12\pi}{5}\right)$ 的大小。
+}{
+  先把两个角化到 $\left(-\dfrac{\pi}{2},0\right)$ 内。
+  \[
+    \tan\left(-\frac{13\pi}{4}\right)=\tan\left(-\frac{\pi}{4}\right),\qquad
+    \tan\left(-\frac{12\pi}{5}\right)=\tan\left(-\frac{2\pi}{5}\right).
+  \]
+  因为 $-\dfrac{\pi}{2}<-\dfrac{2\pi}{5}<-\dfrac{\pi}{4}<0$，且正切函数在这个区间内递增，所以
+  \[
+    \Key{\tan\left(-\frac{13\pi}{4}\right)>\tan\left(-\frac{12\pi}{5}\right)}.
+  \]
+  \Point{两个原角分属不同的分支，不能直接按原角的大小判断。}
+}
+
+\section{课堂小结}
+\begin{frame}[t,label=Recap]{课堂小结}
+  \Setup
+  \hyperlink{QE12}{\Key{根号内的式子何时可以等于零？}}
+  \par 比较 $\sqrt{\sqrt3-\tan x}$ 与 $\dfrac{1}{\sqrt{\tan x-1}}$，说明各自的端点取舍。
+  \par\vspace{5mm}
+  \hyperlink{QE21}{\Key{一个周期能确定最小正周期吗？}}
+  \par 若 $1$ 是 $y=\tan\omega x$ 的一个周期，试给出两个不同的正数 $\omega$。
+  \par\vspace{5mm}
+  \hyperlink{QP32}{\Key{比较正切值之前，要先检查什么？}}
+  \par 用最后一题说明，怎样利用周期性把两个角化到同一个单调区间内。
+\end{frame}
+
+\section{教师参考}
+\SolutionPages
+\end{document}
