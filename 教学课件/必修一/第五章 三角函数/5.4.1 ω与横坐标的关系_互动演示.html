@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ω 与横坐标的关系</title>
+<meta name="description" content="在单位圆和正弦图象上，比较同一横坐标对应的转角和同一转角对应的横坐标。">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --ang:#1859cf; --pos:#cc510d; --ink:#182e4a; --quiet:#4d607a;
+    --paper:#fff; --mist:#f1f5fb; --rule:#d8e2ee; --thin:#8293a9;
+    --math:"Cambria Math",Cambria,"Times New Roman",serif;
+    font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    color:var(--ink); background:var(--mist);
+  }
+  * {box-sizing:border-box}
+  body,h1,p {margin:0}
+  main {max-width:1640px;margin:auto;padding:0 clamp(12px,3.6vw,64px) 14px}
+  header,.controls,.mode,.amount,footer,button,.title {display:flex;align-items:center}
+  header,footer {justify-content:space-between}
+  header {height:clamp(66px,10vh,100px)}
+  h1 {font-size:clamp(1.38rem,2.4vw,2.25rem);font-weight:650;letter-spacing:.025em}
+  .title {gap:clamp(10px,1.4vw,24px)}
+  .mark {width:clamp(38px,3.8vw,60px);color:var(--ang)}
+  .math {font:1.25em var(--math);white-space:nowrap}
+  .function {font-size:clamp(1.35rem,2.1vw,2rem);padding-left:1em;border-left:1px solid #bccbdd;color:var(--quiet)}
+  button {cursor:pointer;justify-content:center;gap:.45em;border:0;font:inherit;color:inherit;
+    background:transparent;white-space:nowrap;border-radius:9px;min-height:44px;padding:0 1em;touch-action:manipulation}
+  button:focus-visible,input:focus-visible {outline:3px solid #0c67cb;outline-offset:4px}
+  button:hover {background:#dfe8f5}
+  button[hidden],svg[hidden] {display:none}
+  button svg {width:1.18em;height:1.18em}
+  .screen {color:var(--quiet);padding:0 .75em}
+  .board {background:var(--paper);border:1px solid var(--rule);border-radius:20px;overflow:hidden;
+    box-shadow:0 6px 26px #24375b08}
+  .controls {padding:clamp(10px,1.6vh,20px) clamp(14px,2.2vw,36px);gap:clamp(20px,4vw,70px);
+    border-bottom:1px solid var(--rule);font-size:clamp(1rem,1.3vw,1.28rem)}
+  .mode {background:var(--mist);padding:4px;border-radius:13px;gap:3px}
+  .mode button {min-height:max(44px,2.5em)}
+  .mode [aria-pressed=true] {background:var(--ang);color:white;box-shadow:0 2px 4px #16356322}
+  .amount {flex:1;gap:clamp(10px,1.25vw,23px)}
+  .measure {font:1.32em var(--math);min-width:5.3em;text-align:right;font-variant-numeric:tabular-nums}
+  .track {flex:1;position:relative;display:grid;min-width:100px;align-items:center}
+  input {width:100%;height:44px;cursor:grab;accent-color:var(--ang);margin:0;min-width:0}
+  input:active {cursor:grabbing}
+  .play {min-width:5.7em;border:1px solid #c4d2e6;color:var(--ang);padding:0 .6em}
+  .phase-plot {display:block;width:100%;height:clamp(396px,calc(90vh - 160px - max(0px, (100vw - 1240px)*.06)),905px)}
+  .phase-plot text {fill:var(--ink);font-family:var(--math);font-variant-numeric:tabular-nums}
+  .phase-plot .tick {fill:var(--quiet)}
+  .phase-plot .theta {fill:var(--ang)}
+  .phase-plot .abscissa {fill:var(--pos)}
+  footer {gap:1em;border-top:1px solid var(--rule);background:#f8fbff;
+    padding:clamp(12px,1.6vh,20px) clamp(15px,2.3vw,38px);font-size:clamp(1rem,1.45vw,1.45rem)}
+  #question {line-height:1.5}
+  #equation {font-size:1.42em}
+  .theta {color:var(--ang)}
+  .abscissa {color:var(--pos)}
+  .sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  @media(max-width:820px) {
+    main {padding:0 10px 10px}
+    .board {border-radius:14px}
+    .controls {display:grid;grid-template-columns:100%;gap:6px;padding:10px 12px 6px}
+    .mode button {flex:1;padding:0 .4em}
+    .amount {gap:9px}
+    .measure {text-align:left;font-size:1.14em;min-width:5em}
+    .play {min-width:44px;padding:0 .45em}
+    .play span,.screen span {display:none}
+    .screen {padding:0;min-width:44px}
+    .phase-plot {height:clamp(408px,calc(100svh - 266px),740px)}
+    footer {gap:.55em;font-size:1rem;padding:10px 13px}
+    #equation {font-size:1.16em}
+  }
+  @media(max-width:540px) {
+    header {height:62px}
+    .mark {display:none}
+    h1 {font-size:clamp(1.03rem,4.7vw,1.35rem)}
+    .function {font-size:1.15rem;padding-left:.5em}
+    .title {gap:8px}
+    .mode button {font-size:.94rem}
+    .phase-plot {height:clamp(364px,calc(100svh - 265px),530px)}
+    footer {font-size:.95rem}
+  }
+  @media(max-width:357px) {
+    .function {display:none}
+    .controls {padding-inline:7px}
+    .mode button {padding:0;font-size:.9rem}
+  }
+  @media(min-width:821px) and (max-height:685px) {
+    header {height:54px}
+    h1 {font-size:1.4rem}
+    .controls {padding-block:6px;font-size:1rem}
+    .phase-plot {height:clamp(370px,calc(100vh - 184px),510px)}
+    footer {padding-block:7px;font-size:1rem}
+  }
+</style>
+</head>
+<body>
+<main id="phase-x-compare">
+  <header>
+    <div class="title">
+      <svg class="mark" viewBox="0 0 54 38" fill="none" aria-hidden="true">
+        <path d="M1 19H53" stroke="currentColor" stroke-width="1.5" opacity=".32"/>
+        <path d="M2 19C9 -2 16 -2 27 19S45 40 52 19" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/>
+        <circle cx="27" cy="19" r="4" fill="var(--pos)"/>
+      </svg>
+      <h1>ω 与横坐标的关系</h1>
+      <span class="math function"><i>y</i> = sin(<i>ωx</i>)</span>
+    </div>
+    <button class="screen" type="button" aria-label="全屏" hidden>
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/>
+      </svg><span>全屏</span>
+    </button>
+  </header>
+  <section class="board" aria-label="比较三个正弦函数">
+    <div class="controls">
+      <div role="group" aria-label="比较方式" class="mode">
+        <button type="button" aria-pressed="false">同一横坐标 <i class="math">x</i></button>
+        <button type="button" aria-pressed="true">同一转角 <i class="math">θ</i></button>
+      </div>
+      <div class="amount">
+        <label for="phase-x-step" class="measure">θ = π/2</label>
+        <div class="track">
+          <input type="range" id="phase-x-step" min="0" max="12" step="1" value="6" aria-label="转角">
+        </div>
+        <button type="button" class="play" aria-label="播放">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg>
+          <span>播放</span>
+        </button>
+      </div>
+    </div>
+    <svg class="phase-plot" role="img" aria-label="单位圆动点与正弦图象上对应的点"></svg>
+    <footer>
+      <p id="question">转过相同的角，ω 越大，横坐标 x 怎样变化？</p>
+      <span class="math" id="equation"><i class="abscissa">x</i> = <i class="theta">θ</i> / <i>ω</i></span>
+    </footer>
+  </section>
+  <div class="sr-only" id="phase-x-live" aria-live="polite"></div>
+</main>
+<script>
+(() => {
+  const root=document.getElementById('phase-x-compare')
+  const svg=root.querySelector('.phase-plot'), slider=root.querySelector('input')
+  const buttons=[...root.querySelectorAll('.mode button')]
+  const play=root.querySelector('.play'), screen=root.querySelector('.screen')
+  const measure=root.querySelector('.measure'), live=root.querySelector('#phase-x-live')
+  const ws=[1,2,0.5], labels=['1','2','1/2']
+  const formulas=['y = sin x','y = sin 2x','y = sin(x/2)']
+  const blue='var(--ang)',orange='var(--pos)',axis='var(--thin)',grid='var(--rule)'
+  let angle=true, step=6, playing=false, frame=0
+  const rows=[]
+  const gcd=(a,b)=>b?gcd(b,a%b):a
+  // k 以 π 为单位。滑块每格 π/12，最慢的一行对应 π/24。
+  function pi(k){
+    if(!k) return '0'
+    const a=Math.round(k*24),g=gcd(a,24),n=a/g,d=24/g
+    return (n===1?'':String(n))+'π'+(d===1?'':'/'+d)
+  }
+  function node(tag,data,text){
+    const e=document.createElementNS('http://www.w3.org/2000/svg',tag)
+    for(const [k,v] of Object.entries(data)) e.setAttribute(k,v)
+    if(text!=null) e.textContent=text
+    svg.appendChild(e)
+    return e
+  }
+  function line(d,stroke,width=1,dash='none'){
+    return node('path',{d,fill:'none',stroke,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':dash})
+  }
+  function label(x,y,t,size,cls='',anchor='middle'){
+    return node('text',{x,y,'font-size':size,'text-anchor':anchor,class:cls},t)
+  }
+  // 三行共用同一横轴比例。静态部分只在窗口大小改变时重画。
+  function layout(){
+    const {width:W,height}=svg.getBoundingClientRect()
+    if(W<1 || height<1) return
+    const H=height/3, compact=W<700
+    const size=compact?Math.max(14,Math.min(19,W/22)):Math.min(28,Math.max(19,W/52),H/6)
+    const tick=compact?Math.max(12,Math.min(16,W/24)):Math.max(15,size*.8)
+    const inset=compact?Math.max(10,W*.027):W*.027
+    const r=compact?Math.min(.093*W,(H-67)/2):Math.min(.082*W,(H-2*tick-19)/2)
+    const cx=(compact?inset:Math.max(160,W*.17))+r
+    const X=cx+r+(compact?Math.max(19,W*.055):W*.055)
+    const L=W-X-inset-tick*1.7
+    svg.setAttribute('viewBox',[0,0,W,height].join(' '))
+    rows.length=0
+    svg.replaceChildren()
+    ws.forEach((w,i)=>{
+      const top=H*i, y=top+H/2+(compact?5:-tick*.43), end=X+L
+      if(i) line('M'+inset+' '+top+' H'+(W-inset),grid)
+      const omegaY=compact?top+size+7:y-size*1.05
+      const aY=compact?omegaY:y+size*.5, xY=compact?omegaY:y+size*1.9
+      const aX=compact?W*.32:inset, xX=compact?W*.66:inset
+      label(inset,omegaY,'ω = '+labels[i],compact?size:size*1.27,'','start').setAttribute('font-weight','600')
+      const dot=size*.21
+      node('circle',{cx:aX+dot,cy:aY-size*.33,r:dot,fill:blue})
+      const polar=label(aX+size*.72,aY,'',size,'theta','start')
+      node('rect',{x:xX,y:xY-size*.33-dot,width:dot*2,height:dot*2,fill:orange,rx:1})
+      const horizontal=label(xX+size*.72,xY,'',size,'abscissa','start')
+      if(!compact){
+        label(end,top+size+3,formulas[i],size*.87,'tick','end')
+      }
+      node('circle',{cx,cy:y,r,stroke:axis,fill:'none','stroke-width':1.15})
+      line('M'+(cx-r)+' '+y+' h'+(2*r)+' M'+cx+' '+(y-r)+' v'+(2*r),axis,1)
+      for(let j=0;j<=4;j++){
+        const u=X+L*j/4
+        line('M'+u+' '+(y-r)+' V'+(y+r),j?grid:axis)
+        label(u,y+r+tick+2,pi(j/2),tick,'tick')
+      }
+      line('M'+X+' '+y+' H'+(end+tick*.78)+' l-4 -3 m4 3 l-4 3',axis,1.35)
+      label(end+tick*1.4,y+tick*.32,'x',tick,'tick')
+      const curve=Array.from({length:721},(_,j)=>(j?'L':'M')+(X+L*j/720)+' '+(y-r*Math.sin(w*Math.PI*j/360))).join(' ')
+      line(curve,'var(--ink)',compact?2:2.7)
+      const sector=node('path',{fill:blue,'fill-opacity':.11})
+      const arc=line('',blue,compact?2.3:3.2), radius=line('',blue,2)
+      node('circle',{cx,cy:y,r:2.4,fill:blue})
+      const projection=line('',blue,compact?1.15:1.6,'4 5')
+      const vertical=line('',orange,1.8,'4 4'), length=line('',orange,compact?3:4)
+      const mark=compact?4.9:Math.max(6,size*.31)
+      const point=node('circle',{r:mark,fill:blue,stroke:'white','stroke-width':1.5})
+      const match=node('rect',{width:2*mark,height:2*mark,rx:2,fill:orange,stroke:'white','stroke-width':1.5})
+      rows.push({w,r,cx,y,X,L,polar,horizontal,sector,arc,radius,projection,vertical,length,point,match,mark})
+    })
+    draw()
+  }
+  function reading(symbol,k){
+    return symbol+(Number.isInteger(step)?' = '+pi(k):' ≈ '+k.toFixed(2)+'π')
+  }
+  function draw(){
+    const value=step/12
+    const descriptions=[]
+    measure.textContent=reading(angle?'θ':'x',value)
+    slider.value=step
+    slider.setAttribute('aria-valuetext',measure.textContent)
+    rows.forEach((row,i)=>{
+      const {w,cx,y,r,X,L,mark}=row
+      // θ 和 x 都以 π 为单位。同一转角时反求 x，同一横坐标时求 θ。
+      const theta=angle?value:w*value
+      const x=angle?value/w:value
+      const a=theta*Math.PI
+      const px=cx+r*Math.cos(a), py=y-r*Math.sin(a), tx=X+L*x/2
+      row.polar.textContent=reading('θ',theta)
+      row.horizontal.textContent=reading('x',x)
+      const arc=theta===2
+        ? 'M'+(cx+r)+' '+y+' a'+r+' '+r+' 0 1 0 '+(-2*r)+' 0 a'+r+' '+r+' 0 1 0 '+(2*r)+' 0'
+        : 'M'+(cx+r)+' '+y+' A'+r+' '+r+' 0 '+Number(theta>1)+' 0 '+px+' '+py
+      row.sector.setAttribute('d',theta===0?'':arc+' L'+cx+' '+y+' Z')
+      row.arc.setAttribute('d',theta===0?'':arc)
+      row.radius.setAttribute('d','M'+cx+' '+y+' L'+px+' '+py)
+      row.projection.setAttribute('d','M'+px+' '+py+' H'+tx)
+      row.vertical.setAttribute('d','M'+tx+' '+py+' V'+y)
+      row.length.setAttribute('d','M'+X+' '+y+' H'+tx+' M'+tx+' '+(y-mark*.75)+' v'+mark*1.5)
+      row.point.setAttribute('cx',px)
+      row.point.setAttribute('cy',py)
+      row.match.setAttribute('x',tx-mark)
+      row.match.setAttribute('y',py-mark)
+      descriptions.push('ω = '+labels[i]+'，'+row.polar.textContent+'，'+row.horizontal.textContent)
+    })
+    if(!playing){
+      const summary=descriptions.join('。')
+      svg.setAttribute('aria-label',summary)
+      live.textContent=summary
+    }
+  }
+  function setPlaying(on){
+    cancelAnimationFrame(frame)
+    playing=on
+    const text=on?'暂停':'播放'
+    play.setAttribute('aria-label',text)
+    play.querySelector('span').textContent=text
+    play.querySelector('path').setAttribute('d',on?'M5 4H10V20H5ZM14 4H19V20H14Z':'M6 3L21 12L6 21Z')
+    // 拖动和暂停对齐到 π/12，连续播放时允许显示近似值。
+    slider.step=on?'any':'1'
+    if(!on) step=Math.round(step)
+    if(on && step>=12) step=0
+    draw()
+    if(!on) return
+    let last=performance.now()
+    function advance(time){
+      step=Math.min(12,step+Math.min(70,Math.max(0,time-last))/1000)
+      last=time
+      if(step>=12) return setPlaying(false)
+      draw()
+      frame=requestAnimationFrame(advance)
+    }
+    frame=requestAnimationFrame(advance)
+  }
+  function selectMode(fixedAngle){
+    angle=fixedAngle
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(angle))))
+    slider.setAttribute('aria-label',angle?'转角 θ':'横坐标 x')
+    root.querySelector('#question').textContent=angle
+      ?'转过相同的角，ω 越大，横坐标 x 怎样变化？'
+      :'横坐标增加相同的量，ω 越大，转过的角怎样变化？'
+    root.querySelector('#equation').innerHTML=angle
+      ?'<i class="abscissa">x</i> = <i class="theta">θ</i> / <i>ω</i>'
+      :'<i class="theta">θ</i> = <i>ω</i><i class="abscissa">x</i>'
+    setPlaying(false)
+  }
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>selectMode(i===1)))
+  slider.addEventListener('input',()=>{step=slider.valueAsNumber;setPlaying(false)})
+  slider.addEventListener('pointerdown',()=>{if(playing) setPlaying(false)})
+  slider.addEventListener('keydown',()=>{if(playing) setPlaying(false)})
+  play.addEventListener('click',()=>setPlaying(!playing))
+  if(document.fullscreenEnabled){
+    screen.hidden=false
+    screen.addEventListener('click',async()=>{
+      try{
+        if(document.fullscreenElement) await document.exitFullscreen()
+        else await document.documentElement.requestFullscreen()
+      }catch{screen.hidden=true}
+    })
+    document.addEventListener('fullscreenchange',()=>{
+      const text=document.fullscreenElement?'退出全屏':'全屏'
+      screen.querySelector('span').textContent=text
+      screen.setAttribute('aria-label',text)
+    })
+  }
+  layout()
+  selectMode(true)
+  new ResizeObserver(layout).observe(svg)
+})()
+</script>
+</body>
+</html>
