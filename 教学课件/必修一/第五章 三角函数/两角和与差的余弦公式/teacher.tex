@@ -1,0 +1,219 @@
+% !TeX program = xelatex
+% 教师参考册独立编译，学生放映文件不载入本文件。
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{settings.tex}
+\input{questions.tex}
+\title{两角和与差的余弦公式}
+\author{教师参考}
+\newcommand{\RefBody}{%
+  \Body\fontsize{12.5}{18}\selectfont
+  \setlength{\jot}{1.8mm}}
+\newcommand{\Entry}[2]{\hyperlink{#1}{\Blue{#2}}\par\vspace{2.4mm}}
+\newcommand{\Back}[1]{\hyperlink{index}{#1}}
+\begin{document}
+\campusmaketitle
+\section{按课堂顺序选题}
+\begin{frame}[label=index]{教师参考\quad 选题}
+  \Body
+  \begin{columns}[t,onlytextwidth]
+    \begin{column}{.49\linewidth}
+      \Key{引入与例题}\Gap
+      \Entry{C01}{导入\quad 判断猜想}
+      \Entry{C02}{例 1\quad 十五度}
+      \Entry{C03}{试一试\quad 七十五度}
+      \Entry{C04}{例 2\quad 合并两积}
+      \Entry{C05}{例 3\quad 根据象限定符号}
+    \end{column}
+    \begin{column}{.50\linewidth}
+      \Key{练习与作业}\Gap
+      \Entry{C06}{练习 1\quad 证明诱导公式}
+      \Entry{C07}{练习 2\quad 识别两个角}
+      \Entry{C08}{练习 3\quad 第四象限角}
+      \Entry{C09}{作业 1\quad 第二象限角}
+      \Entry{C10}{作业 2\quad 展开后合并}
+    \end{column}
+  \end{columns}
+  \hyperlink{X01}{\Blue{选讲\quad 已知余弦求角（改编）}}\hfill
+  {\normalsize 点击题名进入，点击页顶标题返回。}
+\end{frame}
+
+\section{引入与例题}
+\begin{frame}[label=C01]{\Back{导入\quad 比较两边的符号}}
+  \RefBody
+  \Hook
+  \Gap
+  $15\degc$ 是锐角，所以左边为正。右边满足
+  \[
+    \cos45\degc-\cos30\degc
+    =\frac{\sqrt2-\sqrt3}{2}<0 .
+  \]
+  \Key{追问}\quad 拆角这一步对吗？哪一步没有依据？
+\end{frame}
+
+\begin{frame}[label=C02]{\Back{例 1\quad 十五度}}
+  \RefBody
+  \Fifteen
+  \[
+    \begin{aligned}
+      \cos15\degc&=\cos(45\degc-30\degc)\\
+        &=\cos45\degc\cos30\degc\mathbin{\Blue{+}}\sin45\degc\sin30\degc\\
+        &=\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}
+          +\frac{\sqrt2}{2}\cdot\frac12\\
+        &=\Blue{\frac{\sqrt6+\sqrt2}{4}} .
+    \end{aligned}
+  \]
+  \Key{检查}\quad $0\degc<15\degc<30\degc$，结果应介于 $\sqrt3/2$ 与 $1$ 之间。
+\end{frame}
+
+\begin{frame}[label=C03]{\Back{试一试\quad 七十五度}}
+  \RefBody
+  \SeventyFive
+  \[
+    \begin{aligned}
+      \cos75\degc&=\cos(45\degc+30\degc)\\
+        &=\cos45\degc\cos30\degc\mathbin{\Rust{-}}\sin45\degc\sin30\degc\\
+        &=\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}
+          -\frac{\sqrt2}{2}\cdot\frac12\\
+        &=\Rust{\frac{\sqrt6-\sqrt2}{4}} .
+    \end{aligned}
+  \]
+  \Key{检查}\quad 角在 $60\degc$ 与 $90\degc$ 之间，余弦应大于 $0$ 且小于 $1/2$。
+\end{frame}
+
+\begin{frame}[label=C04]{\Back{例 2\quad 合并两积}}
+  \RefBody
+  \ReadBack
+  两项中的角都是 $15\degc$ 和 $105\degc$。两积相加，对应差角。
+  \[
+    \begin{aligned}
+      \text{原式}&=\cos(15\degc-105\degc)\\
+                &=\cos(-90\degc)=\Blue{0} .
+    \end{aligned}
+  \]
+  \Key{追问}\quad 若同学写成 $\cos(105\degc-15\degc)$，凭什么也对？
+  \Gap
+  交换两角会使差角变号，余弦是偶函数，值不变。
+\end{frame}
+
+\begin{frame}[label=C05]{\Back{例 3\quad 两个负号从哪里来？}}
+  \RefBody
+  \TwoAngles
+  \Gap
+  $\alpha$ 在第二象限，$\beta$ 在第三象限，因此
+  \[
+    \cos\alpha=-\sqrt{1-\sin^2\alpha}=-\frac35,\qquad
+    \sin\beta=-\sqrt{1-\cos^2\beta}=-\frac{12}{13} .
+  \]
+  \[
+   \begin{aligned}
+    \cos(\alpha-\beta)
+       &=\cos\alpha\cos\beta+\sin\alpha\sin\beta\\
+       &=\left(-\frac35\right)\left(-\frac5{13}\right)
+         +\frac45\left(-\frac{12}{13}\right)=\Blue{-\frac{33}{65}} .
+   \end{aligned}
+  \]
+\end{frame}
+
+\section{集中练习}
+\begin{frame}[label=C06]{\Back{练习 1\quad 证明诱导公式}}
+  \RefBody
+  \Identity
+  \Key{证明}
+  \[
+   \begin{aligned}
+    \cos\left(\frac{\pi}{2}+\alpha\right)
+       &=\cos\frac{\pi}{2}\cos\alpha-\sin\frac{\pi}{2}\sin\alpha\\
+       &=0\cdot\cos\alpha-1\cdot\sin\alpha\\
+       &=\Rust{-\sin\alpha} .
+   \end{aligned}
+  \]
+  \Key{判断依据}\quad 需要写出和角展开式。只背出结论，看不出减号的来源。
+\end{frame}
+
+\begin{frame}[label=C07]{\Back{练习 2\quad 先把两个角分别圈出来}}
+  \RefBody
+  \Composite
+  令 $u=\Blue{\alpha-35\degc}$，$v=\Rust{25\degc+\alpha}$，则
+  \[
+   \begin{aligned}
+     \text{原式}&=\cos u\cos v+\sin u\sin v=\cos(u-v)\\
+       &=\cos\bigl[\Blue{(\alpha-35\degc)}-\Rust{(25\degc+\alpha)}\bigr]\\
+       &=\cos(-60\degc)=\Blue{\frac12} .
+   \end{aligned}
+  \]
+  \Key{追问}\quad 若结果还含 $\alpha$，请检查减号是否作用于整个 $v$。
+\end{frame}
+
+\begin{frame}[label=C08]{\Back{练习 3\quad 第四象限角}}
+  \RefBody
+  \Quadrant
+  \Gap
+  由 $\alpha$ 在第四象限，得 $\sin\alpha=-\sqrt{1-\cos^2\alpha}=\Rust{-\dfrac45}$。
+  \[
+    \begin{aligned}
+     \cos\left(\alpha-\frac{\pi}{3}\right)
+      &=\cos\alpha\cos\frac{\pi}{3}
+        \mathbin{\Blue{+}}\sin\alpha\sin\frac{\pi}{3}\\
+      &=\frac35\cdot\frac12+\left(\Rust{-\frac45}\right)\frac{\sqrt3}{2}\\
+      &=\Blue{\frac{3-4\sqrt3}{10}} .
+    \end{aligned}
+  \]
+  \Key{反馈}\quad 两积相加由差角决定，正弦取负由象限决定。
+\end{frame}
+
+\section{课后练习}
+\begin{frame}[label=C09]{\Back{作业 1\quad 第二象限角}}
+  \RefBody
+  \HomeworkOne
+  \Gap
+  由 $\alpha$ 在第二象限，得 $\sin\alpha=\sqrt{1-\cos^2\alpha}=\dfrac45$。
+  \[
+    \begin{aligned}
+     \cos\left(\frac{\pi}{4}-\alpha\right)
+       &=\cos\frac{\pi}{4}\cos\alpha+\sin\frac{\pi}{4}\sin\alpha\\
+       &=\frac{\sqrt2}{2}\left(-\frac35\right)
+          +\frac{\sqrt2}{2}\cdot\frac45\\
+       &=\Blue{\frac{\sqrt2}{10}} .
+    \end{aligned}
+  \]
+\end{frame}
+
+\begin{frame}[label=C10]{\Back{作业 2\quad 展开后合并}}
+  \RefBody
+  \HomeworkTwo
+  同一个角的正弦平方与余弦平方相加为 $1$，两组平方项的和为 $2$。
+  \[
+    \begin{aligned}
+      \text{原式}
+        &=2+2(\cos\alpha\cos\beta+\sin\alpha\sin\beta)\\
+        &=2+2\cos(\alpha-\beta)\\
+        &=2+2\cdot\frac13=\Blue{\frac83} .
+    \end{aligned}
+  \]
+  \Key{检查}\quad 每个平方展开后，交叉项都要乘 $2$。
+\end{frame}
+
+\section{选讲改编题}
+\begin{campuspractice}{\Back{选讲\quad 已知余弦求角（改编）}}
+  \hypertarget{X01}{}\Extension
+\end{campuspractice}
+
+\begin{frame}{\Back{选讲解析\quad 先定和角的范围}}
+  \RefBody
+  设 $u=2\alpha$，$v=\beta-\alpha$。由 $0<u<\pi$ 且 $\cos u>0$，得
+  $0<u<\pi/2$。又 $0<v<\pi/2$，所以 $0<\alpha+\beta=u+v<\pi$。
+  \[
+    \cos u=\frac{\sqrt{10}}{10},\quad \sin u=\frac{3\sqrt{10}}{10},\quad
+    \cos v=\frac{\sqrt5}{5},\quad \sin v=\frac{2\sqrt5}{5}.
+  \]
+  \[
+    \begin{aligned}
+      \cos(\alpha+\beta)&=\cos u\cos v-\sin u\sin v\\
+        &=\frac{\sqrt{10}}{10}\cdot\frac{\sqrt5}{5}
+         -\frac{3\sqrt{10}}{10}\cdot\frac{2\sqrt5}{5}
+         =-\frac{\sqrt2}{2} .
+    \end{aligned}
+  \]
+  余弦在 $(0,\pi)$ 上严格递减，因此 $\Blue{\alpha+\beta=\dfrac{3\pi}{4}}$。
+\end{frame}
+\end{document}

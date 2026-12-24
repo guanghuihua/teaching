@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>单位圆旋转与两角差的余弦</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --ink:#172f46;--sub:#4a6475;--muted:#d7e3e7;--green:#126831;--blue:#1656b8;--gold:#ad4a05;
+  --math:"STIX Two Math","Cambria Math","Times New Roman",serif;
+  color:var(--ink);font:clamp(17px,min(1.7vw,3vh),32px)/1.5 "Microsoft YaHei","PingFang SC",sans-serif;
+  background:#fff;
+}
+*{box-sizing:border-box}
+h1,p,body{margin:0}
+main{width:min(95%,1610px);margin:auto}
+header,nav,.control,.row,footer,.legend{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between}
+header{height:max(68px,11vh);border-bottom:2px solid var(--green)}
+h1{font-size:1.5rem;color:var(--green)}
+nav{gap:.3rem}
+button{border:0;border-radius:.32rem;padding:.4em .8em;min-height:42px;font:inherit;cursor:pointer;color:var(--sub);background:#edf3f5}
+button:hover{background:#dfecee}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+section{display:grid;grid-template-columns:54% 46%;align-items:center}
+figure{margin:0;min-width:0}
+svg{display:block;height:76vh;min-height:410px;width:100%}
+svg text{font:italic 25px var(--math);paint-order:stroke;stroke:white;stroke-width:6px;stroke-linejoin:round}
+aside{display:grid;gap:1.2rem;padding:1rem 2vw 1rem 0}
+.math,output{font:1.36em var(--math);white-space:nowrap}
+#delta{font-size:1.28rem;color:var(--gold);text-align:right}
+.control{gap:.5rem}
+.control label{font:italic 1.48rem var(--math);width:1.25em}
+.control output{width:3.75em;text-align:right}
+input{flex:1;min-width:0;width:100%;height:2rem;cursor:pointer;margin:0;accent-color:var(--green)}
+#progress{accent-color:var(--blue)}
+#play{min-width:5em;background:var(--blue);color:#fff}
+#play:hover{background:#0e449b}
+.rule{border-top:1px solid var(--muted);padding-top:1rem}
+.row{gap:.4rem;margin-bottom:.3em}
+.row.math{font-size:1.17rem}
+.gold{color:var(--gold)}
+.blue{color:var(--blue)}
+#measure{font:1.4rem var(--math);margin-top:.4em}
+#hint{color:var(--sub);min-height:1.6em}
+footer{border-top:1px solid var(--muted);padding:.75rem 0;gap:1rem;flex-wrap:wrap}
+.legend{gap:.35rem;font-size:.9em}
+.legend::before{content:"";width:2em;border-top:4px solid}
+.gold.legend::before{border-top-style:dashed}
+@media(max-width:800px),(orientation:portrait){
+  :root{font-size:clamp(16px,3.4vw,22px)}
+  h1{font-size:1.22rem}
+  button{padding:.25em .5em}
+  header{height:60px}
+  section{display:flex;flex-direction:column}
+  figure,aside{width:100%}
+  aside{padding:.5rem 0;gap:.65rem}
+  svg{height:min(52vh,96vw);min-height:285px}
+  .rule{padding-top:.6rem}
+  .row.math{font-size:min(1.16rem,4.2vw)}
+  footer{gap:.45em}
+  footer p{width:100%;font-size:.95em}
+}
+@media(max-width:380px){:root{font-size:14px}h1{font-size:1.1rem}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>单位圆上的旋转</h1>
+    <nav><button id="reset">重置</button><button id="screen" hidden>全屏</button></nav>
+  </header>
+  <section>
+    <figure>
+      <svg id="plot" role="img" viewBox="-282 -253 564 506" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#567080"/></marker>
+          <marker id="turn" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L5.5 3L0 6Z" fill="#1656b8"/></marker>
+        </defs>
+        <circle r="189" fill="#fbfdfd" stroke="#7e939f" stroke-width="2"/>
+        <path d="M-254 0H254M0 228V-230" stroke="#567080" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <g fill="#172f46"><text x="254" y="23">x</text><text x="13" y="-221">y</text></g>
+        <g id="drawing"></g>
+        <circle r="4" fill="#172f46"/>
+        <text x="-25" y="24" fill="#172f46">O</text>
+      </svg>
+    </figure>
+    <aside>
+      <div>
+        <div class="row"><strong>确定两个角</strong><span id="delta" class="math"></span></div>
+        <div class="control"><label for="alpha">α</label><input type="range" id="alpha" min="-360" max="360" value="110"><output for="alpha"></output></div>
+        <div class="control"><label for="beta">β</label><input type="range" id="beta" min="-360" max="360" value="40"><output for="beta"></output></div>
+      </div>
+      <div class="rule">
+        <div class="row"><strong>绕 <i class="math">O</i> 同转 <i class="math">β</i> 角</strong><span class="blue" id="swept"></span></div>
+        <div class="control">
+          <button id="play">播放</button>
+          <input type="range" id="progress" aria-label="旋转进度" min="0" max="1000" value="0">
+          <button id="finish">终点</button>
+        </div>
+      </div>
+      <div class="rule">
+        <div class="row math"><span class="gold"><i>A</i> (1, 0)</span><span class="blue" id="targetA"><i>A₁</i> (cos β, sin β)</span></div>
+        <div class="row math"><span class="gold"><i>P</i> (cos(α − β), sin(α − β))</span><span class="blue" id="targetP"><i>P₁</i> (cos α, sin α)</span></div>
+        <p id="measure"></p>
+        <p id="hint"></p>
+      </div>
+    </aside>
+  </section>
+  <footer>
+    <span class="legend gold">初始位置</span>
+    <span class="legend blue">旋转后的位置</span>
+    <p>怎样用两组端点的坐标分别表示 <i class="math">AP²</i> 和 <i class="math">A₁P₁²</i>？</p>
+  </footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const alpha=el('alpha'), beta=el('beta'), progress=el('progress');
+const blue='#1656b8',gold='#ad4a05',rad=Math.PI/180;
+const point=(t,r=189)=>[r*Math.cos(t*rad),-r*Math.sin(t*rad)];
+const angle=x=>String(Math.round(x*10)/10).replace('-','−')+'°';
+const gap=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+
+// 重合点共用标签。近邻点的标签沿圆周分开，必要时画引线。
+function labels(points){
+  const groups=[];
+  for(const [xy,name,color] of points){
+    const group=groups.find(p=>gap(p.xy,xy)<1e-6);
+    if(group) group.names.push(name);
+    else groups.push({xy,names:[name],color});
+  }
+  const used=[[257,14,15,18],[19,-228,14,18]];
+  let drawing='';
+  for(const {xy,names,color} of groups){
+    const text=names.join(' = '), w=names.length*16+(names.length-1)*10;
+    const theta=Math.atan2(-xy[1],xy[0])/rad;
+    let x,y;
+    for(const shift of [0,12,-12,22,-22,34,-34,48,-48]){
+      [x,y]=point(theta+shift,218);
+      x=Math.max(-278+w,Math.min(x,278-w));
+      if(!used.some(([a,b,r,h])=>Math.abs(a-x)<r+w+4 && Math.abs(b-y)<h+17))break;
+    }
+    used.push([x,y,w,17]);
+    if(gap(xy,[x,y])>40) drawing+='<path d="M'+xy+'L'+[x,y]+'" stroke="'+color+'" stroke-width="1.3"/>';
+    drawing+='<text text-anchor="middle" x="'+x+'" y="'+(y+8)+'" fill="'+color+'">'+text+'</text>';
+  }
+  return drawing;
+}
+function segment(a,p,color,dash){
+  return '<g stroke="'+color+'" stroke-linejoin="round">'+
+    '<path d="M'+a+'L0 0L'+p+'" fill="'+color+'" fill-opacity=".055" stroke-width="2.1" '+dash+'/>'+
+    '<path d="M'+a+'L'+p+'" stroke-width="4.5" '+dash+'/>'+
+    '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="5" fill="'+color+'"/>'+
+    '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+color+'"/></g>';
+}
+function draw(){
+  const a=alpha.valueAsNumber,b=beta.valueAsNumber,d=a-b,t=progress.valueAsNumber/1000,phi=t*b;
+  const A=point(0),P=point(d),B=point(phi),Q=point(d+phi);
+  const end=t===1, names=end?['A₁','P₁']:['A′','P′'];
+  const points=[[A,'A',gold],[P,'P',gold]];
+  let graph=segment(A,P,gold,'stroke-dasharray="9 6"');
+  if(t>0){
+    graph+=segment(B,Q,blue,'');
+    points.push([B,names[0],blue],[Q,names[1],blue]);
+    if(Math.abs(phi)>9){
+      const sweep=phi<0?1:0;
+      const arc='A52 52 0 0 '+sweep+' ';
+      graph+='<path d="M52 0'+arc+point(phi/2,52)+arc+point(phi,52)+'" fill="none" stroke="'+blue+'" stroke-width="2.8" marker-end="url(#turn)"/>';
+    }
+  }
+  el('drawing').innerHTML=graph+labels(points);
+  el('plot').setAttribute('aria-label','单位圆上，A、P 的初始角为 0°、'+angle(d)+'，已绕原点转过 '+angle(phi));
+  alpha.nextElementSibling.textContent=angle(a);
+  beta.nextElementSibling.textContent=angle(b);
+  el('delta').textContent='α − β = '+angle(d);
+  el('swept').textContent='已转 '+angle(phi);
+
+  // 先让学生预测两个端点，旋转到终点后再核对坐标。
+  el('targetA').style.visibility=el('targetP').style.visibility=end?'visible':'hidden';
+  el('measure').innerHTML='<span class="gold">AP</span>'+(t>0?' = <span class="blue">'+names.join('')+'</span>':'')+
+    (gap(A,P)<1e-6?' = 0':gap(A,P)>378-1e-6?' = 2':' ≈ '+(gap(A,P)/189).toFixed(3));
+  el('hint').textContent=gap(A,P)<1e-6?'两点重合，旋转前后的距离都为零。':
+    end?'旋转保持距离，两条弦等长。':t>0?'观察两个端点，弦长发生了什么变化？':'旋转后，哪个点落在角 α 的终边上？';
+}
+let frame=0;
+function pause(){
+  cancelAnimationFrame(frame);
+  frame=0;
+  el('play').textContent=+progress.value===1000?'重播':'播放';
+}
+el('play').onclick=()=>{
+  if(frame)return pause();
+  if(+progress.value===1000)progress.value=0;
+  el('play').textContent='暂停';
+  const from=+progress.value, start=performance.now();
+  function step(now){
+    progress.value=from+(now-start)/Math.max(4,Math.abs(+beta.value)/45);
+    draw();
+    if(+progress.value===1000)pause();
+    else frame=requestAnimationFrame(step);
+  }
+  frame=requestAnimationFrame(step);
+};
+for(const range of [alpha,beta,progress]){
+  range.onpointerdown=pause;
+  range.oninput=()=>{pause();draw()};
+}
+el('finish').onclick=()=>{progress.value=1000;pause();draw()};
+el('reset').onclick=()=>{alpha.value=110;beta.value=40;progress.value=0;pause();draw()};
+if(document.fullscreenEnabled){
+  el('screen').hidden=false;
+  el('screen').onclick=async()=>{
+    try{
+      if(document.fullscreenElement)await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    }catch{el('screen').hidden=true}
+  };
+  document.onfullscreenchange=()=>{el('screen').textContent=document.fullscreenElement?'退出全屏':'全屏'};
+}
+draw();
+</script>
+</body>
+</html>

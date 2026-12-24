@@ -1,0 +1,222 @@
+% !TeX program = xelatex
+% 在本目录运行 build.ps1，或用 XeLaTeX 编译两遍。教师解答见 teacher.tex。
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{settings.tex}
+\input{circle.tex}
+\input{questions.tex}
+\begin{document}
+\campusmaketitle
+
+\section{从差角到弦长}
+% C01
+\begin{campuspractice}{余弦能拆开相减吗？}
+  \Hook
+\end{campuspractice}
+
+\begin{frame}{差角的余弦在哪里？}
+  \WithCircle{1}{%
+    把 $45\degc$、$30\degc$ 换成任意角 $\alpha$、$\beta$。
+    \Gap
+    在单位圆上取 $A(1,0)$，设角 $\alpha-\beta$ 的终边与圆交于点 $P$。
+    \Gap
+    我们要找的是 $P$ 的\Key{横坐标}。
+    \[
+       \Rust{x_P=\cos(\alpha-\beta)}
+    \]
+    \Prompt{知道弦长 $AP$，能求出 $x_P$ 吗？}}
+\end{frame}
+
+\begin{frame}{从弦长找横坐标}
+  \WithCircle{1}{%
+    设 $P(x_P,y_P)$。由 $P$ 在单位圆上，得 $x_P^2+y_P^2=1$。
+    \[
+    \begin{aligned}
+      \Rust{AP^2}&=(x_P-1)^2+y_P^2\\
+           &=x_P^2+y_P^2+1-2x_P\\
+           &=2-2x_P .
+    \end{aligned}
+    \]
+    代入 $x_P=\cos(\alpha-\beta)$，得
+    \[
+      \Rust{AP^2=2-2\cos(\alpha-\beta)} .
+    \]}
+\end{frame}
+
+\begin{frame}{把两个端点一起旋转}
+  \WithCircle{2}{%
+    \Key{目标}\quad 用 $\alpha$ 和 $\beta$ 各自的正弦、余弦表示 $AP^2$。
+    \Gap
+    将 $A$、$P$ 绕原点 $O$ 同时旋转 $\beta$ 角。
+    \Gap
+    此时 $A$ 落在角 $\beta$ 的终边上。
+    \Prompt{$P$ 落在哪个角的终边上？\\旋转前后，什么量保持不变？}}
+\end{frame}
+
+\begin{frame}{旋转前后，弦长相等}
+  \WithCircle{3}{%
+    $A$ 从 $0$ 转到 $\beta$，得到
+    \[
+      \Blue{A_1(\cos\beta,\sin\beta)} .
+    \]
+    $P$ 从 $\alpha-\beta$ 转到 $(\alpha-\beta)+\beta=\alpha$，得到
+    \[
+      \Blue{P_1(\cos\alpha,\sin\alpha)} .
+    \]
+    旋转保持两点之间的距离，因此
+    \[
+      \Rust{AP^2}=\Blue{A_1P_1^2} .
+    \]}
+\end{frame}
+
+\section{推导两条公式}
+\begin{frame}{旋转后的弦长怎样算？}
+  \Body
+  \[
+    \Blue{A_1(\cos\beta,\sin\beta)}\qquad
+    \Blue{P_1(\cos\alpha,\sin\alpha)}
+  \]
+  两点间距离的平方等于横坐标之差的平方与纵坐标之差的平方之和。
+  \[
+    \Blue{A_1P_1^2}=(\cos\alpha-\cos\beta)^2+(\sin\alpha-\sin\beta)^2 .
+  \]
+  \Prompt{展开两个平方，把同一个角的平方项放在一起。\\哪些项能凑成 $1$？还剩下什么？}
+\end{frame}
+
+\begin{frame}{两个平方和各等于一}
+  \Body
+  \[
+   \begin{aligned}
+    \Blue{A_1P_1^2}
+    &=(\cos\alpha-\cos\beta)^2+(\sin\alpha-\sin\beta)^2\\
+    &=\underbrace{\cos^2\alpha+\sin^2\alpha}_{\Rust{1}}
+       +\underbrace{\cos^2\beta+\sin^2\beta}_{\Rust{1}}\\
+    &\quad -2\cos\alpha\cos\beta-2\sin\alpha\sin\beta\\
+    &=2-2\bigl(\cos\alpha\cos\beta\mathbin{\Blue{+}}\sin\alpha\sin\beta\bigr).
+   \end{aligned}
+  \]
+  \Prompt{两个交叉项都带负号，提取 $-2$ 后，括号里为什么是加号？}
+\end{frame}
+
+\begin{frame}{两角差的余弦公式}
+  \Body
+  由 $\Rust{AP^2}=\Blue{A_1P_1^2}$，得
+  \[
+    2-2\Rust{\cos(\alpha-\beta)}
+     =2-2\Blue{(\cos\alpha\cos\beta+\sin\alpha\sin\beta)} .
+  \]
+  \Gap
+  \Key{对任意实数 $\alpha,\beta$，都有}
+  {\Large\[
+    \cos(\alpha\mathbin{\Blue{-}}\beta)
+    =\cos\alpha\cos\beta\mathbin{\Blue{+}}\sin\alpha\sin\beta .
+  \]}
+  当 $\alpha-\beta=2k\pi$（$k\in\mathbb Z$）时，$A$ 与 $P$ 重合，两段距离都为 $0$，公式两边都等于 $1$。
+\end{frame}
+
+\begin{frame}{和角能写成差角吗？}
+  \Body
+  已经得到
+  \[
+    \cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta .
+  \]
+  \Gap
+  把公式里的 $\beta$ 换成 $\Rust{-\beta}$，左边变为
+  \[
+    \cos[\alpha-(\Rust{-\beta})]=\cos(\alpha+\beta) .
+  \]
+  \Prompt{右边哪一个因子会变号？}
+\end{frame}
+
+\begin{frame}{两角和的余弦公式}
+  \Body
+  余弦函数是偶函数，正弦函数是奇函数。
+  \[
+    \cos(-\beta)=\cos\beta,\qquad
+    \sin(-\beta)=\Rust{-\sin\beta} .
+  \]
+  \Gap
+  对任意实数 $\alpha,\beta$，都有
+  \[
+    \begin{aligned}
+      \cos(\alpha+\beta)
+        &=\cos[\alpha-(-\beta)]\\
+        &=\cos\alpha\cos(-\beta)+\sin\alpha\sin(-\beta)\\
+        &=\cos\alpha\cos\beta\mathbin{\Rust{-}}\sin\alpha\sin\beta .
+    \end{aligned}
+  \]
+\end{frame}
+
+\begin{frame}{怎样记住两积之间的符号？}
+  \Body
+  {\Large
+    \[
+    \begin{aligned}
+      \cos(\alpha\mathbin{\Blue{-}}\beta)
+        &=\cos\alpha\cos\beta\mathbin{\Blue{+}}\sin\alpha\sin\beta ,\\[3mm]
+      \cos(\alpha\mathbin{\Rust{+}}\beta)
+        &=\cos\alpha\cos\beta\mathbin{\Rust{-}}\sin\alpha\sin\beta .
+    \end{aligned}
+    \]}
+  \Gap
+  两式右边都是余弦与余弦相乘、正弦与正弦相乘。
+  \Prompt{把 $\beta$ 换成 $\alpha$，哪一行一定得到 $1$？为什么？}
+\end{frame}
+
+\section{公式的正用与逆用}
+% C02、C03 分开板演，先保留两积，再比较连接符号。
+\begin{campuspractice}{例 1\quad 回到开头的十五度}
+  \Fifteen
+\end{campuspractice}
+\begin{campuspractice}{试一试\quad 换成七十五度}
+  \SeventyFive
+\end{campuspractice}
+% C04
+\begin{campuspractice}{例 2\quad 把两项合成一个余弦}
+  \ReadBack
+\end{campuspractice}
+% C05
+\begin{campuspractice}{例 3\quad 已知函数值求差角余弦}
+  \TwoAngles
+\end{campuspractice}
+
+\section{独立练习与反馈}
+% C06、C07、C08，连续动笔，不切入答案。
+\begin{campuspractice}{独立练习 1}
+  \Identity
+\end{campuspractice}
+\begin{campuspractice}{独立练习 2}
+  \Composite
+\end{campuspractice}
+\begin{campuspractice}{独立练习 3}
+  \Quadrant
+\end{campuspractice}
+
+\begin{frame}{同桌互查\quad 符号从哪里来？}
+  \Body
+  \Key{第 1 题}\quad 展开和角的余弦，哪一项为零？剩下的一项带什么符号？
+  \Gap\Gap
+  \Key{第 2 题}\quad 第二个角是什么？去括号时哪几项要变号？
+  \Gap\Gap
+  \Key{第 3 题}\quad 两积间的符号看什么？$\sin\alpha$ 的符号又看什么？
+\end{frame}
+
+\section{小结与课后练习}
+\begin{campussummary}
+  \Key{请一位同学画图}\par
+  旋转前后的两条弦怎样把 $\alpha-\beta$ 与 $\alpha$、$\beta$ 联系起来？
+  \Gap\Gap
+  \Key{请另一位同学写公式}\par
+  先写出差角公式，再说明和角公式里的减号从何而来。
+  \Gap\Gap
+  \Key{请同桌补充}\par
+  逆用公式时，怎样认出两个角？怎样检查运算符号？
+\end{campussummary}
+
+% C09、C10
+\begin{campuspractice}{课后练习 1}
+  \HomeworkOne
+\end{campuspractice}
+\begin{campuspractice}{课后练习 2}
+  \HomeworkTwo
+\end{campuspractice}
+\end{document}

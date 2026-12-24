@@ -1,0 +1,47 @@
+% 教材图 5.5-1 的分步示意，取 α=110°，β=40°，θ=α−β=70°。
+% 第 1 幅标横坐标，第 2 幅保留原弦，第 3 幅给出绕 O 旋转后的端点。
+\newcommand{\UnitCircle}[1]{%
+\begin{tikzpicture}[x=23mm,y=23mm,>=Stealth,line cap=round,line join=round,
+                   every node/.style={inner sep=1pt,font=\large}]
+  \path[use as bounding box] (-1.31,-1.16) rectangle (1.47,1.40);
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (1,0);
+  \coordinate (P) at (70:1);
+  \coordinate (B) at (40:1);
+  \coordinate (Q) at (110:1);
+  \draw[ink!65,->] (-1.16,0) -- (1.28,0) node[below] {$x$};
+  \draw[ink!65,->] (0,-1.12) -- (0,1.25) node[right] {$y$};
+  \draw[line width=.7pt,ink!60] (O) circle[radius=1];
+  \node[below left] at (O) {$O$};
+  \ifnum#1=1
+    \draw[densely dashed,chord!80] (P)--(P |- O)
+       node[below=1.3mm,text=chord] {$x_P$};
+    \draw[chord!75] (.342,.07)--(.412,.07)--(.412,0);
+  \fi
+  \draw[chord,line width=.8pt] (A)--(O)--(P);
+  \ifnum#1=3
+    \draw[chord,line width=1.55pt,dashed] (P)--(A);
+  \else
+    \draw[chord,line width=1.65pt] (P)--(A);
+  \fi
+  \fill[chord] (A) circle[radius=1.5pt] node[below left=1.1mm] {$A$};
+  \fill[chord] (P) circle[radius=1.5pt] node[above right=1mm] {$P$};
+  \ifnum#1<3
+    \draw[chord,->,line width=.7pt] (.25,0) arc[start angle=0,end angle=70,radius=.25];
+    \node[chord,fill=white,font=\normalsize] at (34:.52) {$\alpha-\beta$};
+  \else
+    \draw[turned,line width=.8pt] (B)--(O)--(Q);
+    \draw[turned,line width=1.7pt] (B)--(Q);
+    \fill[turned] (B) circle[radius=1.5pt] node[above right=3.1mm] {$A_1$};
+    \fill[turned] (Q) circle[radius=1.5pt] node[above left=2.3mm] {$P_1$};
+    \draw[turned,->,line width=.8pt] (0:1.10) arc[start angle=0,end angle=39,radius=1.10];
+    \node[turned] at (18:1.24) {$\beta$};
+    \draw[turned,->,line width=.8pt] (70:1.11) arc[start angle=70,end angle=110,radius=1.11];
+    \node[turned] at (98:1.27) {$\beta$};
+  \fi
+\end{tikzpicture}}
+\newcommand{\WithCircle}[2]{%
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.45\linewidth}\centering\UnitCircle{#1}\end{column}
+    \begin{column}{.54\linewidth}\Body #2\end{column}
+  \end{columns}}

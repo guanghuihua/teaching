@@ -1,0 +1,47 @@
+% 共用仓库中的高中园模板，保留原封面与课题栏。
+\usepackage[UTF8,fontset=none]{ctex}
+\IfFontExistsTF{Microsoft YaHei}{%
+  \setCJKmainfont{Microsoft YaHei}
+  \setCJKsansfont{Microsoft YaHei}
+}{%
+  \setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
+  \setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+}
+\makeatletter
+\def\input@path{{../../../高中园Beamer模板/}}
+\makeatother
+\graphicspath{{../../../高中园Beamer模板/}}
+\usetheme{GaoZhongYuan}
+\usefonttheme{professionalfonts}
+\usepackage{unicode-math}
+\setmathfont{STIXTwoMath-Regular.otf}
+\usetikzlibrary{arrows.meta,calc}
+\hypersetup{pdfpagemode=UseNone,bookmarksopen=true,pdfview=Fit}
+\definecolor{chord}{HTML}{AD4A05}
+\definecolor{turned}{HTML}{1656B8}
+\definecolor{ink}{HTML}{172634}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\newcommand{\Key}[1]{\textcolor{campusgreen}{\textbf{#1}}}
+\newcommand{\Blue}[1]{\textcolor{turned}{#1}}
+\newcommand{\Rust}[1]{\textcolor{chord}{#1}}
+\newcommand{\degc}{^{\circ}}
+\newcommand{\Gap}{\par\vspace{3.5mm}}
+\newcommand{\Body}{%
+  \fontsize{13.5}{20}\selectfont\raggedright
+  \setlength{\abovedisplayskip}{3mm}\setlength{\belowdisplayskip}{3mm}%
+  \setlength{\abovedisplayshortskip}{2.5mm}\setlength{\belowdisplayshortskip}{2.5mm}%
+  \setlength{\jot}{2.5mm}}
+\newcommand{\Prompt}[1]{\par\vspace{3mm}{\color{campusgreen}\bfseries #1\par}}
+% 留白区域不叠加答案。学生页和单独的教师讲解页复用同一份题干。
+\NewDocumentEnvironment{campuspractice}{m +b}{%
+  \begin{frame}[t]{#1}
+    \Body\vspace*{2.5mm}\par
+    #2\par\vspace*{35mm}
+  \end{frame}
+}{}
+\NewDocumentEnvironment{campussummary}{+b}{%
+  \begin{frame}{课堂小结}\Body #1\end{frame}
+}{}
+\title{5.5.1\texorpdfstring{\quad}{ }两角和与差的余弦公式}
+\author{}
+\date{}
