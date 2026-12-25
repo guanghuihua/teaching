@@ -1,0 +1,353 @@
+\documentclass[UTF8,10pt,aspectratio=169,fontset=none]{ctexbeamer}
+\newcommand{\GYPracticeTemplatePath}{../../../习题课模板/高中园版/}
+\input{\GYPracticeTemplatePath 高中园习题课版式.tex}
+\setmathfont{STIX Two Math}
+
+\title{三角函数复习课}
+\subtitle{图象、性质与应用}
+\date{12.25}
+\hypersetup{pdftitle={三角函数复习课}}
+\setbeamercolor{button}{fg=white,bg=GYGreen}
+\setbeamerfont{button}{size=\scriptsize}
+
+\newcommand{\LessonLinks}[3][]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south east,xshift=-8mm,yshift=8.3mm] at (current page.south east)
+      {#1\hyperlink{route}{\beamerbutton{目录}}\hspace{0.8em}%
+       \hyperlink{#2}{\beamerbutton{#3}}};
+  \end{tikzpicture}%
+}
+\newcommand{\QuestionEnd}[2][]{\vspace{35mm}\LessonLinks[#1]{#2}{讲评}}
+\newcommand{\SolutionEnd}[1]{\vfill\LessonLinks{#1}{回题面}}
+\newcommand{\NextQuestion}[1]{\hyperlink{#1}{\beamergotobutton{进入题面}}}
+\newcommand{\WheelSketch}{%
+  \begin{tikzpicture}[x=4mm,y=4mm,baseline=(current bounding box.center)]
+    \draw[black!70] (-3.6,0) -- (3.6,0) node[right,font=\scriptsize]{地面};
+    \draw[GYActivityBlue,thick] (0,3.2) circle (2.8);
+    \draw[dashed,black!55] (0,3.2) -- (0,0);
+    \draw[GYGreen,thick] (0,3.2) -- (1.98,5.18) node[pos=.64,right,font=\scriptsize] {$60\,\mathrm m$};
+    \fill[GYActivityBlue] (0,3.2) circle (1.3pt) node[left,font=\scriptsize] {$O$};
+    \fill[GYActivityBlue] (0,.4) circle (1.3pt) node[below left,font=\scriptsize] {$P_0$};
+    \draw[<->,black!70] (-3.05,0) -- (-3.05,3.2) node[midway,left,font=\scriptsize] {$70\,\mathrm m$};
+    \draw[black!40] (-3.15,3.2) -- (0,3.2);
+  \end{tikzpicture}%
+}
+
+\begin{document}
+\GYPracticeCover
+\stepcounter{framenumber}
+
+\begin{frame}[label=route]{本节复习}
+  \begin{tabular}{@{}p{2.7cm}p{8.3cm}l@{}}
+    \textbf{图象变换} & 怎样把图上一个点从原位置跟到新位置？ & \NextQuestion{q1}\\[0.85em]
+    \textbf{图象与解析式} & 相邻的峰、谷、中线交点相距多少？ & \NextQuestion{q3}\\[0.85em]
+    \textbf{周期模型} & 初始位置、转一圈的时间怎样写进函数？ & \NextQuestion{q5a}\\[0.85em]
+    \textbf{周期与对称} & 已知平移后重合或对称，怎样限制 \(\omega\)？ & \NextQuestion{q6}
+  \end{tabular}
+
+  \medskip
+  若 \(A>0,\ \omega>0\)，可先把 \(y=A\sin(\omega x+\varphi)+B\) 写成
+  \[
+    y=A\sin\!\left[\omega\left(x+\frac{\varphi}{\omega}\right)\right]+B.
+  \]
+  \begin{center}
+    振幅 \(A\)\qquad 中线 \(y=B\)\qquad 周期 \(T=\dfrac{2\pi}{\omega}\)
+  \end{center}
+\end{frame}
+
+\begin{frame}[t,label=q1]{练习 1\quad 平移的方向和距离}
+  为了得到函数 \(y=2\sin 3x\) 的图象，只要把函数
+  \(y=2\sin(3x+\frac{\pi}{5})\) 图象上所有的点（\qquad）。
+  \Choices{向左平移 \(\frac{\pi}{5}\) 个单位长度}{向右平移 \(\frac{\pi}{5}\) 个单位长度}
+          {向左平移 \(\frac{\pi}{15}\) 个单位长度}{向右平移 \(\frac{\pi}{15}\) 个单位长度}
+  \QuestionEnd{a1}
+\end{frame}
+
+\begin{frame}[t,label=q2]{练习 2\quad 根据变换结果求原函数}
+  把函数 \(y=f(x)\) 图象上所有点的横坐标缩短到原来的 \(\frac12\)，纵坐标不变，
+  再把所得曲线向右平移 \(\frac{\pi}{3}\) 个单位长度，得到函数
+  \(y=\sin(x-\frac{\pi}{4})\) 的图象，则 \(f(x)=\)（\qquad）。
+  \Choices{\(\sin(\frac{x}{2}-\frac{7\pi}{12})\)}{\(\sin(\frac{x}{2}+\frac{\pi}{12})\)}
+          {\(\sin(2x-\frac{7\pi}{12})\)}{\(\sin(2x+\frac{\pi}{12})\)}
+  \QuestionEnd{a2}
+\end{frame}
+
+\begin{frame}[t,label=q3]{练习 3\quad 从相邻特征点读周期}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.57\textwidth}
+      函数 \(f(x)=A\sin(\omega x+\varphi)\)
+      \(\bigl(A>0,\ \omega>0,\ |\varphi|<\frac{\pi}{2}\bigr)\)
+      的部分图象如图所示，则 \(f(x)=\)（\qquad）。
+
+      \smallskip
+      \begin{tabular}{@{}ll@{}}
+        A. \(2\sin(\frac{x}{2}+\frac{\pi}{6})\) & B. \(2\sin(\frac{x}{2}-\frac{\pi}{6})\)\\[.5em]
+        C. \(2\sin(2x-\frac{\pi}{6})\) & D. \(2\sin(2x+\frac{\pi}{6})\)
+      \end{tabular}
+    \end{column}
+    \begin{column}{.41\textwidth}
+      \centering
+      \begin{tikzpicture}[x=4.6cm,y=4.6mm]
+        \draw[->,black!75] (-.125,0) -- (.935,0) node[right] {$x$};
+        \draw[->,black!75] (0,-2.24) -- (0,2.6) node[above] {$y$};
+        \draw[dashed,black!55] (0,2) -- ({1/6},2) -- ({1/6},0);
+        \draw[GYActivityBlue,very thick,samples=80,domain=-.115:.86] plot (\x,{2*sin(360*\x+30)});
+        \fill[GYActivityBlue] ({1/6},2) circle (1.3pt);
+        \fill[GYActivityBlue] ({5/12},0) circle (1.3pt);
+        \node[below left,font=\scriptsize] at (0,0) {$O$};
+        \node[left,font=\scriptsize] at (0,2) {$2$};
+        \node[below,font=\scriptsize] at ({1/6},0) {$\frac{\pi}{6}$};
+        \node[above right,font=\scriptsize,inner sep=1.5pt] at ({5/12},0) {$\frac{5\pi}{12}$};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \QuestionEnd{a3}
+\end{frame}
+
+\begin{frame}[t,label=q4a]{练习 4（1）\quad 用最值和对称轴求解析式}
+  已知函数 \(f(x)=A\sin(\omega x-\frac{\pi}{6})+2\)（\(A>0,\ \omega>0\)）
+  的最大值为 \(4\)，其图象相邻两条对称轴之间的距离为 \(\frac{\pi}{2}\)。
+
+  \medskip
+  （1）求 \(f(x)\) 的解析式。
+  \QuestionEnd{a4a}
+\end{frame}
+
+\begin{frame}[t,label=q4b]{练习 4（2）\quad 按指定顺序变换并作图}
+  已知 \(f(x)=A\sin(\omega x-\frac{\pi}{6})+2\)（\(A>0,\ \omega>0\)）
+  的最大值为 \(4\)，相邻两条对称轴之间的距离为 \(\frac{\pi}{2}\)。
+
+  \medskip
+  （2）将 \(f\) 的图象向右平移 \(\frac{\pi}{12}\) 个单位长度，再向下平移 \(2\) 个单位长度；
+  然后把所得图象上各点的横坐标缩短到原来的 \(\frac12\)，纵坐标不变，得到 \(g\) 的图象。
+  用五点作图法画出 \(g\) 在 \(\bigl[0,\frac{\pi}{2}\bigr]\) 上的图象。
+  \QuestionEnd{a4b}
+\end{frame}
+
+\begin{frame}[t,label=q5a]{练习 5（1）\quad 写出摩天轮的高度函数}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.68\textwidth}
+      已知摩天轮的半径为 \(60\,\mathrm m\)，其中心距离地面 \(70\,\mathrm m\)。
+      摩天轮做匀速转动，每 \(30\,\mathrm{min}\) 转一圈，摩天轮上点 \(P\) 的起始位置在最低点处。
+
+      \medskip
+      （1）试确定在时刻 \(t\)（\(\mathrm{min}\)）时，点 \(P\) 离地面的高度 \(h\)。
+    \end{column}
+    \begin{column}{.30\textwidth}
+      \centering
+      \WheelSketch
+    \end{column}
+  \end{columns}
+  \QuestionEnd{a5a}
+\end{frame}
+
+\begin{frame}[t,label=q5b]{练习 5（2）\quad 读取高于指定高度的时长}
+  摩天轮半径为 \(60\,\mathrm m\)，中心距离地面 \(70\,\mathrm m\)，每 \(30\,\mathrm{min}\)
+  匀速转一圈。点 \(P\) 从最低点出发。
+
+  \medskip
+  （2）在摩天轮转动的一圈内，点 \(P\) 离地面的高度超过 \(100\,\mathrm m\) 的时间有多长？
+  \QuestionEnd{a5b}
+\end{frame}
+
+\begin{frame}[t,label=q6]{练习 6\quad 从平移重合找周期}
+  将函数 \(f(x)=2\sin(\omega x+\frac{\pi}{6})\) 的图象向右平移
+  \(\frac{2\pi}{3}\) 个单位长度后，所得图象与原图象重合。求正数 \(\omega\) 的最小值。
+  \QuestionEnd[\hyperlink{wrap}{\beamerbutton{转到总结}}\hspace{0.8em}]{a6}
+\end{frame}
+
+\begin{frame}[t,label=q7]{练习 7\quad 由平移后关于 \(y\) 轴对称求参数}
+  将函数 \(f(x)=\sin(\omega x+\frac{\pi}{3})\)（\(\omega>0\)）的图象向左平移
+  \(\frac{\pi}{2}\) 个单位长度后，得到曲线 \(C\)。若 \(C\) 关于 \(y\) 轴对称，
+  则 \(\omega\) 的最小值是（\qquad）。
+  \Choices{\(\frac{1}{6}\)}{\(\frac{1}{4}\)}{\(\frac{1}{3}\)}{\(\frac{1}{2}\)}
+  \QuestionEnd{a7}
+\end{frame}
+
+\begin{frame}[t,label=wrap]{用自己的话总结}
+  \begin{enumerate}
+    \setlength{\itemsep}{1.3em}
+    \item 图象先横向压缩、再平移时，怎样用同一个点写出新旧横坐标的关系？
+    \item 从最高点走到右边相邻的中线交点，走了多少个周期？
+    \item 摩天轮从最低点出发时，你怎样用 \(h(0)\) 检查自己写出的模型？
+  \end{enumerate}
+
+  \vfill
+  \hyperlink{route}{\beamerbutton{回目录}}
+\end{frame}
+
+\begin{frame}[t,label=a1]{讲评 1\quad 把输入写成 \(\omega(x-a)\)}
+  \[
+    2\sin\!\left(3x+\frac{\pi}{5}\right)
+    =2\sin\!\left[3\left(x+\frac{\pi}{15}\right)\right].
+  \]
+  取 \(y=2\sin 3x\) 在原点的上升零点来比较。它在加相位后的图象上对应
+  \(x=-\frac{\pi}{15}\)。要回到原点，整条曲线向右移 \(\frac{\pi}{15}\)。
+
+  \medskip
+  \textbf{答案 D}
+  \SolutionEnd{q1}
+\end{frame}
+
+\begin{frame}[t,label=a2]{讲评 2\quad 跟踪同一个点的横坐标}
+  原图上的点 \((u,f(u))\) 在两步变换后到达 \(\bigl(\frac{u}{2}+\frac{\pi}{3},f(u)\bigr)\)。
+  把这个新横坐标代入题目给出的新函数。
+  \[
+    f(u)=\sin\!\left(\frac{u}{2}+\frac{\pi}{3}-\frac{\pi}{4}\right)
+         =\sin\!\left(\frac{u}{2}+\frac{\pi}{12}\right).
+  \]
+
+  \medskip
+  \textbf{答案 B}
+  \SolutionEnd{q2}
+\end{frame}
+
+\begin{frame}[t,label=a3]{讲评 3\quad 从最高点到下一个下降零点}
+  中线 \(y=0\)，最高点纵坐标为 \(2\)，所以 \(A=2\)。
+  图上最高点到右侧相邻下降零点的距离为
+  \[
+    \frac{T}{4}=\frac{5\pi}{12}-\frac{\pi}{6}=\frac{\pi}{4},
+    \qquad T=\pi,\quad \omega=2 .
+  \]
+  最高点对应正弦相位 \(\frac{\pi}{2}+2k\pi\)（\(k\in\mathbb Z\)）。代入 \(x=\frac{\pi}{6}\) 得
+  \[
+    2\cdot\frac{\pi}{6}+\varphi=\frac{\pi}{2}+2k\pi
+    \quad\Longrightarrow\quad \varphi=\frac{\pi}{6}\qquad
+    \left(|\varphi|<\frac{\pi}{2}\right).
+  \]
+  \textbf{答案 D}
+  \SolutionEnd{q3}
+\end{frame}
+
+\begin{frame}[t,label=a4a]{讲评 4（1）\quad 相邻对称轴相隔半个周期}
+  最大值为 \(A+2=4\)，所以 \(A=2\)。
+  相邻的峰、谷各对应一条对称轴，两轴的间距为 \(\frac{T}{2}\)。
+  \[
+    \frac{T}{2}=\frac{\pi}{2},
+    \qquad T=\pi,
+    \qquad \omega=\frac{2\pi}{T}=2.
+  \]
+  \[
+    \boxed{f(x)=2\sin\!\left(2x-\frac{\pi}{6}\right)+2}
+  \]
+  \SolutionEnd{q4a}
+\end{frame}
+
+\begin{frame}[t,label=a4b]{讲评 4（2）\quad 按顺序代入，再选作图区间内的点}
+  \vspace{-0.25em}
+  \[
+    \underbrace{f\!\left(x-\frac{\pi}{12}\right)}_{\text{右移}}
+      =2\sin\!\left(2x-\frac{\pi}{3}\right)+2,\qquad
+    \underbrace{f\!\left(2x-\frac{\pi}{12}\right)-2}_{\text{下移后横向缩短}}
+      =2\sin\!\left(4x-\frac{\pi}{3}\right)=g(x).
+  \]
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.60\textwidth}
+      从最接近左端点的波谷开始列五点，用 \(\theta=4x-\frac{\pi}{3}\) 求 \(x\)。
+
+      \smallskip
+      \(\renewcommand{\arraystretch}{1.3}
+      \begin{array}{c|ccccc}
+        \theta & -\frac{\pi}{2}&0&\frac{\pi}{2}&\pi&\frac{3\pi}{2}\\
+        x & -\frac{\pi}{24}&\frac{\pi}{12}&\frac{5\pi}{24}&\frac{\pi}{3}&\frac{11\pi}{24}\\
+        g(x)&-2&0&2&0&-2
+      \end{array}\)
+
+      \smallskip
+      去掉区间外的 \(-\frac{\pi}{24}\)，补上两端点
+      \(g(0)=g(\frac{\pi}{2})=-\sqrt{3}\)。
+    \end{column}
+    \begin{column}{.38\textwidth}
+      \centering
+      \begin{tikzpicture}[x=7.4cm,y=6.2mm]
+        \draw[->,black!75] (-.035,0) -- (.56,0) node[right] {$x$};
+        \draw[->,black!75] (0,-2.13) -- (0,2.42) node[above] {$y$};
+        \draw[black!50,dashed] (0,2) -- ({5/24},2);
+        \node[left,font=\scriptsize,inner sep=2pt] at (0,2) {$2$};
+        \node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+        \draw[black!50,dashed] (.5,0) -- (.5,{-sqrt(3)});
+        \node[above,font=\scriptsize] at (.5,0) {$\frac{\pi}{2}$};
+        \draw[GYActivityBlue,very thick,samples=84,domain=0:.5] plot (\x,{2*sin(720*\x-60)});
+        \fill[GYActivityBlue] (0,{-sqrt(3)}) circle (1.25pt)
+          ({1/12},0) circle (1.25pt) ({5/24},2) circle (1.25pt)
+          ({1/3},0) circle (1.25pt) ({11/24},-2) circle (1.25pt)
+          (.5,{-sqrt(3)}) circle (1.25pt);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \SolutionEnd{q4b}
+\end{frame}
+
+\begin{frame}[t,label=a5a]{讲评 5（1）\quad 从最低点选择余弦模型}
+  振幅为半径 \(60\)，中线为圆心高度 \(h=70\)。
+  周期 \(T=30\,\mathrm{min}\)，因此角速度 \(\omega=\frac{2\pi}{30}=\frac{\pi}{15}\)。
+
+  \medskip
+  \(t=0\) 在最低点，\(\cos 0=1\)，所以用 \(70\) 减去余弦项。
+  \[
+    \boxed{h(t)=70-60\cos\!\left(\frac{\pi t}{15}\right),\qquad t\ge 0.}
+  \]
+  \(h(0)=10,\ h(15)=130,\ h(30)=10\)（单位为米）。
+  \SolutionEnd{q5a}
+\end{frame}
+
+\begin{frame}[t,label=a5b]{讲评 5（2）\quad 先找两次到达阈值的时刻}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.51\textwidth}
+      设 \(\theta=\frac{\pi t}{15}\)。第一圈 \(\theta\in[0,2\pi]\)。
+      \[
+        70-60\cos\theta>100
+        \quad\Longleftrightarrow\quad \cos\theta<-\frac12 .
+      \]
+      因此 \(\frac{2\pi}{3}<\theta<\frac{4\pi}{3}\)，即 \(10<t<20\)。
+
+      \medskip
+      \textbf{比 \(100\,\mathrm m\) 高的时间为 \(10\,\mathrm{min}\)。}
+    \end{column}
+    \begin{column}{.47\textwidth}
+      \centering
+      \begin{tikzpicture}[x=1.46mm,y=.278mm]
+        \draw[->,black!75] (-1,0) -- (33.5,0) node[right,font=\scriptsize] {$t/\mathrm{min}$};
+        \draw[->,black!75] (0,0) -- (0,143) node[above,font=\scriptsize] {$h/\mathrm m$};
+        \draw[dashed,black!60] (0,100) node[left,font=\scriptsize] {$100$} -- (30,100);
+        \draw[dashed,black!60] (10,100) -- (10,0) node[below,font=\scriptsize] {$10$};
+        \draw[dashed,black!60] (20,100) -- (20,0) node[below,font=\scriptsize] {$20$};
+        \node[below,font=\scriptsize] at (30,0) {$30$};
+        \node[below left,font=\scriptsize] at (0,0) {$O$};
+        \draw[GYActivityBlue,thick,samples=85,domain=0:30] plot (\x,{70-60*cos(12*\x)});
+        \draw[GYGreen,very thick,samples=35,domain=10:20] plot (\x,{70-60*cos(12*\x)});
+        \foreach \t in {10,20} {\filldraw[fill=white,draw=GYGreen,thick] (\t,100) circle (1.5pt);}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \SolutionEnd{q5b}
+\end{frame}
+
+\begin{frame}[t,label=a6]{讲评 6\quad 平移距离是最小正周期的整数倍}
+  平移后重合说明 \(\frac{2\pi}{3}\) 是一个正周期。因此对某个正整数 \(k\)，
+  \[
+    \frac{2\pi}{3}=kT=k\cdot\frac{2\pi}{\omega},
+    \qquad \omega=3k .
+  \]
+  \(k=1\) 时可以取到最小值，故 \(\boxed{\omega_{\min}=3}\)。
+  \SolutionEnd{q6}
+\end{frame}
+
+\begin{frame}[t,label=a7]{讲评 7\quad 令平移后的图象在 \(x=0\) 到达峰或谷}
+  左移后得到
+  \[
+    y=\sin\!\left[\omega x+\left(\frac{\omega\pi}{2}+\frac{\pi}{3}\right)\right].
+  \]
+  \(y\) 轴是对称轴，\(x=0\) 处应是峰或谷。因此
+  \[
+    \frac{\omega\pi}{2}+\frac{\pi}{3}=\frac{\pi}{2}+k\pi,
+    \qquad \omega=\frac13+2k,\qquad k\in\mathbb Z .
+  \]
+  \(\omega>0\) 时，\(k=0\) 给出最小值。
+
+  \medskip
+  \textbf{答案 C}
+  \SolutionEnd{q7}
+\end{frame}
+
+\end{document}
