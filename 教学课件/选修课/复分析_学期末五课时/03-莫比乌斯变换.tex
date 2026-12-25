@@ -1,0 +1,622 @@
+% !TeX program = xelatex
+% 在本目录用 XeLaTeX 编译两遍。教师参考另编，命令见文末注释。
+% T. Needham, Visual Complex Analysis, 25th Anniversary Edition (2023), Ch. 3.
+% pp.137,139–140,143,168–169,171；主例改编自 p.211 Ex.24(i)。
+% 课堂上只用有限复数。所有图形按本课坐标绘制。
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\IfFontExistsTF{Microsoft YaHei}{\setCJKsansfont{Microsoft YaHei}}{}
+\makeatletter
+\def\input@path{{../../高中园Beamer模板/}}
+\makeatother
+\graphicspath{{../../高中园Beamer模板/}}
+\usetheme{GaoZhongYuan}
+\usefonttheme{professionalfonts}
+\usepackage{unicode-math}
+\setmathfont{STIX Two Math}
+\usetikzlibrary{arrows.meta,calc}
+\ProvideDocumentEnvironment{campuspractice}{m +b}
+  {\begin{frame}[t]{#1}#2\par\vspace*{35mm}\end{frame}}{}
+\ProvideDocumentEnvironment{campussummary}{+b}
+  {\begin{frame}[t]{课堂小结}#1\end{frame}}{}
+\definecolor{ink}{HTML}{16322F}
+\definecolor{rust}{HTML}{AE491B}
+\definecolor{sea}{HTML}{116B89}
+\definecolor{grayline}{HTML}{6C827F}
+\definecolor{wash}{HTML}{E5F3EB}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamertemplate{footline}{\hfill\usebeamerfont{page number in head/foot}%
+  \color{campusgreen}\insertframenumber\hspace*{7mm}\vspace*{2mm}}
+\newcommand{\emphg}[1]{\textcolor{campusgreen}{\ifmmode\else\bfseries\fi #1}}
+\newcommand{\empho}[1]{\textcolor{rust}{\ifmmode\else\bfseries\fi #1}}
+\tikzset{
+  axis/.style={grayline,line width=.55pt,-{Stealth[length=1.8mm]}},
+  guide/.style={grayline,densely dashed,line width=.7pt},
+  locus/.style={campusgreen,line width=1.2pt},
+  trace/.style={rust,line width=1.35pt},
+  direction/.style={-{Stealth[length=2.1mm,width=1.9mm]}},
+  dot/.style={circle,draw=white,fill=#1,inner sep=0pt,minimum size=5.4pt,line width=.45pt},
+  hole/.style={circle,draw=rust,fill=white,inner sep=0pt,minimum size=6.4pt,line width=1pt}}
+\newcommand{\markpt}[4]{\node[dot=#2] at #1 {};
+  \node[#3,inner sep=2.9pt,text=#2] at #1 {#4};}
+\newcommand{\gappt}[3]{\node[hole] at #1 {};
+  \node[#2,inner sep=3.4pt,text=rust] at #1 {#3};}
+
+% 同一张图先画等腰三角形，再把点移到右半平面。
+\newcommand{\DistancePicture}[1]{%
+\begin{tikzpicture}[x=1.56cm,y=1.56cm,font=\small]
+  \path[use as bounding box] (-1.95,-1.02) rectangle (2.03,2.04);
+  \ifnum#1=1
+    \fill[wash] (0,-.82) rectangle (1.87,1.86);
+  \fi
+  \coordinate (A) at (-1,0);
+  \coordinate (B) at (1,0);
+  \coordinate (P) at ({.78*#1},1.37);
+  \draw[axis] (-1.79,0)--(1.88,0) node[right] {$x$};
+  \draw[axis] (0,-.86)--(0,1.95) node[above] {$y$};
+  \draw[locus] (0,-.82)--(0,1.8);
+  \draw[sea,line width=1pt] (A)--(P) node[pos=.47,above left,inner sep=1.7pt] {$|z+1|$};
+  \draw[trace] (B)--(P) node[pos=.51,above right,inner sep=1.7pt] {$|z-1|$};
+  \markpt{(A)}{sea}{below}{$A\,(-1)$}
+  \markpt{(B)}{rust}{below}{$B\,(1)$}
+  \markpt{(P)}{ink}{above right}{$P\,(z)$}
+  \node[below left,inner sep=2pt] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 四幅图用同一把尺子。圆上的空心点在后面的反解中说明。
+\newcommand{\Stage}[1]{%
+\begin{tikzpicture}[x=.94cm,y=.94cm,font=\small]
+  \path[use as bounding box] (-1.61,-1.66) rectangle (1.61,1.74);
+  \draw[axis] (-1.39,0)--(1.51,0);
+  \draw[axis] (0,-1.42)--(0,1.55);
+  \ifcase#1\or
+    \draw[locus] (0,-1.36)--(0,1.38);
+    \markpt{(0,1)}{rust}{right}{$i$}
+    \node[below left] at (0,0) {$O$};
+  \or
+    \draw[locus] (1,-1.36)--(1,1.38);
+    \markpt{(1,1)}{rust}{above left}{$1+i$}
+    \node[below right,inner sep=1.6pt] at (1,0) {$1$};
+  \or
+    \draw[locus] (.5,0) circle (.5);
+    \node[hole] at (0,0) {};
+    \markpt{(.5,-.5)}{rust}{below}{$\frac{1-i}{2}$}
+    \node[above right,inner sep=2pt] at (1,0) {$1$};
+  \or
+    \draw[locus] (0,0) circle (1);
+    \markpt{(0,1)}{rust}{above right}{$i$}
+    \gappt{(1,0)}{above right}{$1$}
+    \node[below left,inner sep=1.5pt] at (-1,0) {$-1$};
+  \fi
+\end{tikzpicture}}
+
+% 虚轴与单位圆，按 y=-2,-1,0,1,2 的顺序显示。
+\newcommand{\Walk}[1]{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \path[use as bounding box] (-2.45,-2.5) rectangle (9.95,2.63);
+  \begin{scope}
+    \draw[axis] (-1.95,0)--(2,0);
+    \draw[locus,direction] (0,-2.31)--(0,2.39);
+    \node[above left,inner sep=3pt] at (-1.15,1.79) {$z$ 平面};
+    \markpt{(0,-2)}{sea}{left}{$-2i$}
+    \markpt{(0,-1)}{sea}{left}{$-i$}
+    \markpt{(0,0)}{ink}{left}{$0$}
+    \markpt{(0,1)}{rust}{left}{$i$}
+    \markpt{(0,2)}{rust}{left}{$2i$}
+    \draw[sea,very thick,direction] (0,-1.84)--(0,-1.34);
+    \ifnum#1=2
+      \draw[trace,direction] (0,.2)--(0,.76);
+    \fi
+  \end{scope}
+  \draw[ink,thick,direction] (1.42,.18)--(4.42,.18)
+    node[midway,above=3pt] {$w=\dfrac{z-1}{z+1}$};
+  \begin{scope}[shift={(7.1,0)},x=1.8cm,y=1.8cm]
+    \draw[axis] (-1.38,0)--(1.40,0);
+    \draw[axis] (0,-1.30)--(0,1.32);
+    \node[above left,inner sep=3pt] at (-.79,1) {$w$ 平面};
+    \draw[guide] (0,0) circle (1);
+    \draw[sea,line width=1.3pt] (-53.13:1) arc (-53.13:-180:1);
+    \draw[sea,line width=1.3pt,direction] (-107:1) arc (-107:-136:1);
+    \markpt{(.6,-.8)}{sea}{below right}{$\frac35-\frac45i$}
+    \markpt{(0,-1)}{sea}{below left}{$-i$}
+    \markpt{(-1,0)}{ink}{above left}{$-1$}
+    \ifnum#1=2
+      \draw[trace] (180:1) arc (180:53.13:1);
+      \draw[trace,direction] (160:1) arc (160:129:1);
+      \markpt{(0,1)}{rust}{above left}{$i$}
+      \markpt{(.6,.8)}{rust}{above right}{$\frac35+\frac45i$}
+      \gappt{(1,0)}{above right}{$1$}
+    \fi
+  \end{scope}
+\end{tikzpicture}}
+
+% 半平面内两族直线及其精确的像。右图按像圆的圆心、半径绘制。
+\newcommand{\GridMap}{%
+\begin{tikzpicture}[font=\small]
+  \path[use as bounding box] (-1.38,-2.66) rectangle (11.85,2.56);
+  \begin{scope}[x=.94cm,y=.94cm]
+    \fill[wash] (0,-2.35) rectangle (4.55,2.35);
+    \foreach \a in {.25,.5,1,2,4} {
+      \draw[sea,thick] (\a,-2.35)--(\a,2.35);
+    }
+    \foreach \b in {-2,-1,-.5,.5,1,2} {
+      \draw[rust,thick] (0,\b)--(4.55,\b);
+    }
+    \draw[axis] (-.92,0)--(4.94,0) node[right] {$x$};
+    \draw[locus,direction] (0,-2.45)--(0,2.62) node[left] {$y$};
+    \markpt{(1,0)}{ink}{below right}{$1$}
+    \markpt{(1,1)}{ink}{above right}{$P$}
+    \node[below left] at (0,0) {$O$};
+  \end{scope}
+  \draw[ink,thick,direction] (5.1,0)--(6.26,0) node[midway,above] {$M$};
+  \begin{scope}[shift={(8.84,0)},x=2.18cm,y=2.18cm]
+    \fill[wash] (0,0) circle (1);
+    \begin{scope}
+      \clip (0,0) circle (1);
+      \foreach \a in {.25,.5,1,2,4} {
+        \draw[sea,thick] ({\a/(\a+1)},0) circle ({1/(\a+1)});
+      }
+      \foreach \b in {-2,-1,-.5,.5,1,2} {
+        \draw[rust,thick] (1,{1/\b}) circle ({abs(1/\b)});
+      }
+    \end{scope}
+    \draw[grayline,line width=.5pt] (-1.11,0)--(1,0);
+    \draw[locus] (0,0) circle (1);
+    \markpt{(0,0)}{ink}{below left}{$0$}
+    \node[dot=ink] at (.2,.4) {};
+    \node[fill=wash,inner sep=1pt,above left=2pt] at (.2,.4) {$P'$};
+    \gappt{(1,0)}{right=2pt}{$1$}
+  \end{scope}
+\end{tikzpicture}}
+
+\title{莫比乌斯变换}
+\author{}\date{}
+\ifdefined\TeacherOnly
+  \title{莫比乌斯变换 · 教师参考}
+\fi
+\begin{document}
+\ifdefined\TeacherOnly
+% 教师参考。题号、改编来源、难度与评价留在教师端。
+\begin{frame}[t]{莫比乌斯变换\quad 40 分钟放映安排}
+  \small
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{@{}p{2.05cm}p{1.55cm}p{10.05cm}@{}}
+    \emphg{时间} & \emphg{学生版} & \emphg{讲法}\\
+    0–5 分钟 & 1–3 页 & 重画 $P,U,V$。先请学生指认反演点，再请一人算 $4/(-2+2i)$。\\
+    5–10 分钟 & 4–6 页 & 画出 $A=-1,B=1$，问怎样凑出模为 $1$ 的商。\\
+    10–16 分钟 & 7–10 页 & 留一分钟算 $M(i)$。第 9 页先停，让学生比画像点的走向。\\
+    16–21 分钟 & 11–12 页 & 分 $w=1$ 与 $w\ne1$ 两种情况讲。接着回答上节的留问。\\
+    21–27 分钟 & 13–14 页 & 让学生指出较短的线段。再指圆内一点，问它的原像在哪里。\\
+    27–37 分钟 & 15–17 页 & 两题各三分钟。讲评用四分钟，一人板演分式，一人画区域。\\
+    37–40 分钟 & 18 页 & 让学生读两种写法，说说像为什么缺了点 $1$。\\
+  \end{tabular}
+  \par\medskip
+  \empho{时间紧时}，第 12 页留到课后，第 14 页只讲反解。第 27 分钟转到练习。\par\smallskip
+  第 19 页供课后追问。日常放映可以停在第 18 页。
+\end{frame}
+
+\begin{frame}{从上节的两个候选点讲起}
+  \emphg{第 2–3 页}\quad “两个点离原点一样远。上回你们凭什么选了上面那个？”\par\medskip
+  如果只说距离乘积，请他用笔从 $O$ 向 $P$ 画一条射线。只有 $U$ 在这条射线上。
+  \[
+    P=-2+2i,\qquad
+    \underbrace{\frac4{\bar P}=-1+i}_{\text{上节的反演点 }U},\qquad
+    \underbrace{\frac4P=-1-i}_{\text{关于实轴对称后得到 }V}.
+  \]
+  半径换成 $1$ 后，$\dfrac{z}{|z|^2}$ 是 $z$ 的正实数倍，模为 $\dfrac1{|z|}$。
+  这正好满足反演的两个条件。\par\bigskip
+  \emphg{第 4–5 页}\quad 如果有人写 $\dfrac{z+1}{z-1}$，也成立。请他代入 $z=1$，
+  再问“想把 $1$ 送到圆心，选哪一个？”这样就定下了分子的次序。
+\end{frame}
+
+\begin{frame}{第 7 页随堂题\quad 点 $i$ 的像}
+  \emphg{M-01}\quad $M(i)=\dfrac{i-1}{i+1}=i$。最短的核对方法是乘回去。
+  \[
+       i(1+i)=i-1 .
+  \]
+  如果有人算成 $-i$，让他检验 $(-i)(1+i)$ 的实部。\par\bigskip
+  \emphg{第 8 页}\quad 让学生逐个读出四幅图里橙点的位置。最后一步可拆成
+  \[
+    \frac{1-i}{2}\ \xrightarrow{\ \times(-2)\ }\ -1+i\
+      \xrightarrow{\ +1\ }\ i .
+  \]
+  乘 $-2$ 就是转半圈、距离扩大到两倍。\par\bigskip
+  \emphg{第 9–10 页}\quad $M(\bar z)=\overline{M(z)}$，所以下半圆上的像点在上半圆有对称点。
+  \par\medskip
+  {\small 这道基础题取自主例。看学生能否用乘法检验复数商，并把结果标在正虚轴上。}
+\end{frame}
+
+\begin{frame}{第 11–12 页\quad 从圆上往回找}
+  \emphg{第 11 页}\quad “代两个点能说明每个点都到得了吗？”请学生任指一个 $w$。
+  \[
+    z=\frac{1+w}{1-w},\qquad
+    z+1=\frac{2}{1-w},\qquad z-1=\frac{2w}{1-w}.
+  \]
+  后两式相除得到 $w$。所以每个 $w\ne1$ 都能找到原像。若 $|w|=1$，两式的模相等。
+  \par\bigskip
+  \emphg{第 12 页}\quad 沿用上节末页的 $u=1+i$，现场核对 $w=i$ 和 $H=2+2i$。
+  由 $H=2-2\bar w$ 可知，$w=1$ 对应 $H=0$，正好解释空心点。\par\medskip
+  如果学生问上节的切线 $x=2$，把 $x=1$ 上的点放大到 $2u$，它的反演点就变成
+  $4/\overline{2u}=H/2$。得到以 $0,2$ 为直径两端的圆，仍缺原点。
+\end{frame}
+
+\begin{frame}{第 15 页练习一\quad 拆分变换}
+  \emphg{M-02}\quad 先把分母凑出来。
+  \[
+    N(z)=\frac{(z+1)-4}{z+1}=1-\frac4{z+1}.
+  \]
+  \[
+    z\ \xrightarrow{\ +1\ }\ z+1\
+    \xrightarrow{\ \text{取倒数}\ }\ \frac1{z+1}\
+    \xrightarrow{\ \times(-4)\ }\ -\frac4{z+1}\
+    \xrightarrow{\ +1\ }\ 1-\frac4{z+1}.
+  \]
+  \emphg{学生卡住时}\quad “用分子减去分母，还剩什么？”\par\bigskip
+  若最后写成 $\dfrac{1-4}{z+1}$，请他把最后一步的 $1$ 写成 $\dfrac{z+1}{z+1}$。\par\bigskip
+  {\small 主例变式，基础。检查四次操作的先后次序，允许其他能合并回原式的拆法。}
+\end{frame}
+
+\begin{frame}{第 16 页练习二\quad 找到分界线}
+  \begin{columns}[c,onlytextwidth]
+    \column{.44\textwidth}\centering
+    \begin{tikzpicture}[x=.94cm,y=.94cm,font=\small]
+      \fill[wash] (1,-1.98) rectangle (4.14,2.05);
+      \draw[axis] (-1.8,0)--(4.35,0) node[right] {$x$};
+      \draw[axis] (0,-2.1)--(0,2.2) node[above] {$y$};
+      \draw[campusgreen,thick,dashed] (1,-1.98)--(1,2.05) node[above] {$x=1$};
+      \draw[sea,thick] (-1,0)--(2.3,1.3);
+      \draw[trace] (3,0)--(2.3,1.3);
+      \markpt{(-1,0)}{sea}{below}{$-1$}
+      \markpt{(3,0)}{rust}{below}{$3$}
+      \markpt{(2.3,1.3)}{ink}{above}{$z$}
+      \node[below left] at (0,0) {$O$};
+    \end{tikzpicture}
+    \column{.54\textwidth}
+    \emphg{M-03}\quad $|N(z)|<1$ 等价于
+    \[
+       |z-3|<|z+1|.
+    \]
+    点 $z$ 到 $3$ 比到 $-1$ 近。两定点的中点是 $1$，垂直平分线为 $x=1$。\par\medskip
+    取含 $3$ 的一侧，得到 \emphg{$x>1$}。边界不取。\par\bigskip
+    把 $3$ 代回得 $0$，把 $1$ 代回得 $-1$。
+  \end{columns}
+  \medskip
+  {\small 主例变式，中等。先查定点的符号，再看是否画对半平面、是否排除了边界。}
+\end{frame}
+
+\begin{frame}{备答\quad 任意莫比乌斯变换怎样拆？}
+  当 $c\ne0$ 时，用分子减去分母的 $\dfrac ac$ 倍，余下一个常数。
+  \[
+      \frac{az+b}{cz+d}
+       =\frac ac+\frac{bc-ad}{c^2}\cdot\frac{1}{z+d/c}.
+  \]
+  平移后取倒数，乘非零复数，最后再平移。若 $c=0$，则由 $ad-bc\ne0$ 知 $a,d\ne0$，
+  此时只有乘法与平移。\par\bigskip
+  在扩充复平面上，直线也算广义圆。主例满足 $M(-1)=\infty$，$M(\infty)=1$。
+  学生版只用有限复数，因此虚轴的像要去掉 $1$。
+  \par\bigskip
+  {\footnotesize 参见 Needham，\textit{Visual Complex Analysis}，25 周年版，第 3 章，
+    第 137、139–140、143、168–169、171 页。主例由第 211 页习题 24(i) 取
+    $\theta=0$、$a=i$、$\zeta=iz$ 得到。开场沿用上一课 INV-03。}
+\end{frame}
+
+\begin{frame}{备答\quad 方格里的线怎样变弯？}
+  \emphg{第 14 页}\quad 让学生找经过 $P=1+i$ 的两条直线。蓝线是 $x=1$，橙线是 $y=1$。
+  它们的像交于 $P'=M(1+i)=(1+2i)/5$。\par\medskip
+  若 $w=s+it\ne1$，由反解得到
+  \[
+    z=\frac{1+w}{1-w}
+      =\frac{1-s^2-t^2+2ti}{(1-s)^2+t^2}.
+  \]
+  所以 $x=1$ 的像满足 $(s-\tfrac12)^2+t^2=\tfrac14$；
+  $y=1$ 的像满足 $(s-1)^2+(t-1)^2=1$。两圆都要去掉 $1$。\par\bigskip
+  \emphg{第 19 页}\quad 比较两条水平直线。过 $-1$ 的实轴映到实轴，缺点 $1$。
+  不过 $-1$ 的直线 $y=1$ 映到第二个圆，仍缺点 $1$。上面的式子只供备答，
+  课堂可直接用图来比较。
+\end{frame}
+\else
+% 1–3 页，0–5 分钟。保留上节练习 INV-03 的字母和坐标。
+\begin{frame}[plain]
+  \titlepage
+  \begin{campuscanvas}
+    \node[text=campusgreen,font=\fontsize{13}{17}\selectfont] at (640,581)
+      {沿着一条直线走，能走完整个圆吗？};
+  \end{campuscanvas}
+\end{frame}
+
+\begin{frame}{上次没选的那个点}
+  \begin{columns}[c,onlytextwidth]
+    \column{.46\textwidth}\centering
+    \begin{tikzpicture}[x=1.14cm,y=1.14cm,font=\small]
+      \draw[axis] (-2.65,0)--(2.46,0) node[right] {$x$};
+      \draw[axis] (0,-2.33)--(0,2.48) node[above] {$y$};
+      \draw[locus] (0,0) circle (2);
+      \draw[ink,thick] (0,0)--(-2,2);
+      \draw[guide] (-1,1)--(-1,-1);
+      \draw[grayline] (-.84,0)--(-.84,.16)--(-1,.16);
+      \markpt{(-2,2)}{ink}{above}{$P$}
+      \markpt{(-1,1)}{campusgreen}{right}{$U$}
+      \markpt{(-1,-1)}{rust}{right}{$V$}
+      \node[below right,inner sep=2pt] at (0,0) {$O$};
+      \node[above right,inner sep=2pt] at (2,0) {$2$};
+    \end{tikzpicture}
+    \column{.51\textwidth}
+    反演圆的半径是 $2$，$P$ 表示 $-2+2i$。
+    \[
+      U:\ {-1+i}\qquad V:\ {-1-i}
+    \]
+    上次选了 \emphg{$U$}。它在射线 $OP$ 上，且
+    \[
+      OP\cdot OU=2\sqrt2\cdot\sqrt2=4.
+    \]
+    如果直接拿 $4$ 除以 $-2+2i$，会算出谁？
+  \end{columns}
+\end{frame}
+
+\begin{frame}{从圆反演到取倒数}
+  \[
+    \frac{4}{-2+2i}=\frac{4(-2-2i)}{(-2)^2+2^2}
+      =\empho{-1-i} .
+  \]
+  \begin{columns}[c,onlytextwidth]
+    \column{.43\textwidth}\centering
+    \begin{tikzpicture}[x=2.25cm,y=2.25cm,font=\small]
+      \draw[axis] (-1.12,0)--(1.44,0);
+      \draw[locus] (0,0) circle (1);
+      \draw[ink,thick] (0,0)--(37:1.53);
+      \draw[trace] (0,0)--(-37:{1/1.53});
+      \draw[guide] (37:{1/1.53})--(-37:{1/1.53});
+      \markpt{(37:1.53)}{ink}{above right}{$z$}
+      \markpt{(37:{1/1.53})}{campusgreen}{above left}{$\dfrac1{\bar z}$}
+      \markpt{(-37:{1/1.53})}{rust}{below left}{$\dfrac1z$}
+      \node[left] at (0,0) {$O$};
+      \node[below right,inner sep=2pt] at (1,0) {$1$};
+    \end{tikzpicture}
+    \column{.54\textwidth}
+    现在把半径改成 $1$。设 $z\ne0$。
+    \[
+      z\ \xrightarrow{\ \text{圆反演}\ }\ \emphg{\frac{z}{|z|^2}}=\frac1{\bar z}
+    \]
+    这一步还在原来的射线上。再关于实轴作一次对称，就得到
+    \[
+      \overline{\left(\frac1{\bar z}\right)}=\empho{\frac1z}.
+    \]
+  \end{columns}
+\end{frame}
+
+% 4–6 页，5–10 分钟。先在图上选定两点，再写分式。
+\begin{frame}{怎样把虚轴上的点送到单位圆上？}
+  \begin{columns}[c,onlytextwidth]
+    \column{.49\textwidth}\centering
+    \DistancePicture{0}
+    \column{.49\textwidth}
+    在实轴上取 $A=-1$，$B=1$。让 $P$ 沿虚轴移动。\par\bigskip
+    $P$ 到两点的距离一直相等。
+    \[
+      PA=|z+1|,\qquad PB=|z-1|.
+    \]
+    \medskip
+    要让像点 $w$ 落在单位圆上，就得让 $|w|=1$。\par\medskip
+    \emphg{这两段距离可以怎么用？}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{把两段距离相除}
+  \begin{columns}[c,onlytextwidth]
+    \column{.50\textwidth}
+    我们取
+    \[
+       w=\frac{z-1}{z+1},\qquad z\ne-1.
+    \]
+    它的模恰好是距离的比。
+    \[
+       |w|=\frac{|z-1|}{|z+1|}=\frac{PB}{PA}.
+    \]
+    当 $P$ 在虚轴上，$PA=PB$，所以 $|w|=1$。
+    \column{.46\textwidth}\centering
+    \begin{tikzpicture}[x=1.90cm,y=1.90cm,font=\small]
+      \draw[axis] (-1.35,0)--(1.37,0);
+      \draw[axis] (0,-1.22)--(0,1.30);
+      \draw[locus] (0,0) circle (1);
+      \draw[rust,thick] (0,0)--(143.13:1) node[midway,below left] {$1$};
+      \markpt{(143.13:1)}{rust}{above left}{$w$}
+      \node[below right] at (0,0) {$O$};
+      \node[below right] at (1,0) {$1$};
+    \end{tikzpicture}
+  \end{columns}
+  \medskip\centering\emphg{圆上的每一点，都有虚轴上的点跟它对应吗？}
+\end{frame}
+
+\begin{frame}{莫比乌斯变换}
+  取四个复数 $a,b,c,d$，满足 $ad-bc\ne0$。形如
+  \[
+    \boxed{\displaystyle M(z)=\frac{az+b}{cz+d}}\qquad (cz+d\ne0)
+  \]
+  的变换叫作\emphg{莫比乌斯变换}。
+  \par\bigskip
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+    \[
+      \frac{z-1}{z+1}
+      \qquad ad-bc=1-(-1)=2
+    \]
+    代入 $0$ 和 $1$，分别得到 $-1$ 和 $0$。
+    \column{.48\textwidth}
+    \[
+      \frac{2z+2}{z+1}
+      \qquad ad-bc=2-2=0
+    \]
+    只要分母不为零，结果总是 $2$。
+  \end{columns}
+\end{frame}
+
+% 7–10 页，10–16 分钟。M-01 为随堂短练。
+\begin{campuspractice}{先算一个点}
+  设 $M(z)=\dfrac{z-1}{z+1}$。当 $z=i$ 时，像点落在哪里？\par\medskip
+  在复平面上标出你算到的点。
+\end{campuspractice}
+
+\begin{frame}{分式里哪一步用到了反演？}
+  \[
+    M(z)=\frac{(z+1)-2}{z+1}=1-\frac{2}{z+1}.
+  \]
+  \begin{center}
+  \begin{tabular}{@{}c@{\hspace{2.5mm}}c@{\hspace{2.5mm}}c@{\hspace{2.5mm}}c@{}}
+     $z$ & $u=z+1$ & $v=1/u$ & $w=1-2v$\\[1mm]
+     \Stage{1}&\Stage{2}&\Stage{3}&\Stage{4}\\
+     虚轴 & 右移 $1$ & 取倒数 & 乘 $-2$，再加 $1$
+  \end{tabular}
+  \end{center}
+  \centering 看橙色的点。取倒数时，它从实轴的哪一侧走到了哪一侧？
+\end{frame}
+
+\begin{frame}{从虚轴下方往上走}
+  \centering
+  \Walk{1}\par
+  当 $z$ 从 $-2i$ 走到 $0$，像点经过 $-i$，到达 $-1$。\par\smallskip
+  \emphg{再往上走，像点会折回来吗？}
+\end{frame}
+
+\begin{frame}{走过原点以后}
+  \centering
+  \Walk{2}\par
+  当 $z$ 从 $0$ 走到 $2i$，像点沿上半圆继续走。\par\smallskip
+  \empho{一直走下去，能走到右端的 $1$ 吗？}
+\end{frame}
+
+% 11–12 页，16–21 分钟。先排除，再说明其余点全部取得。
+\begin{frame}{单位圆上缺了哪一点？}
+  若 $w=1$，就要有 $z-1=z+1$。这不可能。\par\bigskip
+  再从圆上任取一点 $w\ne1$，试着把 $z$ 解出来。
+  \[
+    w(z+1)=z-1
+    \quad\Longrightarrow\quad
+    (1-w)z=1+w
+    \quad\Longrightarrow\quad
+    \emphg{z=\frac{1+w}{1-w}} .
+  \]
+  此时 $z+1=\dfrac{2}{1-w}\ne0$。代回原式，的确得到 $w$。\par\bigskip
+  因为 $|w|=1$，所以 $|z-1|=|z+1|$，这个 $z$ 一定在虚轴上。\par\bigskip
+  \centering \emphg{虚轴的像是去掉点 $1$ 的单位圆。}
+\end{frame}
+
+\begin{frame}{上次留下的直线 $x=1$}
+  \begin{columns}[c,onlytextwidth]
+    \column{.47\textwidth}\centering
+    \begin{tikzpicture}[x=1.08cm,y=1.08cm,font=\small]
+      \draw[axis] (-.48,0)--(4.75,0) node[right] {$x$};
+      \draw[axis] (0,-2.32)--(0,2.46) node[above] {$y$};
+      \draw[grayline,dashed] (99.2:2) arc (99.2:-99.2:2);
+      \draw[locus] (1,-2.31)--(1,2.31) node[above] {$x=1$};
+      \draw[trace] (2,0) circle (2);
+      \draw[guide] (0,0)--(2,2);
+      \markpt{(1,1)}{campusgreen}{above left}{$u$}
+      \markpt{(2,2)}{rust}{above right}{$H$}
+      \markpt{(4,0)}{rust}{below right}{$4$}
+      \markpt{(2,0)}{ink}{below}{$2$}
+      \gappt{(0,0)}{below left}{$O$}
+    \end{tikzpicture}
+    \column{.51\textwidth}
+    把虚轴右移 $1$，记 $u=z+1$。刚才得到
+    \[
+       w=1-\frac{2}{u},\qquad |w|=1,\quad w\ne1.
+    \]
+    换回上节课半径为 $2$ 的圆，反演点是
+    \[
+      H=\frac4{\bar u}=2-2\bar w.
+    \]
+    因而 $|H-2|=2$。当 $w$ 走遍单位圆上除 $1$ 外的点，$H$ 恰好走遍橙色圆上除 $O$ 外的点。
+  \end{columns}
+\end{frame}
+
+% 13–14 页，21–27 分钟。先比较距离，再逆向取点。
+\begin{frame}{往虚轴右边挪一步}
+  \begin{columns}[c,onlytextwidth]
+    \column{.49\textwidth}\centering\DistancePicture{1}
+    \column{.49\textwidth}
+    设 $z=x+iy$。当 $x>0$ 时，$P$ 离 $B$ 更近。
+    \[
+       PB<PA\quad\Longrightarrow\quad
+       |w|=\frac{PB}{PA}<1 .
+    \]
+    所以像点进了单位圆。\par\bigskip
+    \emphg{倒过来，随便点一下圆内，能找到它在右半平面里的原像吗？}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{圆内每一点都能到达}
+  \centering
+  \GridMap\par
+  取 $|w|<1$，就有 $w\ne1$，可以反解出 $z=\dfrac{1+w}{1-w}$。\par\smallskip
+  因为 $|z-1|<|z+1|$，所以这个点在虚轴右边。
+\end{frame}
+
+% 15–17 页，27–37 分钟。M-02、M-03 为主例迁移，解答只见教师参考。
+\begin{campuspractice}{练习一　把分式拆开}
+  设 $N(z)=\dfrac{z-3}{z+1}$，其中 $z\ne-1$。\par\bigskip
+  从 $z$ 出发，怎样依次用平移、取倒数和乘一个常数得到 $N(z)$？\par\medskip
+  把每一步的结果写在箭头后面。
+\end{campuspractice}
+
+\begin{campuspractice}{练习二　分界线移到了哪里？}
+  仍取 $N(z)=\dfrac{z-3}{z+1}$，其中 $z\ne-1$。\par\bigskip
+  在复平面上画出所有满足 $|N(z)|<1$ 的点 $z$ 组成的区域。\par\medskip
+  请在图上标出用来比较距离的两个定点。
+\end{campuspractice}
+
+\begin{frame}[t]{通分和代入}
+  \large
+  \vspace{5mm}
+  第一题，把同桌写的最后一步通分，分子能还原成 $z-3$ 吗？\par\bigskip
+  第二题，在你们各自的图上找到 $z=3$。\par\medskip
+  把 $3$ 代回原式，和图上涂色的位置对得上吗？\par\bigskip
+  分界线上的点该不该涂色？
+\end{frame}
+
+\begin{campussummary}
+  \vspace{2mm}
+  \begin{center}
+     \Large $M(z)=\dfrac{z-1}{z+1}=1-\dfrac{2}{z+1}$
+  \end{center}
+  \bigskip
+  指着右边的式子，说说取倒数和上节的圆反演差哪一步。\par\bigskip
+  指着左边的式子，解释为什么虚轴右边的点都落在圆内。\par\bigskip
+  \emphg{沿着虚轴一直走，为什么偏偏到不了 $1$？}
+\end{campussummary}
+
+% 第 19 页，课后追问。两幅图都只画有限点。
+\begin{frame}{直线一定会弯成圆吗？}
+  \centering
+  仍取 $M(z)=\dfrac{z-1}{z+1}$。把实轴向上平移 $1$，看看两条直线各自的像。
+  \par\medskip
+  \begin{tikzpicture}[x=1.19cm,y=1.19cm,font=\small]
+    \path[use as bounding box] (-2.62,-.79) rectangle (8.58,2.54);
+    \begin{scope}
+      \draw[axis] (0,-.65)--(0,2.24) node[above] {$y$};
+      \draw[sea,very thick,direction] (-2.26,0)--(2.13,0) node[right] {$x$};
+      \draw[trace] (-2.26,1)--(2.13,1) node[above left] {$y=1$};
+      \node[below right] at (0,0) {$O$};
+      \node[hole,draw=sea] at (-1,0) {};
+      \node[below,text=sea] at (-1,0) {$-1$};
+      \markpt{(0,1)}{rust}{above right}{$i$}
+      \markpt{(-1,1)}{rust}{above left}{$-1+i$}
+    \end{scope}
+    \draw[ink,thick,direction] (2.62,.67)--(4.18,.67) node[midway,above] {$M$};
+    \begin{scope}[shift={(5.72,0)}]
+      \draw[axis] (0,-.65)--(0,2.24);
+      \draw[sea,very thick,direction] (-1.23,0)--(2.46,0);
+      \draw[trace] (1,1) circle (1);
+      \markpt{(0,1)}{rust}{left}{$i$}
+      \markpt{(1,2)}{rust}{above right}{$1+2i$}
+      \gappt{(1,0)}{below}{$1$}
+      \node[below left] at (0,0) {$O$};
+    \end{scope}
+  \end{tikzpicture}
+  \par\medskip
+  \emphg{对这个变换，直线经过 $-1$，像就在一条直线上。}\par\smallskip
+  直线不经过 $-1$，像就在一个圆上。两种情形都要去掉点 $1$。
+\end{frame}
+\fi
+\end{document}
+% xelatex -interaction=nonstopmode -halt-on-error -output-directory=build/mobius -jobname=mobius '03-莫比乌斯变换.tex'
+% xelatex -interaction=nonstopmode -halt-on-error -output-directory=build/mobius -jobname=mobius-teacher '\def\TeacherOnly{1}\input{03-莫比乌斯变换.tex}'
