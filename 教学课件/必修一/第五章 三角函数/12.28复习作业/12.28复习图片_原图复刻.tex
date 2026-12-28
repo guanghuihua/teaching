@@ -1,28 +1,508 @@
 % !TeX program = xelatex
-% 两张原始教材图片的 LaTeX 复刻。
-% 图片按原始 3072:4096 比例整页放置，因此 PDF 页面与照片保持一致。
-\documentclass{article}
-\usepackage{graphicx}
+\documentclass[UTF8,10pt,scheme=plain]{ctexart}
+\usepackage[paperwidth=210mm,paperheight=280mm,left=9mm,right=9mm,
+            top=11.5mm,bottom=12mm,noheadfoot]{geometry}
+\usepackage{amsmath,newtxmath}
+\usepackage{tikz,tabularray}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{
+  pdftitle={超重点十一　三角函数},
+  pdfsubject={一元二次方程根的分布与三角函数复习},
+  pdfkeywords={微信图片\_20261228160242\_1283\_12.jpg, 微信图片\_20261228160244\_1284\_12.jpg, 第11节右侧截断的文字据上下文补写}}
+\setmainfont{TeX Gyre Termes}
+\IfFontExistsTF{SimHei}
+  {\newCJKfontfamily\EmphHei[AutoFakeBold=2.3]{SimHei}}
+  {\newcommand{\EmphHei}{\heiti\bfseries}}
 \pagestyle{empty}
-\setlength{\paperwidth}{210mm}
-\setlength{\paperheight}{280mm}
-\setlength{\textwidth}{\paperwidth}
-\setlength{\textheight}{\paperheight}
-\setlength{\oddsidemargin}{-1in}
-\setlength{\evensidemargin}{-1in}
-\setlength{\topmargin}{-1in}
-\setlength{\headheight}{0pt}
-\setlength{\headsep}{0pt}
-\setlength{\footskip}{0pt}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
+\linespread{1}
 
-\newcommand{\sourcepage}[1]{%
-  \noindent\includegraphics[width=\paperwidth,height=\paperheight]{#1}%
-  \clearpage
+\definecolor{Band}{HTML}{B52723}
+\definecolor{Gold}{HTML}{BF8023}
+\definecolor{GoldText}{HTML}{A76714}
+\definecolor{RuleGold}{HTML}{BA914F}
+\definecolor{Purple}{HTML}{685582}
+\definecolor{Lilac}{HTML}{EDE9F2}
+\definecolor{Rose}{HTML}{BF6B7A}
+\definecolor{Brick}{HTML}{963F2D}
+\definecolor{Peach}{HTML}{EBCDC0}
+
+\AddToHook{shipout/background}{%
+  \put(0,-\paperheight){%
+    \begin{tikzpicture}[x=1mm,y=1mm]
+      \fill[Band] (0,0) rectangle (210,7.5) (0,274.4) rectangle (210,280);
+      \ifnum\value{page}=2 \fill[Band] (205.5,0) rectangle (210,280);\fi
+      \draw[black!48,line width=.38pt,dash pattern=on .6mm off .52mm]
+        (105,13.5) -- (105,268.5);
+    \end{tikzpicture}}}
+
+\newcommand{\Type}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\newcommand{\Real}{\mathbf{R}}
+\newcommand{\Int}{\mathbf{Z}}
+\newcommand{\IntegerK}{k\in\Int}
+\newcommand{\HalfPi}{\dfrac{\pi}{2}}
+\newcommand{\Phase}{\omega x+\varphi}
+\newcommand{\CompactMath}{\thinmuskip=2mu\medmuskip=2mu\thickmuskip=3mu}
+\newcommand{\BookColumn}[1]{%
+  \vbox to 255mm{\hsize=93mm\linewidth=93mm\kern0pt
+    \Type{10.4}{16.2}\CompactMath #1\kern0pt}}
+\newcommand{\BookPage}[2]{%
+  \noindent\hbox to \textwidth{\BookColumn{#1}\hfil\BookColumn{#2}}\par}
+\newcommand{\BookLine}[2]{%
+  \nointerlineskip\vbox to #1mm{\vfil\hbox to \linewidth{#2\hfil}\vfil}}
+\newcommand{\TableBlock}[2]{%
+  \nointerlineskip\hbox{\resizebox*{\linewidth}{#1mm}{\ignorespaces#2\unskip}}}
+
+\NewTblrEnviron{ReviewTable}
+\SetTblrInner[ReviewTable]{
+  width=93mm,colsep=0pt,rowsep=0pt,
+  hlines={.32pt,RuleGold},vlines={.32pt,RuleGold},
+  hline{1,Z}={.62pt,GoldText},vline{1,Z}={.62pt,GoldText},
+  column{1}={font=\heiti}
+}
+\newcommand{\Ribbon}[3]{%
+  \begin{tikzpicture}[x=1mm,y=1mm,baseline=-.9mm]
+    \fill[#1,rounded corners=.45mm]
+      (0,-2.05) -- (14.65,-2.05) -- (15.85,0) -- (14.65,2.05) -- (0,2.05) -- cycle;
+    \node[inner sep=0pt,text=white,font=\heiti\Type{9.1}{10}] at (7.48,0) {#2};
+  \end{tikzpicture}\hspace{1.15mm}{\heiti\Type{10.7}{12}\color{#1}#3}}
+\newcommand{\Topic}[2]{\BookLine{5.7}{\Ribbon{Gold}{#1}{#2}}}
+\newcommand{\ChapterTitle}{%
+  \BookLine{7.4}{\hfil
+    \begin{tikzpicture}[x=1mm,y=1mm]
+      \fill[Gold,rounded corners=.55mm]
+        (0,0) -- (26.5,0) -- (26.5,1.8) -- (27.6,2.9) -- (26.5,4) -- (26.5,5.8) -- (0,5.8) -- cycle;
+      \node[inner sep=0pt,text=white,font=\EmphHei\Type{13.3}{14}] at (13.25,2.9) {超重点十一};
+      \node[anchor=west,inner sep=0pt,text=Gold,font=\EmphHei\Type{13.3}{14}] at (29,2.9) {三角函数};
+    \end{tikzpicture}}}
+\newcommand{\Hint}[1]{%
+  \begin{tikzpicture}[x=1mm,y=1mm,baseline=-.86mm]
+    \fill[Peach] (0,0) -- (.25,.75) -- (0,1.3) -- (.25,2.15) -- (10.5,2.15)
+      -- (10.3,1.5) -- (10.6,.8) -- (10.3,-.2) -- (10.55,-1) -- (10.25,-1.45)
+      -- (10.5,-2.1) -- (.2,-2.1) -- (0,-1.35) -- (.24,-.72) -- cycle;
+    \node[text=black,inner sep=0pt,font=\EmphHei\Type{9.4}{10}] at (5.28,0) {#1};
+  \end{tikzpicture}\hspace{1.8mm}\kaishu\color{Brick}}
+\tikzset{
+  axis/.style={line width=.46pt,-{Latex[length=1.28mm,width=.85mm]}},
+  graph/.style={Rose,line width=.56pt,line cap=round},
+  guide/.style={black!80,line width=.4pt,dash pattern=on .95mm off .75mm},
+  labeltext/.style={inner sep=0pt,outer sep=0pt,font=\Type{8.7}{9.3}}
 }
 
+\newcommand{\RootAxes}[3]{%
+  \draw[axis] (#1,0) -- (#2,0) node[below=.52mm] {$x$};
+  \draw[axis] (0,-5.8) -- (0,9.3) node[#3] {$y$};}
+\newcommand{\RootCurve}[2][]{%
+  \draw[graph,#1] ({#2-6.45},6.1) parabola bend (#2,-2.75) ({#2+6.45},6.1);}
+\newcommand{\RootMark}[2]{%
+  \draw[line width=.4pt] (#1,0) -- (#1,.6) node[above=.2mm] {$#2$};}
+\newcommand{\RootSketch}[1]{%
+  \begin{tikzpicture}[x=1mm,y=1mm,every node/.style={labeltext},
+                      baseline={([yshift=-.88mm]current bounding box.center)}]
+    \ifcase#1\or
+      \RootCurve{-5.5}
+      \RootAxes{-14.3}{7.5}{left=.62mm}
+      \node[below left=.48mm] at (-9.1,0) {$x_1$};
+      \node[above left=.2mm] at (-1.9,0) {$x_2$};
+      \node[below right=.2mm] at (0,0) {$O$};
+      \RootMark{3}{m}
+    \or
+      \RootCurve{0}
+      \RootAxes{-10}{10}{right=.62mm}
+      \node[above left=.2mm] at (0,0) {$O$};
+      \node[below left=.48mm] at (-3.6,0) {$x_1$};
+      \node[below right=.48mm] at (3.6,0) {$x_2$};
+      \RootMark{-7.4}{m}
+    \or
+      \RootCurve{-7.15}
+      \RootAxes{-14.5}{6.1}{right=.62mm}
+      \node[below left=.48mm] at (-10.75,0) {$x_1$};
+      \node[below right=.48mm] at (-3.55,0) {$x_2$};
+      \node[below right=.2mm] at (0,0) {$O$};
+      \RootMark{-7.15}{m}
+    \or
+      \RootCurve{0}
+      \RootAxes{-9}{10}{right=.62mm}
+      \node[above left=.2mm] at (0,0) {$O$};
+      \node[below left=.48mm] at (-3.6,0) {$x_1$};
+      \node[below right=.48mm] at (3.6,0) {$x_2$};
+      \RootMark{-6.7}{m}\RootMark{6.7}{n}
+    \or
+      \RootCurve{-16}
+      \RootCurve[dash pattern=on .68mm off .64mm]{-5}
+      \RootAxes{-23.3}{6.6}{left=.62mm}
+      \node[below right=.2mm] at (0,0) {$O$};
+      \RootMark{-16}{m}\RootMark{-5}{n}
+    \fi
+  \end{tikzpicture}}
+
+\newcommand{\RootTable}{%
+  \TableBlock{144.5}{%
+    \begin{ReviewTable}{
+      colspec={X[24,c,m]X[40,c,m]X[36,c,m]},
+      hlines={.32pt,Purple!70},vlines={.32pt,Purple!70},
+      hline{1,Z}={.6pt,Purple},vline{1,Z}={.6pt,Purple},
+      row{1}={6.5mm,bg=Lilac,font=\heiti},
+      row{2,3}={26mm},row{4}={19mm},row{5,6}={32.8mm},
+      cell{2-Z}{1}={font=\songti},
+      column{1}={leftsep=1.1mm,rightsep=1.1mm},cell{5,6}{1}={l}
+    }
+      根的分布 & 图象 & 条件 \\
+      $x_1<x_2<m$ & \RootSketch{1} &
+        {$\begin{cases}\Delta>0,\\[.6mm]-\dfrac b{2a}<m,\\[.6mm]f(m)>0\end{cases}$} \\
+      $m<x_1<x_2$ & \RootSketch{2} &
+        {$\begin{cases}\Delta>0,\\[.6mm]-\dfrac b{2a}>m,\\[.6mm]f(m)>0\end{cases}$} \\
+      $x_1<m<x_2$ & \RootSketch{3} & $f(m)<0$ \\
+      {$x_1,\quad x_2\quad\in$\\$(m,n)$} & \RootSketch{4} &
+        {$\begin{cases}\Delta>0,\\[.6mm]m<-\dfrac b{2a}<n,\\[.6mm]f(m)>0,\\f(n)>0\end{cases}$} \\
+      {$x_1,x_2$ 有且\\只有一个在\\$(m,n)$ 中且\\$f(m)\,\cdot$\\$f(n)\ne 0$}
+        & \RootSketch{5} & $f(m)\cdot f(n)<0$ \\
+    \end{ReviewTable}}}
+
+\newcommand{\RootsAndDefinitions}{%
+  \BookLine{5.7}{\Ribbon{Purple}{必背结论}{3. 一元二次方程根的分布}}
+  \BookLine{6}{常见的一元二次方程 $ax^2+bx+c=0\,(a>0)$ 的根的分}
+  \BookLine{6}{布表如下.（令 $f(x)=ax^2+bx+c,a>0$）}
+  \vfil
+  \RootTable
+  \vfil
+  \ChapterTitle
+  \vfil
+  \Topic{必背公式}{1. 弧度制}
+  \BookLine{6}{\heiti (1) 角度制、弧度制的换算}
+  \BookLine{8.6}{$\alpha\ \mathrm{rad}=\bigl(\dfrac{180\alpha}{\pi}\bigr)^\circ,\;
+                n^\circ=n\cdot\dfrac{\pi}{180}\ \mathrm{rad}.$}
+  \BookLine{6}{\heiti (2) 弧度之下的弧长公式、扇形面积公式}
+  \BookLine{6.1}{设扇形的半径为 $R$, 弧长为 $l$, 面积为 $S$, 圆心角为 $\alpha$}
+  \BookLine{8.6}{$(0<\alpha<2\pi)$, 则 $l=\alpha R,S=\dfrac12\alpha R^2=\dfrac12 lR.$}
+  \vfil
+  \Topic{必记概念}{2. 任意角的三角函数}
+  \BookLine{6.1}{(1) 设角 $\alpha$ 的终边 $OP$ 与单位圆相交于点 $P(x,y)$, 则}
+  \BookLine{8.6}{$y=\sin\alpha,x=\cos\alpha,\dfrac yx=\tan\alpha\,(x\ne0).$}
+  \BookLine{6.1}{(2) 设角 $\alpha$ 的终边上任意一点 $P$(不与原点 $O$ 重合)的}
+  \BookLine{6.1}{坐标为 $(x,y)$, 点 $P$ 与原点的距离为 $r$,}
+  \BookLine{8.6}{则 $\sin\alpha=\dfrac yr,\cos\alpha=\dfrac xr,\tan\alpha=\dfrac yx.$}}
+\newcommand{\Quadrants}[5]{%
+  \begin{tikzpicture}[x=1mm,y=1mm,every node/.style={labeltext}]
+    \draw[axis] (-10.5,0) -- (11.2,0) node[below=.55mm] {$x$};
+    \draw[axis] (0,-8) -- (0,8.6) node[left=.65mm] {$y$};
+    \node[below left=.28mm] at (0,0) {$O$};
+    \begin{scope}[every node/.style={text=Rose,font=\Type{10}{11}}]
+      \node at (5,3.7) {$#2$};
+      \node at (-5,3.7) {$#3$};
+      \node at (-5,-3.7) {$#4$};
+      \node at (5,-3.7) {$#5$};
+    \end{scope}
+    \node[font=\Type{10.2}{11}] at (0,-10.55) {$#1\alpha$};
+  \end{tikzpicture}}
+\newcommand{\SpecialAngles}{%
+  \TableBlock{47.7}{%
+    \Type{9.65}{12}%
+    \begin{ReviewTable}{
+      colspec={X[12,c,m]*{5}{X[8,c,m]}*{4}{X[12,c,m]}},
+      row{1}={6.3mm},row{2-Z}={10.05mm}
+    }
+      度数 & $0^\circ$ & $30^\circ$ & $45^\circ$ & $60^\circ$ & $90^\circ$
+           & $120^\circ$ & $135^\circ$ & $150^\circ$ & $180^\circ$ \\
+      弧度数 & $0$ & $\dfrac\pi6$ & $\dfrac\pi4$ & $\dfrac\pi3$ & $\HalfPi$
+             & $\dfrac{2\pi}3$ & $\dfrac{3\pi}4$ & $\dfrac{5\pi}6$ & $\pi$ \\
+      正弦值 & $0$ & $\dfrac12$ & $\dfrac{\sqrt2}2$ & $\dfrac{\sqrt3}2$ & $1$
+             & $\dfrac{\sqrt3}2$ & $\dfrac{\sqrt2}2$ & $\dfrac12$ & $0$ \\
+      余弦值 & $1$ & $\dfrac{\sqrt3}2$ & $\dfrac{\sqrt2}2$ & $\dfrac12$ & $0$
+             & $-\dfrac12$ & $-\dfrac{\sqrt2}2$ & $-\dfrac{\sqrt3}2$ & $-1$ \\
+      正切值 & $0$ & $\dfrac{\sqrt3}3$ & $1$ & $\sqrt3$ & 无
+             & $-\sqrt3$ & $-1$ & $-\dfrac{\sqrt3}3$ & $0$ \\
+    \end{ReviewTable}}}
+\newcommand{\BasicIdentities}{%
+  \TableBlock{46.2}{%
+    \Type{10.2}{16.4}%
+    \begin{ReviewTable}{
+      colspec={X[12,c,m]X[38,c,m]X[50,l,m]},
+      column{3}={leftsep=2mm,rightsep=1mm},
+      row{1}={7.1mm,font=\heiti,c},row{2}={16.4mm},row{3}={21.8mm}
+    }
+      & 基本关系式 & 语言描述 \\
+      {平方\\关系} & $\sin^2\alpha+\cos^2\alpha=1$
+        & {同一个角 $\alpha$ 的正弦、余\\弦的平方和等于 $1$.} \\
+      {商数\\关系} & {$\dfrac{\sin\alpha}{\cos\alpha}=\tan\alpha,$\\[.8mm]
+                         $\alpha\ne k\pi+\HalfPi\,(\IntegerK)$}
+        & {同一个角 $\alpha$ 的正弦、余\\弦的商等于角 $\alpha$ 的\\正切.} \\
+    \end{ReviewTable}}}
+\newcommand{\ReductionTable}{%
+  \TableBlock{70}{%
+    \Type{10}{16}\CompactMath%
+    \begin{ReviewTable}{
+      colspec={X[10,c,m]*{6}{X[15,c,m]}},
+      row{1}={12.3mm},row{2}={15.4mm},row{3,4}={8.7mm},
+      row{5}={14.2mm},row{6}={9.4mm}
+    }
+      公式 & 一 & 二 & 三 & 四 & 五 & 六 \\
+      角 & {$2k\pi+\alpha$\\$(\IntegerK)$} & $\pi+\alpha$ & $-\alpha$ & $\pi-\alpha$
+         & $\HalfPi-\alpha$ & $\HalfPi+\alpha$ \\
+      正弦 & $\sin\alpha$ & $-\sin\alpha$ & $-\sin\alpha$ & $\sin\alpha$
+           & $\cos\alpha$ & $\cos\alpha$ \\
+      余弦 & $\cos\alpha$ & $-\cos\alpha$ & $\cos\alpha$ & $-\cos\alpha$
+           & $\sin\alpha$ & $-\sin\alpha$ \\
+      正切 & $\tan\alpha$ & $\tan\alpha$ & $-\tan\alpha$ & $-\tan\alpha$
+           & $\dfrac1{\tan\alpha}$ & $-\dfrac1{\tan\alpha}$ \\
+      口诀 & \SetCell[c=6]{c} 奇变偶不变, 符号看象限 & & & & & \\
+    \end{ReviewTable}}}
+
+\newcommand{\SignsAndIdentities}{%
+  \Topic{必背结论}{3. 三角函数值的符号}
+  \BookLine{6.1}{正弦函数$(\sin\alpha)$、余弦函数$(\cos\alpha)$、正切函数$(\tan\alpha)$}
+  \BookLine{6.1}{的值在各个象限内的符号如图所示.}
+  \BookLine{22.5}{\hspace{5mm}\Quadrants{\sin}{+}{+}{-}{-}\hfill
+    \Quadrants{\cos}{+}{-}{-}{+}\hfill\Quadrants{\tan}{+}{-}{+}{-}\hspace{5mm}}
+  \BookLine{6}{\Hint{巧记}一全正、二正弦、三正切、四余弦.}
+  \vfil
+  \Topic{必背结论}{4. 特殊角的三角函数值}
+  \kern1mm
+  \SpecialAngles
+  \BookLine{10.1}{\Type{9.8}{12}\Hint{提醒}也可以记忆
+    $\sin15^\circ=\cos75^\circ=\dfrac{\sqrt6-\sqrt2}{4},\sin75^\circ={}$}
+  \BookLine{9.4}{\color{Brick}\Type{9.8}{12}%
+    $\cos15^\circ=\dfrac{\sqrt6+\sqrt2}{4},\tan15^\circ=2-\sqrt3,\tan75^\circ=2+\sqrt3.$}
+  \vfil
+  \Topic{必背公式}{5. 同角三角函数的基本关系}
+  \kern1mm
+  \BasicIdentities
+  \vfil
+  \Topic{必背公式}{6. 诱导公式}
+  \kern1mm
+  \ReductionTable}
+\newcommand{\WaveTick}[3]{%
+  \draw[line width=.35pt] (#1,0) -- (#1,.075);
+  \node[above=.78mm,xshift=#2mm] at (#1,0) {$#3$};}
+\newcommand{\WaveGraph}[1]{%
+  \begin{tikzpicture}[x=4.82mm,y=5.35mm,baseline={([yshift=-.82mm]current bounding box.center)},
+                      every node/.style={inner sep=0pt,outer sep=0pt,font=\Type{7.4}{8}}]
+    \ifnum#1=0 \def\startX{-1.86}\else \def\startX{-2.45}\fi
+    \draw[guide] (\startX,1) -- (4.38,1) (\startX,-1) -- (4.38,-1);
+    \draw[axis] (\startX,0) -- (4.58,0) node[below=.64mm] {$x$};
+    \draw[axis] (0,-1.55) -- (0,1.75) node[left=.53mm] {$y$};
+    \draw[graph] plot[domain=\startX:4.38,samples=115,smooth] (\x,{sin(90*(\x+#1))});
+    \node[below right=.33mm] at (0,0) {$O$};
+    \node[above left=.28mm] at (0,1) {$1$};
+    \node[below left=.28mm] at (0,-1) {$-1$};
+    \ifnum#1=0
+      \WaveTick{-1}{-.45}{-\tfrac{\pi}{2}}
+      \WaveTick{1}{0}{\tfrac{\pi}{2}}
+      \WaveTick{2}{.83}{\pi}
+      \WaveTick{3}{-.39}{\tfrac{3\pi}{2}}
+      \WaveTick{4}{-1.58}{2\pi}
+    \else
+      \WaveTick{-2}{-.73}{-\pi}
+      \WaveTick{-1}{-1.41}{-\tfrac{\pi}{2}}
+      \WaveTick{1}{1.25}{\tfrac{\pi}{2}}
+      \WaveTick{2}{0}{\pi}
+      \WaveTick{3}{-1.5}{\tfrac{3\pi}{2}}
+      \WaveTick{4}{0}{2\pi}
+    \fi
+  \end{tikzpicture}}
+
+\newcommand{\WaveTable}{%
+  \TableBlock{125.6}{%
+    \Type{9.25}{15.8}\CompactMath%
+    \begin{ReviewTable}{
+      colspec={X[6,c,m]X[14,c,m]X[40,c,m]X[40,c,m]},
+      column{1,2}={font=\heiti\Type{9.7}{14.5}},
+      row{1}={7.35mm},row{2}={21.4mm},row{3-6}={7.45mm},
+      row{7,8}={8.65mm},row{9}={31.7mm},row{10}={16.5mm},
+      cell{7,8}{3,4}={font=\Type{8.95}{12}\CompactMath},
+      cell{9}{3,4}={l,font=\Type{9.25}{19}},
+      cell{10}{3,4}={l,font=\Type{9.1}{18}}
+    }
+      \SetCell[c=2]{c} 函数 & & $y=\sin x$ & $y=\cos x$ \\
+      \SetCell[c=2]{c} 图象 & & \WaveGraph{0} & \WaveGraph{1} \\
+      \SetCell[c=2]{c} 定义域 & & $\Real$ & $\Real$ \\
+      \SetCell[c=2]{c} 值域 & & $[-1,1]$ & $[-1,1]$ \\
+      \SetCell[c=2]{c} 奇偶性 & & 奇函数 & 偶函数 \\
+      \SetCell[c=2]{c} 周期性 & & 最小正周期: $2\pi$ & 最小正周期: $2\pi$ \\
+      \SetCell[r=2]{c} {单\\调\\性} & 增区间 &
+        $[-\HalfPi+2k\pi,\HalfPi+2k\pi]$ & $[-\pi+2k\pi,2k\pi]$ \\
+      & 减区间 & $[\HalfPi+2k\pi,\dfrac{3\pi}2+2k\pi]$ & $[2k\pi,\pi+2k\pi]$ \\
+      \SetCell[c=2]{c} 最值 & &
+        {\quad 当 $x=\HalfPi+2k\pi$ 时,\\
+         \quad $y_{\max}=1$;\\
+         \quad 当 $x=\dfrac{3\pi}2+2k\pi$ 时,\\
+         \quad $y_{\min}=-1$} &
+        {\hspace{1.5mm}当 $x=2k\pi$ 时, $y_{\max}=1$;\\
+         \hspace{1.5mm}当 $x=\pi+2k\pi$ 时,\\
+         \hspace{1.5mm}$y_{\min}=-1$} \\
+      \SetCell[c=2]{c} {图象\\对称性} & &
+        {\hspace{1mm}对称中心: $(k\pi,0)$\\
+         \hspace{1mm}对称轴: $x=k\pi+\HalfPi$} &
+        {\hspace{1mm}对称中心: $(k\pi+\HalfPi,0)$\\
+         \hspace{1mm}对称轴: $x=k\pi$} \\
+    \end{ReviewTable}}}
+
+\newcommand{\PhaseTable}{%
+  \TableBlock{106.8}{%
+    \Type{10.2}{17.5}\CompactMath%
+    \begin{ReviewTable}{
+      colspec={X[16,c,m]X[42,c,m]X[42,c,m]},
+      row{1-3}={7.8mm},row{4}={21.5mm},row{5}={34.3mm},
+      row{6}={10.3mm},row{7}={16.8mm},
+      cell{5}{2,3}={font=\Type{10}{21},l},
+      cell{4,7}{2}={font=\Type{10}{17}}
+    }
+      函数 & $y=A\sin(\Phase)$ & $y=A\cos(\Phase)$ \\
+      定义域 & \SetCell[c=2]{c} $\Real$ & \\
+      值域 & \SetCell[c=2]{c} $[-|A|,|A|]$ & \\
+      单调性 & \SetCell[c=2]{l}
+        {\hspace{1.7mm}当 $A>0,\omega>0$ 时, 将 $\Phase$ 视为整体, 代入\\
+         \hspace{1.7mm}$y=\sin x$ 或 $y=\cos x$ 相应的单调区间求解；\\
+         \hspace{1.7mm}当 $A<0$ 或 $\omega<0$ 时, 注意单调区间的变化.} & \\
+      奇偶性 &
+        {\hspace{1.65mm}当 $\varphi=k\pi\,(\IntegerK)$ 时\\
+         \hspace{1.65mm}为奇函数, 当 $\varphi={}$\\
+         \hspace{1.65mm}$k\pi\pm\HalfPi\,(\IntegerK)$ 时为\\
+         \hspace{1.65mm}偶函数.} &
+        {\hspace{1.65mm}当 $\varphi=k\pi\,(\IntegerK)$ 时\\
+         \hspace{1.65mm}为偶函数, 当 $\varphi={}$\\
+         \hspace{1.65mm}$k\pi\pm\HalfPi\,(\IntegerK)$ 时为\\
+         \hspace{1.65mm}奇函数.} \\
+      周期性 & \SetCell[c=2]{c} 最小正周期: $T=\dfrac{2\pi}{|\omega|}$ & \\
+      {图象\\对称性} & \SetCell[c=2]{l}
+        {\hspace{1.7mm}将 $\Phase$ 视为整体, 代入 $y=\sin x$ 或 $y={}$\\
+         \hspace{1.7mm}$\cos x$ 相应的对称轴方程或对称中心的横坐\\
+         \hspace{1.7mm}标满足的方程求解.} & \\
+    \end{ReviewTable}}}
+
+\newcommand{\SineAndCosine}{%
+  \Topic{必记性质}{7. 正弦函数、余弦函数的图象与性质}
+  \kern.9mm
+  \WaveTable
+  \BookLine{6.7}{\Hint{说明}表格中 $\IntegerK$.}
+  \vfil
+  \Topic{必记性质}{8. 正弦型函数、余弦型函数的性质}
+  \kern1mm
+  \PhaseTable}
+\newcommand{\TangentGraph}{%
+  \begin{tikzpicture}[x=8.1mm,y=4.52mm,baseline={([yshift=-.78mm]current bounding box.center)},
+                      every node/.style={inner sep=0pt,outer sep=0pt,font=\Type{8.6}{9}}]
+    \foreach \a in {-3,-1,1,3}
+      \draw[guide] (\a,-3.05) -- (\a,3.05);
+    \draw[axis] (-3.55,0) -- (3.68,0) node[below=.55mm] {$x$};
+    \draw[axis] (0,-3.05) -- (0,3.2) node[left=.6mm] {$y$};
+    \foreach \y in {-1,1}
+      \draw[line width=.35pt] (.075,\y) -- (0,\y) node[left=.46mm] {$\y$};
+    \foreach \k in {-1,0,1}
+      \draw[graph] plot[domain=-3.02:3.02,samples=73,smooth,variable=\t]
+        ({2*\k+atan(\t)/90},\t);
+    \node[below right=.4mm] at (0,0) {$O$};
+    \node at (1.8,2.65) {$y=\tan x$};
+    \node[above left=.25mm] at (-2,0) {$-\pi$};
+    \node[above left=.25mm] at (2,0) {$\pi$};
+    \node[below left=.52mm] at (-3,0) {$-\dfrac{3\pi}{2}$};
+    \node[below left=.52mm] at (-1,0) {$-\HalfPi$};
+    \node[below left=.52mm] at (1,0) {$\HalfPi$};
+    \node[below left=.52mm] at (3,0) {$\dfrac{3\pi}{2}$};
+  \end{tikzpicture}}
+\newcommand{\TangentTable}{%
+  \TableBlock{84}{%
+    \Type{10.05}{16.3}\CompactMath%
+    \begin{ReviewTable}{
+      colspec={X[19,c,m]X[81,c,m]},
+      row{1,7}={9.3mm},row{2,3,6}={6.9mm},row{4}={31.8mm},
+      row{5}={13.5mm}
+    }
+      定义域 & $\{x\mid x\ne\HalfPi+k\pi,\IntegerK\}$ \\
+      周期性 & 最小正周期: $\pi$ \\
+      奇偶性 & 奇函数 \\
+      图象 & \TangentGraph \\
+      单调性 & {在每一个区间 $\bigl(-\HalfPi+k\pi,\HalfPi+k\pi\bigr)$\\
+                 $(\IntegerK)$ 上都单调递增} \\
+      值域 & $\Real$ \\
+      对称中心 & $\bigl(\dfrac{k\pi}{2},0\bigr),\IntegerK$ \\
+    \end{ReviewTable}}}
+
+\newcommand{\ConclusionSeal}{%
+  \begin{tikzpicture}[baseline=-.9mm]
+    \draw[Brick!80,line width=.4pt] (0,0) circle (4.4mm);
+    \node[rotate=38,align=center,inner sep=0pt,text=Brick!85,font=\kaishu\Type{7}{7.6}]
+      at (0,0) {二级\\结论};
+  \end{tikzpicture}}
+\newcommand{\FormulaTable}{%
+  \TableBlock{67.4}{%
+    \Type{10.15}{16.2}\CompactMath%
+    \begin{ReviewTable}{
+      colspec={X[21,c,m]X[79,l,m]},
+      column{2}={leftsep=1.9mm,rightsep=.7mm},
+      row{1}={21.6mm},row{2}={17.7mm},row{3}={28.1mm}
+    }
+      {两角和与\\差的三角\\函数公式}
+       & {$\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta,$\\
+          $\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta,$\\
+          $\tan(\alpha\pm\beta)=
+          \dfrac{\tan\alpha\pm\tan\beta}{1\mp\tan\alpha\tan\beta}.$} \\
+      {辅助角\\公式}
+       & {$a\sin\alpha+b\cos\alpha=\sqrt{a^2+b^2}\sin(\alpha+\varphi),$\\
+          其中 $\tan\varphi=\dfrac ba$.\hspace{13mm}\ConclusionSeal} \\
+      {二倍角\\公式}
+       & {$\sin2\alpha=2\sin\alpha\cos\alpha,$\\
+          $\cos2\alpha=\cos^2\alpha-\sin^2\alpha=2\cos^2\alpha-1={}$\\
+          $1-2\sin^2\alpha,$\\
+          $\tan2\alpha=\dfrac{2\tan\alpha}{1-\tan^2\alpha}.$} \\
+    \end{ReviewTable}}}
+
+\newcommand{\StepRow}[5]{%
+  \node[stage,minimum width=#3mm] (left#1)  at (20,#2) {#4};
+  \node[stage,minimum width=#3mm] (right#1) at (72,#2) {#5};
+  \node[stepbox] (step#1) at (46,#2) {步\\骤\\#1};
+  \draw[flow] (step#1.west) -- (left#1.east);
+  \draw[flow] (step#1.east) -- (right#1.west);}
+\newcommand{\StepArrow}[6]{%
+  \draw[flow] (#1,0 |- #2.south) -- (#1,0 |- #3.north);
+  \node[action,anchor=east] at ({#1-.7},#4) {#5};
+  \node[action,anchor=west] at ({#1+.7},#4) {#6};}
+\newcommand{\TransformSteps}{%
+  \begin{tikzpicture}[x=1mm,y=1mm,
+      stage/.style={draw,line width=.39pt,minimum height=4.65mm,
+        inner sep=.28mm,outer sep=.08mm,font=\Type{8.15}{9}\CompactMath},
+      stepbox/.style={draw,line width=.39pt,minimum width=4.45mm,minimum height=10.15mm,
+        align=center,inner sep=.12mm,outer sep=.08mm,font=\heiti\Type{8.25}{8.8}},
+      action/.style={align=left,inner sep=0pt,outer sep=0pt,font=\Type{7.9}{8.7}\CompactMath},
+      flow/.style={-{Latex[length=1.32mm,width=.88mm]},line width=.42pt}
+    ]
+    \StepRow{1}{0}{37}{画出 $y=\sin x$ 的图象}{画出 $y=\sin x$ 的图象}
+    \StepRow{2}{-12.6}{37}{得到 $y=\sin(x+\varphi)$ 的图象}{得到 $y=\sin\omega x$ 的图象}
+    \StepRow{3}{-25.2}{39}{得到 $y=\sin(\Phase)$ 的图象}{得到 $y=\sin(\Phase)$ 的图象}
+    \StepRow{4}{-37.8}{40}{得到 $y=A\sin(\Phase)$ 的图象}{得到 $y=A\sin(\Phase)$ 的图象}
+    \StepArrow{20}{left1}{left2}{-6.3}
+      {向左$(\varphi>0)$或\\向右$(\varphi<0)$}{平移$|\varphi|$个\\单位长度}
+    \StepArrow{72}{right1}{right2}{-6.3}{横坐标变为}{原来的$\dfrac1\omega$倍}
+    \StepArrow{20}{left2}{left3}{-18.9}{横坐标变为}{原来的$\dfrac1\omega$倍}
+    \StepArrow{72.35}{right2}{right3}{-18.9}
+      {向左$(\varphi>0)$或\\向右$(\varphi<0)$平移}{$\left|\dfrac\varphi\omega\right|$个单位长度}
+    \StepArrow{20}{left3}{left4}{-31.5}{纵坐标变为}{原来的$A$倍}
+    \StepArrow{72}{right3}{right4}{-31.5}{纵坐标变为}{原来的$A$倍}
+  \end{tikzpicture}}
+\newcommand{\RestoredShiftText}{方法平移}
+\newcommand{\TangentAndTransformations}{%
+  \Topic{必记性质}{9. 正切函数的图象及性质}
+  \kern1mm
+  \TangentTable
+  \vfil
+  \Topic{必背公式}{10. 三角恒等变换}
+  \kern1mm
+  \FormulaTable
+  \vfil
+  \Topic{必背结论}{11. 三角函数的图象变换}
+  \BookLine{5.75}{由 $y=\sin x$ 的图象得到 $y=A\sin(\Phase)\,(A>0,\omega>0)$ 的}
+  \BookLine{5.75}{图象的方法}
+  \BookLine{6.5}{\Type{9.45}{11}\hfil
+    \makebox[40mm][c]{方法一（先平移后伸缩）}\hspace{12mm}%
+    \makebox[40mm][c]{方法二（先伸缩后平移）}}
+  \BookLine{50}{\hfil\TransformSteps}
+  \BookLine{6}{\Hint{避坑}理解两种变换方式的关联, 注意两种\RestoredShiftText}
+  \BookLine{6}{\kaishu\color{Brick}的单位长度是不同的.}}
+
 \begin{document}
-\sourcepage{微信图片_20261228160242_1283_12.jpg}
-\sourcepage{微信图片_20261228160244_1284_12.jpg}
+\BookPage{\RootsAndDefinitions}{\SignsAndIdentities}
+\newpage
+\BookPage{\SineAndCosine}{\TangentAndTransformations}
 \end{document}
