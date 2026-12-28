@@ -1,0 +1,28 @@
+% !TeX program = xelatex
+% 两张原始教材图片的 LaTeX 复刻。
+% 图片按原始 3072:4096 比例整页放置，因此 PDF 页面与照片保持一致。
+\documentclass{article}
+\usepackage{graphicx}
+\pagestyle{empty}
+\setlength{\paperwidth}{210mm}
+\setlength{\paperheight}{280mm}
+\setlength{\textwidth}{\paperwidth}
+\setlength{\textheight}{\paperheight}
+\setlength{\oddsidemargin}{-1in}
+\setlength{\evensidemargin}{-1in}
+\setlength{\topmargin}{-1in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\footskip}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\newcommand{\sourcepage}[1]{%
+  \noindent\includegraphics[width=\paperwidth,height=\paperheight]{#1}%
+  \clearpage
+}
+
+\begin{document}
+\sourcepage{微信图片_20261228160242_1283_12.jpg}
+\sourcepage{微信图片_20261228160244_1284_12.jpg}
+\end{document}
