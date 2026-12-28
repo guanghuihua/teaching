@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 % 学生版：只保留挖空内容，不含答案。
-\documentclass[UTF8,11pt]{ctexart}
-\usepackage[a4paper,margin=16mm,headheight=14pt]{geometry}
+\documentclass[UTF8,10pt]{ctexart}
+\usepackage[a4paper,margin=13mm,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{array,booktabs,longtable,tabularx}
 \usepackage{pdflscape}
@@ -11,12 +11,12 @@
 \usepackage{needspace}
 \usepackage[hidelinks]{hyperref}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.35em}
+\setlength{\parskip}{0.15em}
 \setlist{nosep,leftmargin=2em}
-\renewcommand{\arraystretch}{1.35}
+\renewcommand{\arraystretch}{1.15}
 \newcommand{\blank}[1][1.25cm]{\underline{\hspace{#1}}}
 \newcommand{\longblank}{\underline{\hspace{3.2cm}}}
-\newcommand{\sectiontitle}[1]{\Needspace{5\baselineskip}\section*{#1}}
+\newcommand{\sectiontitle}[1]{\Needspace{4\baselineskip}\par\vspace{0.2em}\noindent\textbf{\large #1}\par\vspace{0.05em}}
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{高中数学\quad 三角函数复习}
@@ -27,34 +27,14 @@
 \begin{document}
 
 \begin{center}
-  {\LARGE\bfseries 12月28日三角函数复习作业}\par
-  \vspace{0.35em}
-  {\large 挖空复习：请写在作业本上}\par
-  \vspace{0.7em}
-  班级：\blank[2.5cm]\qquad 姓名：\blank[2.5cm]\qquad 日期：\blank[2.5cm]
+  {\Large\bfseries 12月28日三角函数复习作业}\par
+  \vspace{0.2em}
+  {\normalsize 挖空复习：请写在作业本上}
 \end{center}
 
-\textbf{要求：}补全所有空格。每个公式写清适用条件，三角函数值化为最简形式。完成后对照教材复习页逐项核对，并能说出结论的含义。
+\textbf{要求：}补全空格，写清公式条件，三角函数值化为最简形式。
 
-\sectiontitle{一、一元二次方程根的分布}
-
-设 $f(x)=ax^2+bx+c$，$a>0$，判别式 $\Delta=\blank[2cm]$，抛物线的对称轴为 $x=\blank[2.5cm]$。
-
-\begin{center}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.32\textwidth}X}
-\toprule
-根的分布 & 必要条件\\
-\midrule
-$x_1<x_2<m$ & $\Delta\blank[0.45cm]0$，$-b/(2a)\blank[0.45cm]m$，$f(m)\blank[0.45cm]0$\\
-$m<x_1<x_2$ & $\Delta\blank[0.45cm]0$，$-b/(2a)\blank[0.45cm]m$，$f(m)\blank[0.45cm]0$\\
-$x_1<m<x_2$ & $\Delta\blank[0.45cm]0$，$f(m)\blank[0.45cm]0$\\
-$x_1,x_2\in(m,n)$ & $\Delta\blank[0.45cm]0$，$m\blank[0.45cm]-b/(2a)\blank[0.45cm]n$，$f(m)\blank[0.45cm]0$，$f(n)\blank[0.45cm]0$\\
-$x_1,x_2$ 中有且只有一个在 $(m,n)$ 内 & $f(m)\cdot f(n)\blank[0.45cm]0$\\
-\bottomrule
-\end{tabularx}
-\end{center}
-
-\sectiontitle{二、三角函数值的符号}
+\sectiontitle{一、三角函数值的符号}
 
 \begin{center}
 \begin{tabular}{c|c|c|c}
@@ -71,11 +51,11 @@ $x_1,x_2$ 中有且只有一个在 $(m,n)$ 内 & $f(m)\cdot f(n)\blank[0.45cm]0$
 
 口诀是：全\blank，二\blank，三\blank，四\blank。
 
-\begin{landscape}
-\sectiontitle{三、特殊角的三角函数值}
+\sectiontitle{二、特殊角的三角函数值}
 
 \begin{center}
 \scriptsize
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{c|ccccccccc}
 \toprule
 角度 & $0^\circ$ & $30^\circ$ & $45^\circ$ & $60^\circ$ & $90^\circ$ & $120^\circ$ & $135^\circ$ & $150^\circ$ & $180^\circ$\\
@@ -96,9 +76,8 @@ $\tan\alpha$ & \blank & \blank & \blank & \blank & \blank & \blank & \blank & \b
 \[
 \tan15^\circ=\blank[2.2cm],\qquad \tan75^\circ=\blank[2.2cm].
 \]
-\end{landscape}
 
-\sectiontitle{四、同角三角函数的基本关系}
+\sectiontitle{三、同角三角函数的基本关系}
 
 \[
 \sin^2\alpha+\cos^2\alpha=\blank[1.5cm].
@@ -108,7 +87,7 @@ $\tan\alpha$ & \blank & \blank & \blank & \blank & \blank & \blank & \blank & \b
 \alpha\ne\longblank\quad(k\in\mathbb Z).
 \]
 
-\sectiontitle{五、诱导公式}
+\sectiontitle{四、诱导公式}
 
 \begin{center}
 \begin{tabular}{c|c|c|c}
@@ -127,7 +106,7 @@ $\dfrac\pi2+\alpha$ & \blank & \blank & \blank\\
 
 口诀：奇变\blank，符号看\blank。
 
-\sectiontitle{六、正弦型函数与余弦型函数的性质}
+\sectiontitle{五、正弦型函数与余弦型函数的性质}
 
 设 $y=A\sin(\omega x+\varphi)$，$y=A\cos(\omega x+\varphi)$。
 
@@ -150,7 +129,7 @@ $y=A\cos(\omega x+\varphi)$ & $\varphi=\blank[2cm]$ & $\varphi=\blank[2cm]$\\
 \end{tabular}
 \end{center}
 
-\sectiontitle{七、正切型函数的性质}
+\sectiontitle{六、正切型函数的性质}
 
 对 $y=\tan x$：
 \begin{itemize}
@@ -162,7 +141,7 @@ $y=A\cos(\omega x+\varphi)$ & $\varphi=\blank[2cm]$ & $\varphi=\blank[2cm]$\\
   \item 对称中心：$\bigl(\blank[2.5cm],0\bigr)$，$k\in\mathbb Z$。
 \end{itemize}
 
-\sectiontitle{八、两角和与差公式}
+\sectiontitle{七、两角和与差公式}
 
 \[
 \sin(\alpha\pm\beta)=\sin\alpha\cos\beta\ \blank[0.7cm]\ \cos\alpha\sin\beta\text{；}
@@ -176,14 +155,14 @@ $y=A\cos(\omega x+\varphi)$ & $\varphi=\blank[2cm]$ & $\varphi=\blank[2cm]$\\
 {1\ \blank[0.7cm]\ \tan\alpha\tan\beta}\text{。}
 \]
 
-\sectiontitle{九、辅助角公式}
+\sectiontitle{八、辅助角公式}
 
 \[
 a\sin\alpha+b\cos\alpha=\blank[4.5cm]\sin(\alpha+\varphi)\text{，}
 \qquad \tan\varphi=\blank[2cm].
 \]
 
-\sectiontitle{十、二倍角公式}
+\sectiontitle{九、二倍角公式}
 
 \[
 \sin2\alpha=\blank[4cm]\text{；}
@@ -196,7 +175,7 @@ a\sin\alpha+b\cos\alpha=\blank[4.5cm]\sin(\alpha+\varphi)\text{，}
 \tan2\alpha=\frac{\blank[3cm]}{\blank[3cm]}\text{。}
 \]
 
-\sectiontitle{十一、三角函数图象的变换}
+\sectiontitle{十、三角函数图象的变换}
 
 设 $A>0,\omega>0$。补全两种作图方法。
 
