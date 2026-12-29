@@ -1,0 +1,1245 @@
+\documentclass[UTF8,10pt,scheme=plain]{ctexart}
+\usepackage[paperwidth=210mm,paperheight=280mm,left=9mm,right=9mm,
+            top=11.5mm,bottom=12mm,noheadfoot]{geometry}
+\usepackage{amsmath,newtxmath}
+\usepackage{tikz,tabularray}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,unicode]{hyperref}
+\newif\ifteacher
+\teacherfalse
+\ifdefined\TeacherCopy\teachertrue\fi
+\ifteacher
+  \newcommand{\Edition}{教师答案版}
+\else
+  \newcommand{\Edition}{学生挖空版}
+\fi
+\hypersetup{
+  pdftitle={必修一 · 期末复习知识清单 · \Edition},
+  pdfsubject={集合、逻辑、不等式、函数与三角函数},
+  pdfkeywords={据《教材帮》高一数学必修第一册附赠《考前必记必背》原图 1296 至 1303 改编},
+  bookmarksopen=true}
+\setmainfont{TeX Gyre Termes}
+\IfFontExistsTF{SimHei}
+  {\newCJKfontfamily\EmphHei[AutoFakeBold=2.3]{SimHei}}
+  {\newcommand{\EmphHei}{\heiti\bfseries}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1}
+
+\definecolor{Band}{HTML}{B52723}
+\definecolor{Rose}{HTML}{BF6B7A}
+\definecolor{Brick}{HTML}{963F2D}
+\definecolor{Peach}{HTML}{EBCDC0}
+
+\definecolor{Violet}{HTML}{675382}
+\definecolor{Jade}{HTML}{337973}
+\definecolor{Amber}{HTML}{A46514}
+\definecolor{Ink}{HTML}{332E30}
+\newcommand{\Theme}[1]{%
+  \colorlet{Main}{#1}\colorlet{RuleGold}{#1!68!white}%
+  \colorlet{GoldText}{#1}\colorlet{Tint}{#1!8!white}}
+\newcommand{\PageLabel}{}
+\AddToHook{shipout/background}{%
+  \put(0,-\paperheight){%
+    \begin{tikzpicture}[x=1mm,y=1mm]
+      \fill[Band] (0,0) rectangle (210,2.1) (0,277.9) rectangle (210,280);
+      \draw[black!45,line width=.37pt,dash pattern=on .6mm off .52mm]
+        (105,13.3) -- (105,268.4);
+      \draw[Band!65,line width=.38pt] (9,269.6) -- (201,269.6) (9,12) -- (201,12);
+      \begin{scope}[every node/.style={inner sep=0pt,outer sep=0pt}]
+        \node[anchor=west,font=\EmphHei\Type{11.65}{12},text=Band] at (9,273.8)
+          {必修一\enspace$\cdot$\enspace 期末复习知识清单};
+        \node[font=\heiti\Type{9.3}{10},text=Ink] at (105,273.8) {\PageLabel};
+        \node[anchor=east,text=Band,font=\heiti\Type{9.3}{10}] at (201,273.8) {\Edition};
+        \node[anchor=west,text=black!72,font=\kaishu\Type{9.2}{10}] at (9,7.95)
+          {\ifteacher 红色为参考答案，等价表达也可。\else 在作业本上按顺序填空、作图，掌握后在方框内打勾。\fi};
+        \node[anchor=east,font=\heiti\Type{9.5}{10.2},text=Band] at (201,7.95)
+          {第\ \thepage\ 页\enspace / \enspace 共 8 页};
+      \end{scope}
+    \end{tikzpicture}}}
+
+\newcommand{\Type}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\newcommand{\Real}{\mathbf{R}}
+\newcommand{\Int}{\mathbf{Z}}
+\newcommand{\IntegerK}{k\in\Int}
+\newcommand{\HalfPi}{\dfrac{\pi}{2}}
+\newcommand{\Phase}{\omega x+\varphi}
+\newcommand{\CompactMath}{\thinmuskip=2mu\medmuskip=2mu\thickmuskip=3mu}
+\newsavebox{\AnswerBox}
+\newcommand{\FillIn}[2]{%
+  \ifteacher
+    \begingroup
+      \sbox{\AnswerBox}{\color{Brick}$\CompactMath#2$}%
+      \ifdim\wd\AnswerBox>\dimexpr#1mm+0.45mm\relax
+        \typeout{WIDE-ANSWER page \thepage: \the\wd\AnswerBox\space for #1mm, \detokenize{#2}}%
+      \fi
+      \makebox[#1mm][c]{\usebox{\AnswerBox}}%
+    \endgroup
+  \else
+    {\color{black!72}\rule[-.63mm]{#1mm}{.42pt}}%
+  \fi}
+\newcommand{\Word}[2]{\FillIn{#1}{\text{#2}}}
+\newcommand{\MasteryCheck}{%
+  \ifteacher\else
+  \begin{tikzpicture}[baseline=-.28mm]
+    \draw[Main,line width=.45pt,rounded corners=.25mm] (0,0) rectangle (2.65mm,2.65mm);
+  \end{tikzpicture}\hspace{.4mm}\fi}
+\newcommand{\BeginSheet}[2]{\gdef\PageLabel{#2}\pdfbookmark[0]{#1　#2}{sheet-#1}}
+\newcommand{\BookColumn}[1]{%
+  \vbox to 255mm{\hsize=93mm\linewidth=93mm\kern0pt
+    \Type{10.2}{15.6}\CompactMath\Theme{Amber}#1\kern0pt}}
+\newcommand{\BookPage}[2]{%
+  \noindent\hbox to \textwidth{\BookColumn{#1}\hfil\BookColumn{#2}}\par}
+\newcommand{\BookLine}[2]{%
+  \nointerlineskip\vbox to #1mm{\vfil\hbox to \linewidth{#2\hfil}\vfil}}
+\newcommand{\TableBlock}[2]{%
+  \nointerlineskip\hbox{\resizebox*{\linewidth}{#1mm}{\ignorespaces#2\unskip}}}
+
+\NewTblrEnviron{ReviewTable}
+\SetTblrInner[ReviewTable]{
+  width=93mm,colsep=0pt,rowsep=0pt,
+  hlines={.32pt,RuleGold},vlines={.32pt,RuleGold},
+  hline{1,Z}={.62pt,GoldText},vline{1,Z}={.62pt,GoldText},
+  column{1}={font=\heiti,bg=Tint}
+}
+\newcommand{\Ribbon}[3]{%
+  \begin{tikzpicture}[x=1mm,y=1mm,baseline=-.9mm]
+    \fill[#1,rounded corners=.45mm]
+      (0,-2.05) -- (14.65,-2.05) -- (15.85,0) -- (14.65,2.05) -- (0,2.05) -- cycle;
+    \node[inner sep=0pt,text=white,font=\heiti\Type{9.1}{10}] at (7.48,0) {#2};
+  \end{tikzpicture}\hspace{1.15mm}{\heiti\Type{10.7}{12}\color{#1}#3}}
+\newcommand{\Topic}[2]{\BookLine{6.5}{\Ribbon{Main}{#1}{#2}\hfill\MasteryCheck}}
+\newcommand{\Chapter}[3]{%
+  \Theme{#1}%
+  \BookLine{9.3}{\hfil
+    \begin{tikzpicture}[x=1mm,y=1mm]
+      \fill[Main,rounded corners=.55mm] (0,0) -- (25,0) -- (25,1.85) --
+        (26.3,3) -- (25,4.15) -- (25,6) -- (0,6) -- cycle;
+      \node[inner sep=0pt,text=white,font=\EmphHei\Type{11.6}{12.3}] at (12.5,3) {超重点#2};
+      \node[anchor=west,inner sep=0pt,text=Main,font=\EmphHei\Type{12.2}{13}] at (27.7,3) {#3};
+    \end{tikzpicture}}}
+\newcommand{\Subhead}[1]{\BookLine{7.2}{\heiti\color{Main}#1}}
+\newcommand{\Explain}[1]{\BookLine{7.2}{#1}}
+\newcommand{\Formula}[1]{\BookLine{10}{\hfil#1}}
+\newcommand{\Gap}{\kern1.2mm}
+\newcommand{\Many}{\mathbf{N}}
+\newcommand{\Empty}{\varnothing}
+\newcommand{\Comp}{\complement_U}
+\newcommand{\Proper}{\subsetneq}
+\newcommand{\DS}{\displaystyle}
+\newcommand{\FitMath}{\Type{9.65}{14.6}\CompactMath}
+\newcommand{\SmallMath}{\Type{9.25}{13.8}\CompactMath}
+\newcommand{\Hint}[1]{%
+  \begin{tikzpicture}[x=1mm,y=1mm,baseline=-.86mm]
+    \fill[Peach] (0,0) -- (.25,.75) -- (0,1.3) -- (.25,2.15) -- (10.5,2.15)
+      -- (10.3,1.5) -- (10.6,.8) -- (10.3,-.2) -- (10.55,-1) -- (10.25,-1.45)
+      -- (10.5,-2.1) -- (.2,-2.1) -- (0,-1.35) -- (.24,-.72) -- cycle;
+    \node[text=black,inner sep=0pt,font=\EmphHei\Type{9.4}{10}] at (5.28,0) {#1};
+  \end{tikzpicture}\hspace{1.8mm}\kaishu\color{Brick}}
+\tikzset{
+  axis/.style={line width=.46pt,-{Latex[length=1.28mm,width=.85mm]}},
+  graph/.style={Rose,line width=.56pt,line cap=round},
+  guide/.style={black!80,line width=.4pt,dash pattern=on .95mm off .75mm},
+  labeltext/.style={inner sep=0pt,outer sep=0pt,font=\Type{8.7}{9.3}}
+}
+
+\newcommand{\SetBasics}{%
+  \Chapter{Violet}{一}{集合}
+  \Topic{必记概念}{1. 常用数集及其记法}
+  \Gap
+  \TableBlock{46}{%
+    \begin{ReviewTable}{colspec={X[60,c,m]X[40,c,m]},rows={7.5mm},row{1}={bg=Tint,font=\heiti}}
+      数集 & 符号 \\
+      非负整数集（自然数集） & \FillIn{13}{\Many} \\
+      正整数集 & \FillIn{10}{\Many^*} 或 $\Many_+$ \\
+      整数集 & \FillIn{13}{\Int} \\
+      有理数集 & \FillIn{13}{\mathbf{Q}} \\
+      实数集 & \FillIn{13}{\Real} \\
+    \end{ReviewTable}}
+  \vfil
+  \Topic{必记性质}{2. 集合间的基本关系}
+  \Gap
+  \TableBlock{83}{%
+    \FitMath
+    \begin{ReviewTable}{
+      colspec={X[22,c,m]X[78,l,m]},column{2}={leftsep=2mm,rightsep=1mm},
+      row{1}={15mm},row{2,3}={9.5mm},row{4}={14mm},row{5,6}={10mm},row{7}={14mm}
+    }
+      子集 & {若 $A$ 的每个元素都属于 $B$，则 $A\ \FillIn{7}{\subseteq}\ B$。\\
+                也可写成 $B\ \FillIn{7}{\supseteq}\ A$，读作 $B$ 包含 $A$。} \\
+      反身性 & 对任意集合 $A$，都有 $A\ \FillIn{8}{\subseteq}\ A$。 \\
+      传递性 & 若 $A\subseteq B$ 且 $B\subseteq C$，则 $A\ \FillIn{7}{\subseteq}\ C$。 \\
+      真子集 & {若 $A\subseteq B$ 且 $A\ \FillIn{7}{\ne}\ B$，则称 $A$ 是 $B$ 的\\
+                 真子集，记作 $A\ \FillIn{7}{\Proper}\ B$。} \\
+      传递性 & 若 $A\Proper B$ 且 $B\Proper C$，则 $A\ \FillIn{7}{\Proper}\ C$。 \\
+      集合相等 & $A=B\iff A\subseteq B$ 且 $\FillIn{16}{B\subseteq A}$。 \\
+      空集 & {空集是任意集合的\Word{11}{子集}，\\
+              是任意非空集合的\Word{13}{真子集}。} \\
+    \end{ReviewTable}}
+  \vfil
+  \Topic{必背结论}{3. 子集的个数}
+  \Explain{（1）设集合 $A$ 有 $n$ 个元素，$n\in\Many_+$。}
+  \TableBlock{19}{%
+    \begin{ReviewTable}{colspec={*{3}{X[c,m]}},row{1}={8mm,bg=Tint,font=\heiti},row{2}={10mm}}
+       子集 & 真子集 & 非空真子集 \\
+       \FillIn{14}{2^n} & \FillIn{15}{2^n-1} & \FillIn{15}{2^n-2} \\
+    \end{ReviewTable}}
+  \BookLine{8.4}{（2）设 $B\Proper A$，$|A|=m$，$|B|=n$，$m>n$。}
+  \Explain{求满足下列条件的集合 $C$ 的个数。}
+  \TableBlock{33.5}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[29,c,m]X[21,c,m]X[29,c,m]X[21,c,m]},
+      row{1}={8mm,bg=Tint,font=\heiti},row{2,3}={12mm},column{3}={bg=Tint}}
+      条件 & 个数 & 条件 & 个数 \\
+      $B\subseteq C\subseteq A$ & \FillIn{15}{2^{m-n}} & $B\subseteq C\Proper A$ & \FillIn{16}{2^{m-n}-1} \\
+      $B\Proper C\subseteq A$ & \FillIn{16}{2^{m-n}-1} & $B\Proper C\Proper A$ & \FillIn{16}{2^{m-n}-2} \\
+    \end{ReviewTable}}
+  \BookLine{8.7}{若 $m=5$，$n=2$，则满足 $B\Proper C\Proper A$ 的 $C$ 有\FillIn{8}{6}个。}}
+
+\newcommand{\SetsAndLogic}{%
+  \Theme{Violet}
+  \Topic{必记性质}{4. 集合的基本运算}
+  \Explain{设 $A,B,C$ 都是全集 $U$ 的子集，$\Comp A$ 表示 $A$ 的补集。}
+  \TableBlock{100}{%
+    \FitMath
+    \begin{ReviewTable}{
+      colspec={X[16,c,m]X[84,l,m]},column{2}={leftsep=1.7mm,rightsep=.8mm},
+      row{1,3,5}={8.6mm},row{2,4}={24mm},row{6}={25mm}
+    }
+      交集 & $A\cap B=\{x\mid x\in A\ \Word{6}{且}\ x\in B\}$ \\
+      性质 & {$A\cap B=B\cap A$，$A\cap A=\FillIn{7}{A}$，$A\cap\Empty=\FillIn{7}{\Empty}$\\
+         $(A\cap B)\cap C=A\cap(B\cap C)$\\
+         $A\cap B\ \FillIn{6}{\subseteq}\ A$，$A\cap B\ \FillIn{6}{\subseteq}\ B$\\
+         $A\subseteq B\iff A\cap B=\FillIn{9}{A}$} \\
+      并集 & $A\cup B=\{x\mid x\in A\ \Word{6}{或}\ x\in B\}$ \\
+      性质 & {$A\cup B=B\cup A$，$A\cup A=\FillIn{7}{A}$，$A\cup\Empty=\FillIn{7}{A}$\\
+         $(A\cup B)\cup C=A\cup(B\cup C)$\\
+         $A\ \FillIn{6}{\subseteq}\ A\cup B$，$B\ \FillIn{6}{\subseteq}\ A\cup B$\\
+         $A\subseteq B\iff A\cup B=\FillIn{9}{B}$} \\
+      补集 & $\Comp A=\{x\mid x\in U\text{ 且 }x\ \FillIn{6}{\notin}\ A\}$ \\
+      性质 & {$\Comp U=\FillIn{7}{\Empty}$，$\Comp\Empty=\FillIn{7}{U}$，$\Comp(\Comp A)=\FillIn{7}{A}$\\
+         $A\cup(\Comp A)=\FillIn{8}{U}$，$A\cap(\Comp A)=\FillIn{8}{\Empty}$\\
+         $A\subseteq B\iff \Comp A\ \FillIn{6}{\supseteq}\ \Comp B$\\
+         $A=B\iff\Comp A=\Comp B$} \\
+    \end{ReviewTable}}
+  \BookLine{8}{分配律\quad $(A\cap B)\cup C=(A\cup C)\ \FillIn{7}{\cap}\ (B\cup C)$，}
+  \BookLine{7.5}{\hspace{4em}$(A\cup B)\cap C=(A\cap C)\ \FillIn{7}{\cup}\ (B\cap C)$。}
+  \vfil
+  \Topic{必背结论}{5. 德·摩根定律与容斥原理}
+  \BookLine{8.2}{\hfil$\Comp(A\cap B)=(\Comp A)\ \FillIn{7}{\cup}\ (\Comp B)$，}
+  \BookLine{8.2}{\hfil$\Comp(A\cup B)=(\Comp A)\ \FillIn{7}{\cap}\ (\Comp B)$。}
+  \Explain{对有限集，用 $|A|$ 表示集合 $A$ 的元素个数。}
+  \BookLine{8.5}{$|A\cup B|=|A|+|B|-\FillIn{20}{|A\cap B|}$。}
+  \BookLine{7.6}{$|A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|$}
+  \BookLine{8.5}{\hspace{4em}$-\,|A\cap C|-|B\cap C|+\FillIn{24}{|A\cap B\cap C|}$。}
+  \vfil
+  \Chapter{Amber}{二}{常用逻辑用语}
+  \Topic{必背结论}{1. 充分条件与必要条件}
+  \Gap
+  \TableBlock{43.5}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[50,c,m]X[50,c,m]},row{1}={7.8mm,bg=Tint,font=\heiti},
+      row{2-Z}={8.7mm},cell{2-Z}{1}={bg=white}}
+      $p$ 与 $q$ 的关系 & $p$ 是 $q$ 的哪种条件 \\
+      $p\Rightarrow q$，但 $q\nRightarrow p$ & \Word{31}{充分不必要}条件 \\
+      $q\Rightarrow p$，但 $p\nRightarrow q$ & \Word{31}{必要不充分}条件 \\
+      $p\Rightarrow q$ 且 $q\Rightarrow p$ & \Word{31}{充要}条件 \\
+      $p\nRightarrow q$ 且 $q\nRightarrow p$ & \Word{31}{既不充分也不必要}条件 \\
+    \end{ReviewTable}}}
+
+\newcommand{\LogicAndInequalities}{%
+  \Topic{必背结论}{2. 从集合看充分条件、必要条件}
+  \Explain{在同一全集内，设 $A=\{x\mid p(x)\}$，$B=\{x\mid q(x)\}$。}
+  \TableBlock{40}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[48,c,m]X[52,c,m]},row{1}={7.5mm,bg=Tint,font=\heiti},
+       row{2-Z}={8mm},cell{2-Z}{1}={bg=white}}
+      $p$ 是 $q$ 的哪种条件 & 集合 $A$ 与 $B$ 的关系 \\
+      充分不必要条件 & $A\ \FillIn{8}{\Proper}\ B$ \\
+      必要不充分条件 & $B\ \FillIn{8}{\Proper}\ A$ \\
+      充要条件 & $A\ \FillIn{8}{=}\ B$ \\
+      既不充分也不必要条件 & $A\ \FillIn{7}{\nsubseteq}\ B$ 且 $B\ \FillIn{7}{\nsubseteq}\ A$ \\
+    \end{ReviewTable}}
+  \vfil
+  \Topic{必背结论}{3. 全称量词命题与存在量词命题的否定}
+  \Gap
+  \TableBlock{32}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[19,c,m]X[40.5,c,m]X[40.5,c,m]},row{1}={8mm,bg=Tint,font=\heiti},
+        row{2}={10mm},row{3}={12mm}}
+       类型 & 全称量词命题 & 存在量词命题 \\
+       原命题 & $\forall x\in M,\ p(x)$ & $\exists x\in M,\ p(x)$ \\
+       否定 & \FillIn{31}{\exists x\in M,\ \neg p(x)}
+            & \FillIn{31}{\forall x\in M,\ \neg p(x)} \\
+    \end{ReviewTable}}
+  \Explain{命题与它的否定中，恰有\Word{7}{一}个真命题。}
+  \BookLine{8.2}{“$\forall x\in\Real,\ x^2+1>0$”的否定是\FillIn{37}{\exists x\in\Real,\ x^2+1\le0}。}
+  \vfil
+  \Chapter{Jade}{三}{相等关系与不等关系}
+  \Topic{必记性质}{1. 不等式的性质}
+  \Explain{以下各式中字母表示实数，填入“$>$”“$<$”或“$=$”。}
+  \TableBlock{115}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[24,c,m]X[76,l,m]},column{2}={leftsep=2.5mm},
+      row{1-4}={11.8mm},row{5}={22mm},row{6-8}={15.8mm}}
+      对称性 & $a>b\iff b\ \FillIn{7}{<}\ a$ \\
+      传递性 & $a>b,\ b>c\Rightarrow a\ \FillIn{7}{>}\ c$ \\
+      可加性 & $a>b\iff a+c\ \FillIn{7}{>}\ b+c$ \\
+      移项法则 & $a+b>c\iff a\ \FillIn{7}{>}\ c-b$ \\
+      可乘性 & {$a>b,\ c>0\Rightarrow ac\ \FillIn{7}{>}\ bc$\\[1.7mm]
+                 $a>b,\ c<0\Rightarrow ac\ \FillIn{7}{<}\ bc$\\[1.7mm]
+                 $a>b,\ c=0\Rightarrow ac\ \FillIn{7}{=}\ bc$} \\
+      {同向\\可加性} & $a>b,\ c>d\Rightarrow a+c\ \FillIn{7}{>}\ b+d$ \\
+      {同向同正\\可乘性} & $a>b>0,\ c>d>0\Rightarrow ac\ \FillIn{7}{>}\ bd$ \\
+      可乘方性 & {$a>b>0\Rightarrow a^n\ \FillIn{7}{>}\ b^n$，\\
+                   其中 $n\in\Many$ 且 $n\ge2$。} \\
+    \end{ReviewTable}}}
+
+\newcommand{\DeltaGraph}[1]{%
+  \begin{tikzpicture}[x=1mm,y=1mm,every node/.style={labeltext},
+    baseline={([yshift=-.82mm]current bounding box.center)}]
+    \draw[axis] (-8.3,0) -- (10.5,0) node[below=.43mm] {$x$};
+    \draw[axis] (0,-5.5) -- (0,11) node[left=.39mm] {$y$};
+    \node[below left=.3mm] at (0,0) {$O$};
+    \ifteacher
+      \ifcase#1
+        \draw[graph,Brick] (-6.5,8) parabola bend (0,-3.5) (6.5,8);
+        \node[above right=.4mm] at (-3.59,0) {$x_1$};
+        \node[below right=.4mm] at (3.59,0) {$x_2$};
+      \or
+        \draw[graph,Brick] (-3.5,8) parabola bend (3,0) (9.5,8);
+        \node[below=.45mm] at (4.8,0) {$x_0$};
+      \or
+        \draw[graph,Brick] (-4.5,9) parabola bend (2,1.7) (8.5,9);
+      \fi
+    \fi
+  \end{tikzpicture}}
+\newcommand{\MeansAndQuadratics}{%
+  \Theme{Jade}
+  \Topic{必背公式}{2. 基本不等式与均值不等式链}
+  \BookLine{10.8}{设 $a>0$，$b>0$，则 $\sqrt{ab}\le\FillIn{16}{\dfrac{a+b}{2}}$。}
+  \BookLine{15}{\hfil$\dfrac{2}{\dfrac1a+\dfrac1b}\le\FillIn{14}{\sqrt{ab}}
+    \le\FillIn{14}{\dfrac{a+b}2}\le\sqrt{\dfrac{a^2+b^2}{2}}$。}
+  \Explain{以上各式等号成立的充要条件是\FillIn{16}{a=b}。}
+  \vfil
+  \Topic{必背结论}{3. 基本不等式与最值}
+  \Explain{设 $x>0$，$y>0$，$P,S$ 为正常数。}
+  \TableBlock{29.5}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[26,c,m]X[44,c,m]X[30,c,m]},row{1}={7.5mm,bg=Tint,font=\heiti},
+      row{2,3}={10.7mm}}
+      已知条件 & 最值 & 取等时 $x=y=$ \\
+      $xy=P$ & $(x+y)_{\min}=\FillIn{15}{2\sqrt P}$ & \FillIn{14}{\sqrt P} \\
+      $x+y=S$ & $(xy)_{\max}=\FillIn{15}{\dfrac{S^2}4}$ & \FillIn{14}{\dfrac S2} \\
+    \end{ReviewTable}}
+  \BookLine{8.8}{使用基本不等式求最值时，需核对正数条件、定值条件}
+  \BookLine{7.1}{以及等号在题设范围内能否\Word{11}{取到}。}
+  \vfil
+  \Chapter{Violet}{四}{一元二次方程与不等式}
+  \Topic{必背结论}{1. 二次函数、方程与不等式}
+  \Explain{设 $f(x)=ax^2+bx+c$，$a>0$，$\Delta=\FillIn{19}{b^2-4ac}$。}
+  \BookLine{10.2}{若有两个不等实根，记为 $x_1<x_2$，重根记为 $x_0$。}
+  \Explain{画出相应的函数图象，填写实根个数和各不等式的解集。}
+  \TableBlock{84}{%
+    \SmallMath
+    \begin{ReviewTable}{colspec={X[22,c,m]X[30,c,m]X[25,c,m]X[23,c,m]},row{1}={8mm,bg=Tint},
+       row{2}={23.4mm},row{3}={10mm},row{4-7}={11.3mm}}
+      判别式 & $\Delta>0$ & $\Delta=0$ & $\Delta<0$ \\
+      图象 & \DeltaGraph{0} & \DeltaGraph{1} & \DeltaGraph{2} \\
+      不同实根数 & \FillIn{8}{2} & \FillIn{8}{1} & \FillIn{8}{0} \\
+      $f(x)>0$ & \FillIn{24}{x<x_1\text{ 或 }x>x_2}
+                 & \FillIn{19}{\Real\setminus\{x_0\}} & \FillIn{14}{\Real} \\
+      $f(x)<0$ & \FillIn{23}{(x_1,x_2)} & \FillIn{17}{\Empty} & \FillIn{14}{\Empty} \\
+      $f(x)\ge0$ & \FillIn{24}{x\le x_1\text{ 或 }x\ge x_2}
+                   & \FillIn{17}{\Real} & \FillIn{14}{\Real} \\
+      $f(x)\le0$ & \FillIn{23}{[x_1,x_2]} & \FillIn{17}{\{x_0\}} & \FillIn{14}{\Empty} \\
+    \end{ReviewTable}}
+  \BookLine{11.6}{当 $\Delta>0$ 时，$x_1=\FillIn{19}{\dfrac{-b-\sqrt{\Delta}}{2a}}$，
+    $x_2=\FillIn{19}{\dfrac{-b+\sqrt{\Delta}}{2a}}$。}
+  \BookLine{10.8}{当 $\Delta=0$ 时，$x_0=\FillIn{17}{-\dfrac b{2a}}$。}}
+
+\newcommand{\QuadraticConditions}{%
+  \Theme{Violet}
+  \Topic{必背结论}{2. 一元二次不等式的恒成立与有解问题}
+  \Explain{设 $f(x)=ax^2+bx+c$，$\Delta=b^2-4ac$。}
+  \Subhead{（1）在 $\Real$ 上恒成立}
+  \Explain{当 $a\ne0$ 时，填写下列命题成立的充要条件。}
+  \TableBlock{50}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[44,c,m]X[24,c,m]X[32,c,m]},
+       row{1}={8mm,bg=Tint,font=\heiti},row{2-Z}={10.2mm}}
+      对任意 $x\in\Real$ & $a$ 的符号 & $\Delta$ 的范围 \\
+      $f(x)>0$ & $a\ \FillIn{6}{>}\ 0$ & $\Delta\ \FillIn{6}{<}\ 0$ \\
+      $f(x)\ge0$ & $a\ \FillIn{6}{>}\ 0$ & $\Delta\ \FillIn{6}{\le}\ 0$ \\
+      $f(x)<0$ & $a\ \FillIn{6}{<}\ 0$ & $\Delta\ \FillIn{6}{<}\ 0$ \\
+      $f(x)\le0$ & $a\ \FillIn{6}{<}\ 0$ & $\Delta\ \FillIn{6}{\le}\ 0$ \\
+    \end{ReviewTable}}
+  \BookLine{8.5}{若 $a=0$，则 $f(x)>0$ 对一切实数 $x$ 成立的}
+  \Explain{充要条件为 $b=\FillIn{7}{0}$ 且 $c\ \FillIn{7}{>}\ 0$。}
+  \vfil
+  \Subhead{（2）在 $\Real$ 上能成立（有解）}
+  \Explain{当 $a,b$ 不同时为 $0$ 时，补全下表中的充要条件。}
+  \TableBlock{50}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[30,c,m]X[70,c,m]},row{1}={8mm,bg=Tint,font=\heiti},
+      row{2-Z}={10.2mm}}
+      存在 $x\in\Real$ & 参数条件 \\
+      $f(x)>0$ & $a\ge0$ 或 $\bigl(a<0$ 且 $\Delta\ \FillIn{6}{>}\ 0\bigr)$ \\
+      $f(x)\ge0$ & $a\ge0$ 或 $\bigl(a<0$ 且 $\Delta\ \FillIn{6}{\ge}\ 0\bigr)$ \\
+      $f(x)<0$ & $a\le0$ 或 $\bigl(a>0$ 且 $\Delta\ \FillIn{6}{>}\ 0\bigr)$ \\
+      $f(x)\le0$ & $a\le0$ 或 $\bigl(a>0$ 且 $\Delta\ \FillIn{6}{\ge}\ 0\bigr)$ \\
+    \end{ReviewTable}}
+  \vfil
+  \Subhead{（3）在给定闭区间内恒成立或有解}
+  \Explain{设 $x\in[p,q]$，$p<q$。记 $f(x)$ 在该区间上的最大值为}
+  \Explain{$M$，最小值为 $m$。用 $M,m$ 表示实数 $t$ 的取值范围。}
+  \TableBlock{47.5}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[28,c,m]X[36,c,m]X[36,c,m]},
+        row{1}={8mm,bg=Tint,font=\heiti},row{2-Z}={9.6mm}}
+      不等式 & 对每个 $x$ 都成立 & 至少有一个解 \\
+      $t>f(x)$ & $t>\FillIn{10}{M}$ & $t>\FillIn{10}{m}$ \\
+      $t<f(x)$ & $t<\FillIn{10}{m}$ & $t<\FillIn{10}{M}$ \\
+      $t\ge f(x)$ & $t\ge\FillIn{10}{M}$ & $t\ge\FillIn{10}{m}$ \\
+      $t\le f(x)$ & $t\le\FillIn{10}{m}$ & $t\le\FillIn{10}{M}$ \\
+    \end{ReviewTable}}
+  \BookLine{8.4}{若 $x\in[-1,2]$，$t>x^2$ 恒成立，则 $t\in\FillIn{18}{(4,+\infty)}$；}
+  \BookLine{8.1}{若在此区间内 $t>x^2$ 有解，则 $t\in\FillIn{18}{(0,+\infty)}$。}}
+
+\newcommand{\ShiftCross}{%
+  \begin{tikzpicture}[x=1mm,y=1mm,
+      formula/.style={draw=RuleGold,inner sep=.7mm,minimum height=6.8mm,minimum width=21mm,
+       font=\Type{9.4}{10.6}\CompactMath},
+      operation/.style={text=Ink,font=\heiti\Type{8.8}{9.5},inner sep=.65mm},
+      way/.style={-{Latex[length=1.35mm,width=.85mm]},line width=.45pt}]
+    \node[formula,fill=Tint,minimum width=16mm] (base) at (0,0) {$y=f(x)$};
+    \node[formula] (westbox) at (-33.5,0) {$y=\FillIn{14}{f(x+a)}$};
+    \node[formula] (eastbox) at (33.5,0) {$y=\FillIn{14}{f(x-a)}$};
+    \node[formula] (northbox) at (0,13) {$y=\FillIn{14}{f(x)+b}$};
+    \node[formula] (southbox) at (0,-13) {$y=\FillIn{14}{f(x)-b}$};
+    \draw[way] (base) -- node[operation,above]{左移 $a$} (westbox);
+    \draw[way] (base) -- node[operation,above]{右移 $a$} (eastbox);
+    \draw[way] (base) -- node[operation,right]{上移 $b$} (northbox);
+    \draw[way] (base) -- node[operation,right]{下移 $b$} (southbox);
+  \end{tikzpicture}}
+\newcommand{\TrendGraph}[1]{%
+  \begin{tikzpicture}[x=1mm,y=1mm,every node/.style={labeltext},
+          baseline={([yshift=-.8mm]current bounding box.center)}]
+    \draw[axis] (-1,0) -- (21,0) node[below=.55mm] {$x$};
+    \draw[axis] (0,-1.6) -- (0,19) node[left=.38mm] {$y$};
+    \node[below left=.35mm] at (0,0) {$O$};
+    \ifnum#1=1
+      \draw[graph,Brick] plot[domain=2:18,samples=33] (\x,{3+\x*\x/24});
+      \draw[guide] (6,0) -- (6,4.5) -- (0,4.5) (15,0) -- (15,12.375) -- (0,12.375);
+    \else
+      \draw[graph,Brick] plot[domain=2:18,samples=33] (\x,{3+(20-\x)*(20-\x)/24});
+      \draw[guide] (6,0) -- (6,11.16667) -- (0,11.16667) (15,0) -- (15,4.04167) -- (0,4.04167);
+    \fi
+    \node[below=.42mm] at (6,0) {$x_1$};
+    \node[below=.42mm] at (15,0) {$x_2$};
+  \end{tikzpicture}}
+\newcommand{\GraphChanges}{%
+  \Chapter{Amber}{五}{函数的概念与性质}
+  \Topic{必背结论}{1. 函数的图象变换}
+  \Subhead{（1）平移变换\quad $a>0$，$b>0$}
+  \BookLine{38}{\hfil\ShiftCross}
+  \Subhead{（2）对称变换}
+  \Explain{将 $y=f(x)$ 的图象按下列方式变换，写出所得解析式。}
+  \TableBlock{21}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={*{3}{X[c,m]}},row{1}={8.7mm,bg=Tint,font=\heiti},
+       row{2}={11.6mm},cell{2}{1}={bg=white}}
+      关于 $y$ 轴对称 & 关于 $x$ 轴对称 & 关于原点对称 \\
+      $y=\FillIn{18}{f(-x)}$ & $y=\FillIn{18}{-f(x)}$ & $y=\FillIn{18}{-f(-x)}$ \\
+    \end{ReviewTable}}
+  \Subhead{（3）翻折变换}
+  \TableBlock{38}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[28,c,m]X[72,l,m]},column{2}={leftsep=2mm},rows={18mm}}
+      $y=f(|x|)$ & {保留原图象中 $x\ \FillIn{6}{\ge}\ 0$ 的部分，\\
+          再将其关于$\FillIn{6}{y}$ 轴对称复制到另一侧。} \\
+      $y=|f(x)|$ & {保留 $x$ 轴及其上方的部分，将 $x$ 轴下方\\
+          的部分沿$\FillIn{6}{x}$ 轴翻折到上方。} \\
+    \end{ReviewTable}}
+  \vfil
+  \Topic{必记概念}{2. 函数的单调性}
+  \Subhead{（1）单调性的定义与图象特征}
+  \Explain{设区间 $D$ 包含在函数 $f$ 的定义域内。对任意 $x_1,x_2\in D$，}
+  \Explain{当 $x_1<x_2$ 时，按下表填写函数值的大小关系。}
+  \TableBlock{65}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[21,c,m]X[44,c,m]X[35,c,m]},row{1}={8mm,bg=Tint,font=\heiti},
+      row{2,3}={28mm}}
+      单调性 & 函数值与图象变化 & 示意图 \\
+      递增 & {$f(x_1)\ \FillIn{6}{<}\ f(x_2)$\\[1.7mm]从左到右\Word{10}{上升}} & \TrendGraph{1} \\
+      递减 & {$f(x_1)\ \FillIn{6}{>}\ f(x_2)$\\[1.7mm]从左到右\Word{10}{下降}} & \TrendGraph{0} \\
+    \end{ReviewTable}}
+  \BookLine{8.3}{若 $f(x)=x^2$，它在 $(-\infty,0]$ 上单调\Word{10}{递减}，}
+  \BookLine{7.5}{在 $[0,+\infty)$ 上单调\Word{10}{递增}。}}
+
+\newcommand{\MonotoneRules}{%
+  \Topic{必记性质}{2. 函数的单调性（续）}
+  \Subhead{（2）等价形式}
+  \Explain{对区间 $I$ 内任意 $x_1\ne x_2$，下表中的不等式恒成立。}
+  \TableBlock{34}{%
+    \SmallMath
+    \begin{ReviewTable}{colspec={X[19,c,m]X[46,c,m]X[35,c,m]},row{1}={10.5mm,bg=Tint,font=\heiti},
+      row{2,3}={11.5mm}}
+      单调性 & $(x_1-x_2)[f(x_1)-f(x_2)]$ & $\dfrac{f(x_1)-f(x_2)}{x_1-x_2}$ \\
+      递增 & $\FillIn{7}{>} \ 0$ & $\FillIn{7}{>} \ 0$ \\
+      递减 & $\FillIn{7}{<} \ 0$ & $\FillIn{7}{<} \ 0$ \\
+    \end{ReviewTable}}
+  \Explain{若函数有多个单调递增区间，应逐个写出各区间。}
+  \vfil
+  \Subhead{（3）单调函数的运算性质}
+  \Explain{设 $f$ 在区间 $I$ 上单调，$a,C$ 为常数。填“相同”或“相反”。}
+  \TableBlock{56}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[24,c,m]X[48,c,m]X[28,c,m]},row{1}={8mm,bg=Tint,font=\heiti},
+      row{2-Z}={7.8mm}}
+      函数 & 条件 & 与 $f$ 的单调性 \\
+      $f(x)+C$ & $C\in\Real$ & \Word{13}{相同} \\
+      $af(x)$ & $a>0$ & \Word{13}{相同} \\
+      $af(x)$ & $a<0$ & \Word{13}{相反} \\
+      $\dfrac{a}{f(x)}$ & $a>0$，$f$ 恒正或恒负 & \Word{13}{相反} \\
+      $\dfrac{a}{f(x)}$ & $a<0$，$f$ 恒正或恒负 & \Word{13}{相同} \\
+      $\sqrt{f(x)}$ & $f(x)\ge0$ & \Word{13}{相同} \\
+    \end{ReviewTable}}
+  \BookLine{8.7}{在公共区间上，填“增”“减”或“无法确定”。}
+  \TableBlock{38.5}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[16,c,m]X[16,c,m]X[34,c,m]X[34,c,m]},
+       row{1}={8mm,bg=Tint},row{2-Z}={7.4mm},column{2}={bg=Tint,font=\heiti}}
+      $f(x)$ & $g(x)$ & $f(x)+g(x)$ & $f(x)-g(x)$ \\
+      增 & 增 & \Word{18}{增} & \Word{18}{无法确定} \\
+      增 & 减 & \Word{18}{无法确定} & \Word{18}{增} \\
+      减 & 减 & \Word{18}{减} & \Word{18}{无法确定} \\
+      减 & 增 & \Word{18}{无法确定} & \Word{18}{减} \\
+    \end{ReviewTable}}
+  \BookLine{8.6}{若 $f,g$ 单调性相同，且二者恒正，则乘积与 $f$ 的单调性}
+  \Explain{\Word{10}{相同}；若二者恒负，则乘积与 $f$ 的单调性\Word{10}{相反}。}
+  \vfil
+  \Subhead{（4）复合函数的单调性}
+  \Explain{设 $g$ 在 $I$ 上单调，$f$ 在包含 $g(I)$ 的区间上单调。}
+  \TableBlock{35.5}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[31,c,m]X[31,c,m]X[38,c,m]},
+        row{1}={7.3mm,bg=Tint},row{2-Z}={6.9mm},column{2}={bg=Tint,font=\heiti}}
+      $t=g(x)$ & $y=f(t)$ & $y=f(g(x))$ \\
+      增 & 增 & \Word{11}{增} \\
+      增 & 减 & \Word{11}{减} \\
+      减 & 增 & \Word{11}{减} \\
+      减 & 减 & \Word{11}{增} \\
+    \end{ReviewTable}}}
+
+\newcommand{\ExtremaAndParity}{%
+  \Topic{必记概念}{3. 函数的最值}
+  \Subhead{（1）最大值与最小值}
+  \Explain{设 $y=f(x)$ 的定义域为 $D$。补全下表中的两个条件。}
+  \TableBlock{46.5}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[20,c,m]X[51,c,m]X[29,c,m]},
+      row{1}={8mm,bg=Tint,font=\heiti},row{2,3}={18.8mm}}
+      名称 & 同时满足的条件 & 几何意义 \\
+      {最大值\\$M$} & {$\forall x\in D,\ f(x)\ \FillIn{6}{\le}\ M$\\[1.3mm]
+              $\exists x_0\in D,\ f(x_0)=\FillIn{7}{M}$} &
+              {图象\Word{12}{最高}点\\的纵坐标} \\
+      {最小值\\$m$} & {$\forall x\in D,\ f(x)\ \FillIn{6}{\ge}\ m$\\[1.3mm]
+              $\exists x_0\in D,\ f(x_0)=\FillIn{7}{m}$} &
+              {图象\Word{12}{最低}点\\的纵坐标} \\
+    \end{ReviewTable}}
+  \BookLine{8.8}{在开区间 $(0,1)$ 上，函数 $f(x)=x$ 有最大值吗？\Word{10}{没有}。}
+  \vfil
+  \Subhead{（2）最值与恒成立、有解问题}
+  \Explain{设 $f$ 在 $D$ 上能取到最大值 $M$ 与最小值 $m$，$a\in\Real$。}
+  \TableBlock{42}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[57,c,m]X[43,c,m]},row{1}={7.8mm,bg=Tint,font=\heiti},
+          row{2-Z}={8.3mm}}
+      条件 & 等价的参数范围 \\
+      $\forall x\in D,\ a>f(x)$ & $a>\FillIn{12}{M}$ \\
+      $\forall x\in D,\ a<f(x)$ & $a<\FillIn{12}{m}$ \\
+      $\exists x\in D,\ a>f(x)$ & $a>\FillIn{12}{m}$ \\
+      $\exists x\in D,\ a<f(x)$ & $a<\FillIn{12}{M}$ \\
+    \end{ReviewTable}}
+  \vfil
+  \Topic{必记概念}{4. 函数的奇偶性}
+  \Subhead{（1）定义、等价形式与图象特征}
+  \Explain{若 $f$ 为奇函数或偶函数，则定义域 $D$ 关于原点对称，}
+  \Explain{即对任意 $x\in D$，都有\FillIn{10}{-x}$\in D$。}
+  \TableBlock{70.5}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[20,c,m]X[40,c,m]X[40,c,m]},
+      row{1}={8mm,bg=Tint,font=\heiti},row{2,3}={11mm},row{4}={14mm},
+      row{5}={10mm},row{6}={15mm}}
+      特征 & 偶函数 & 奇函数 \\
+      定义 & $f(-x)=\FillIn{14}{f(x)}$ & $f(-x)=\FillIn{14}{-f(x)}$ \\
+      等价式 & $f(-x)\ \FillIn{5}{-}\ f(x)=0$ & $f(-x)\ \FillIn{5}{+}\ f(x)=0$ \\
+      {$f(x)\ne0$\\时的比值} & $\dfrac{f(-x)}{f(x)}=\FillIn{8}{1}$
+                               & $\dfrac{f(-x)}{f(x)}=\FillIn{8}{-1}$ \\
+      图象 & 关于 $\FillIn{7}{y}$ 轴对称 & 关于\Word{10}{原点}对称 \\
+      {$0\in D$ 时\\的 $f(0)$} & \Word{21}{无法确定} & \FillIn{12}{0} \\
+    \end{ReviewTable}}
+  \BookLine{8.1}{定义在 $\Real$ 上，既是奇函数又是偶函数的函数为 $f(x)=\FillIn{6}{0}$。}}
+
+\newcommand{\HookSketch}{%
+  \begin{tikzpicture}[x=8.5mm,y=4.3mm,every node/.style={labeltext},
+          baseline={([yshift=-.82mm]current bounding box.center)}]
+    \draw[axis] (-3.65,0) -- (3.85,0) node[below=.44mm] {$x$};
+    \draw[axis] (0,-4.2) -- (0,4.35) node[left=.5mm] {$y$};
+    \node[below right=.36mm] at (0,0) {$O$};
+    \draw[guide,black!60] (-3.45,-3.45) -- (3.45,3.45);
+    \node[below=.45mm] at (3,2.7) {$y=ax$};
+    \ifteacher
+      \foreach \direction in {-1,1}{
+        \draw[graph,Brick,line width=.65pt] plot[domain=.26:3.55,samples=91,smooth,variable=\u]
+           ({\direction*\u},{\direction*(\u+1/\u)});
+        \draw[guide,Brick] (\direction,0) -- (\direction,{2*\direction}) -- (0,{2*\direction});
+        \fill[Brick] (\direction,{2*\direction}) circle[radius=.37mm];}
+      \node[left=.5mm,text=Brick] at (0,2) {$2s$};
+      \node[right=.5mm,text=Brick] at (0,-2) {$-2s$};
+      \node[above=.5mm,text=Brick] at (-1,0) {$-t$};
+      \node[below=.5mm,text=Brick] at (1,0) {$t$};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\SymmetryAndHook}{%
+  \Topic{必记性质}{4. 奇偶函数的运算与复合（续）}
+  \Explain{在相应定义域上判断奇偶性，填“奇”“偶”或“不定”。}
+  \TableBlock{37}{%
+    \SmallMath
+    \begin{ReviewTable}{colspec={X[10,c,m]X[10,c,m]*{4}{X[20,c,m]}},
+       row{1}={8.6mm,bg=Tint},row{2-Z}={7.6mm},column{2}={bg=Tint,font=\heiti}}
+      $f$ & $g$ & $f+g$ & $f-g$ & $fg$ & $f(g(x))$ \\
+      偶 & 偶 & \Word{11}{偶} & \Word{11}{偶} & \Word{11}{偶} & \Word{11}{偶} \\
+      偶 & 奇 & \Word{11}{不定} & \Word{11}{不定} & \Word{11}{奇} & \Word{11}{偶} \\
+      奇 & 偶 & \Word{11}{不定} & \Word{11}{不定} & \Word{11}{奇} & \Word{11}{偶} \\
+      奇 & 奇 & \Word{11}{奇} & \Word{11}{奇} & \Word{11}{偶} & \Word{11}{奇} \\
+    \end{ReviewTable}}
+  \BookLine{7.8}{表中各式均有意义。“不定”指仅凭所给条件无法确定。}
+  \vfil
+  \Topic{必背结论}{5. 函数图象的对称性}
+  \Explain{设各式中两个函数项的定义域相同，等式恒成立。}
+  \TableBlock{64}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[60,c,m]X[40,c,m]},row{1,5}={7.6mm,bg=Tint,font=\heiti},
+       row{2-4,6-8}={8.5mm},cell{2-4,6-8}{1}={bg=white}}
+     等式 & 对称中心 \\
+     $f(a-x)+f(a+x)=2b$ & \FillIn{22}{(a,b)} \\
+     $f(x)+f(a-x)=b$ & \FillIn{22}{\bigl(\dfrac a2,\dfrac b2\bigr)} \\
+     $f(a+x)+f(b-x)=c$ & \FillIn{27}{\bigl(\dfrac{a+b}2,\dfrac c2\bigr)} \\
+     等式 & 对称轴 \\
+     $f(a+x)=f(a-x)$ & $x=\FillIn{17}{a}$ \\
+     $f(x)=f(a-x)$ & $x=\FillIn{17}{\dfrac a2}$ \\
+     $f(a+x)=f(b-x)$ & $x=\FillIn{17}{\dfrac{a+b}2}$ \\
+    \end{ReviewTable}}
+  \vfil
+  \Chapter{Jade}{六}{对勾函数}
+  \BookLine{10.3}{$f(x)=ax+\dfrac bx\ (a,b>0)$，令 $t=\sqrt{\dfrac ba}$，$s=\sqrt{ab}$。}
+  \BookLine{7}{画出图象，标出各支的最值点，并用 $t,s$ 填空。\hfill\MasteryCheck}
+  \TableBlock{86.5}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[21,c,m]X[79,c,m]},row{1}={40mm},
+        row{2-6}={9mm}}
+      图象 & \HookSketch \\
+      定义域 & \FillIn{37}{(-\infty,0)\cup(0,+\infty)} \\
+      值域 & \FillIn{52}{(-\infty,-2s]\cup[2s,+\infty)} \\
+      奇偶性 & \Word{8}{奇}函数，图象关于\Word{12}{原点}对称 \\
+      递增区间 & \FillIn{25}{(-\infty,-t]} 和 \FillIn{25}{[t,+\infty)} \\
+      递减区间 & \FillIn{25}{[-t,0)} 和 \FillIn{25}{(0,t]} \\
+    \end{ReviewTable}}}
+
+\newcommand{\PowerSketch}{%
+  \begin{tikzpicture}[x=9mm,y=8mm,every node/.style={labeltext},
+          baseline={([yshift=-.82mm]current bounding box.center)}]
+    \draw[axis] (-3.4,0) -- (3.85,0) node[below=.51mm] {$x$};
+    \draw[axis] (0,-2.75) -- (0,3.4) node[left=.58mm] {$y$};
+    \node[below right=.4mm] at (0,0) {$O$};
+    \draw[guide,black!55] (0,1) -- (1,1) -- (1,0);
+    \node[left=.6mm] at (0,1) {$1$};
+    \node[below=.5mm] at (1,0) {$1$};
+    \ifteacher
+      \draw[graph,Brick] (-2.55,-2.55) -- (2.8,2.8) node[right=.42mm] {$y=x$};
+      \draw[graph,Violet] plot[domain=-1.72:1.72,samples=81] (\x,{\x*\x});
+      \node[Violet,above left=.55mm] at (-1.72,2.9584) {$y=x^2$};
+      \draw[graph,Jade] plot[domain=-1.35:1.45,samples=77] (\x,{\x*\x*\x});
+      \node[Jade,above left=.38mm] at (1.45,3.0486) {$y=x^3$};
+      \draw[graph,Amber] plot[domain=0:1.83,samples=61,variable=\u] ({\u*\u},\u);
+      \node[Amber,right=.52mm] at (3.35,1.83) {$y=\sqrt{x}$};
+      \draw[graph,blue!55!black] plot[domain=.32:3.54,samples=105] (\x,{1/\x});
+      \draw[graph,blue!55!black] plot[domain=-3.2:-.38,samples=92] (\x,{1/\x});
+      \node[blue!55!black,below=.5mm] at (-2.8,-.54) {$y=x^{-1}$};
+      \fill[Ink] (1,1) circle[radius=.32mm];
+    \fi
+  \end{tikzpicture}}
+\newcommand{\PowersAndRoots}{%
+  \Chapter{Violet}{七}{幂函数}
+  \Explain{函数 $y=\FillIn{12}{x^\alpha}$（$x$ 为自变量，$\alpha$ 为常数）叫作幂函数。}
+  \BookLine{7.5}{在同一坐标系内画出表中五个函数的图象。\hfill\MasteryCheck}
+  \BookLine{54}{\hfil\PowerSketch}
+  \TableBlock{57}{%
+    \SmallMath
+    \begin{ReviewTable}{colspec={X[15,c,m]X[20,c,m]X[20,c,m]X[20,c,m]X[25,c,m]},
+      row{1}={8.6mm,bg=Tint,font=\heiti},row{2-6}={10.4mm}}
+      $y$ & 定义域 & 值域 & 奇偶性 & 单调性 \\
+      $x$ & \FillIn{13}{\Real} & \FillIn{13}{\Real} & \Word{13}{奇} & \Word{13}{递增} \\
+      $x^2$ & \FillIn{13}{\Real} & \FillIn{16}{[0,+\infty)} & \Word{13}{偶} & 见下方 \\
+      $x^3$ & \FillIn{13}{\Real} & \FillIn{13}{\Real} & \Word{13}{奇} & \Word{13}{递增} \\
+      $\sqrt{x}$ & \FillIn{16}{[0,+\infty)} & \FillIn{16}{[0,+\infty)} & \Word{16}{非奇非偶} & \Word{13}{递增} \\
+      $x^{-1}$ & \FillIn{16}{\Real\setminus\{0\}} & \FillIn{16}{\Real\setminus\{0\}} & \Word{13}{奇} & 见下方 \\
+    \end{ReviewTable}}
+  \BookLine{7.4}{（1）$y=x^2$ 在 $(-\infty,0]$ 上\Word{9}{递减}，在 $[0,+\infty)$ 上\Word{9}{递增}。}
+  \Explain{（2）$y=x^{-1}$ 在 $(-\infty,0)$ 和 $(0,+\infty)$ 上都\Word{9}{递减}。}
+  \Explain{（3）所有幂函数的图象都经过点\FillIn{14}{(1,1)}。}
+  \vfil
+  \Chapter{Amber}{八}{指数函数}
+  \Topic{必背公式}{1. 根式与指数幂}
+  \Explain{设 $n\in\Many_+$ 且 $n>1$，在实数范围内讨论。}
+  \TableBlock{64}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[22,c,m]X[78,l,m]},column{2}={leftsep=1.7mm},
+      row{1}={24mm},row{2}={20mm},row{3}={19mm}}
+      {根式与\\根指数} &
+        {$\sqrt[n]{a}$ 中，$n$ 是根指数，$a$ 是\Word{16}{被开方数}。\\[.7mm]
+         $\sqrt[n]{a^n}=\begin{cases}\FillIn{10}{a},&n\text{ 为奇数},\\
+                               \FillIn{10}{|a|},&n\text{ 为偶数}.\end{cases}$
+         \quad $(\sqrt[n]{a})^n=\FillIn{7}{a}$} \\
+      {分数\\指数幂} &
+        {当 $a>0$，$m\in\Many_+$ 时，写成根式。\\[1.3mm]
+         $a^{m/n}=\FillIn{17}{\sqrt[n]{a^m}}$，$a^{-m/n}=\FillIn{18}{\dfrac{1}{\sqrt[n]{a^m}}}$} \\
+      {运算\\性质} &
+        {设 $a,b>0$，$r,s\in\Real$，则 $a^r a^s=\FillIn{12}{a^{r+s}}$，\\[1mm]
+          $(a^r)^s=\FillIn{13}{a^{rs}}$，$(ab)^r=\FillIn{14}{a^r b^r}$。} \\
+    \end{ReviewTable}}
+  \Explain{当 $n$ 为偶数时，$\sqrt[n]{a}$ 有意义的条件为 $a\ \FillIn{6}{\ge}\ 0$。}}
+
+\newcommand{\BaseSketch}[2]{%
+  \begin{tikzpicture}[x=4.7mm,y=4.65mm,every node/.style={labeltext},
+     baseline={([yshift=-.83mm]current bounding box.center)}]
+    \ifnum#1=0
+      \draw[axis] (-3.2,0) -- (3.25,0) node[below=.53mm] {$x$};
+      \draw[axis] (0,-.88) -- (0,4.32) node[left=.57mm] {$y$};
+      \draw[line width=.38pt] (0,1) -- (.13,1);
+      \node[below left=.4mm] at (0,0) {$O$};
+      \ifteacher
+        \draw[guide,black!50] (-2.75,1) -- (2.75,1);
+        \draw[graph,Brick,line width=.7pt] plot[domain=-2.93:1.98,samples=61,variable=\u]
+             ({#2*\u},{pow(2,\u)});
+        \fill[Brick] (0,1) circle[radius=.38mm];
+        \ifnum#2=1
+          \node[above left=.4mm,text=Brick] at (0,1) {$(0,1)$};
+        \else
+          \node[above right=.4mm,text=Brick] at (0,1) {$(0,1)$};
+        \fi
+      \else
+         \node[left=.53mm] at (0,1) {$1$};
+      \fi
+    \else
+      \draw[axis] (-1.5,0) -- (4.9,0) node[below=.5mm] {$x$};
+      \draw[axis] (0,-2.75) -- (0,2.85) node[left=.5mm] {$y$};
+      \draw[line width=.38pt] (1,0) -- (1,.13);
+      \node[below left=.45mm] at (0,0) {$O$};
+      \ifteacher
+        \draw[guide,black!50] (1,-2.42) -- (1,2.42);
+        \draw[graph,Brick,line width=.7pt] plot[domain=-2.54:2.14,samples=71,variable=\u]
+            ({pow(2,\u)},{#2*\u});
+        \fill[Brick] (1,0) circle[radius=.38mm];
+        \ifnum#2=1
+          \node[below right=.43mm,text=Brick] at (1,0) {$(1,0)$};
+        \else
+          \node[above right=.43mm,text=Brick] at (1,0) {$(1,0)$};
+        \fi
+      \else
+         \node[below=.48mm] at (1,0) {$1$};
+      \fi
+    \fi
+  \end{tikzpicture}}
+\newcommand{\ExponentsAndLogs}{%
+  \Theme{Amber}
+  \Topic{必记性质}{2. 指数函数的图象与性质}
+  \Explain{作出 $y=a^x$ 的示意图，标明定点，并补全下表。}
+  \TableBlock{98}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[21,c,m]X[39.5,c,m]X[39.5,c,m]},
+       row{1}={7.7mm,bg=Tint},row{2}={28mm},row{3-9}={8.6mm}}
+      底数 & $a>1$ & $0<a<1$ \\
+      图象 & \BaseSketch{0}{1} & \BaseSketch{0}{-1} \\
+      定义域 & \SetCell[c=2]{c} \FillIn{21}{\Real} & \\
+      值域 & \SetCell[c=2]{c} \FillIn{25}{(0,+\infty)} & \\
+      定点 & \SetCell[c=2]{c} \FillIn{22}{(0,1)} & \\
+      单调性 & \Word{13}{递增} & \Word{13}{递减} \\
+      $x>0$ & $a^x\ \FillIn{6}{>}\ 1$ & $0<a^x\ \FillIn{6}{<}\ 1$ \\
+      $x=0$ & \SetCell[c=2]{c} $a^x=\FillIn{9}{1}$ & \\
+      $x<0$ & $0<a^x\ \FillIn{6}{<}\ 1$ & $a^x\ \FillIn{6}{>}\ 1$ \\
+    \end{ReviewTable}}
+  \BookLine{9.8}{$y=a^x$ 与 $y=\bigl(\dfrac1a\bigr)^x$ 的图象关于 $\FillIn{7}{y}$ 轴对称。}
+  \vfil
+  \Chapter{Jade}{九}{对数函数}
+  \Topic{必背公式}{1. 对数的定义、性质与运算}
+  \Explain{设 $a>0$ 且 $a\ne1$，$M,N>0$，$r\in\Real$。}
+  \TableBlock{103}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[20,c,m]X[80,l,m]},column{2}={leftsep=1.7mm,rightsep=.8mm},
+       row{1}={16mm},row{2}={17mm},row{3}={26mm},row{4}={17mm},row{5}={25mm}}
+      定义 & {$a^x=N\iff x=\FillIn{16}{\log_a N}$。其中 $a$ 称为\Word{11}{底数}，\\
+               $N$ 称为\Word{11}{真数}，零和负数没有实数对数。} \\
+      {基本\\性质} & {$\log_a 1=\FillIn{7}{0}$，$\log_a a=\FillIn{7}{1}$，\\[1mm]
+        $a^{\log_a N}=\FillIn{8}{N}$，$\log_a a^r=\FillIn{8}{r}$。} \\
+      {运算\\法则} & {$\log_a(MN)=\FillIn{34}{\log_a M+\log_a N}$，\\[1.2mm]
+        $\log_a\dfrac{M}{N}=\FillIn{34}{\log_a M-\log_a N}$，\\[1.2mm]
+        $\log_a M^r=\FillIn{29}{r\log_a M}$。} \\
+      {换底\\公式} & {$b>0$，$c>0$ 且 $c\ne1$。\\[.6mm]
+        $\log_a b=\FillIn{15}{\dfrac{\log_c b}{\log_c a}}$，$\log_a c\cdot\log_c a=\FillIn{7}{1}$。} \\
+      推论 & {另设 $b\ne1$，则 $\log_a b\cdot\log_b c\cdot\log_c a=\FillIn{6}{1}$。\\[1.25mm]
+        对任意 $b>0$，$m,n\in\Real$，$m\ne0$，有\\[.6mm]
+        $\log_{a^m} b^n=\FillIn{13}{\dfrac nm}\log_a b$。} \\
+    \end{ReviewTable}}}
+
+\newcommand{\LogGraphsAndZeros}{%
+  \Theme{Jade}
+  \Topic{必记性质}{2. 对数函数的图象与性质}
+  \Explain{作出 $y=\log_a x$ 的示意图，标明定点，并补全下表。}
+  \TableBlock{101}{%
+    \FitMath
+    \begin{ReviewTable}{colspec={X[21,c,m]X[39.5,c,m]X[39.5,c,m]},
+       row{1}={7.7mm,bg=Tint},row{2}={30mm},row{3-9}={8.8mm}}
+      底数 & $a>1$ & $0<a<1$ \\
+      图象 & \BaseSketch{1}{1} & \BaseSketch{1}{-1} \\
+      定义域 & \SetCell[c=2]{c} \FillIn{25}{(0,+\infty)} & \\
+      值域 & \SetCell[c=2]{c} \FillIn{21}{\Real} & \\
+      定点 & \SetCell[c=2]{c} \FillIn{22}{(1,0)} & \\
+      单调性 & \Word{13}{递增} & \Word{13}{递减} \\
+      $x>1$ & $\log_a x\ \FillIn{7}{>}\ 0$ & $\log_a x\ \FillIn{7}{<}\ 0$ \\
+      $x=1$ & \SetCell[c=2]{c} $\log_a x=\FillIn{9}{0}$ & \\
+      $0<x<1$ & $\log_a x\ \FillIn{7}{<}\ 0$ & $\log_a x\ \FillIn{7}{>}\ 0$ \\
+    \end{ReviewTable}}
+  \BookLine{9.5}{（1）$y=\log_a x$ 与 $y=\log_{1/a}x$ 的图象关于 $\FillIn{7}{x}$ 轴对称。}
+  \Explain{（2）$y=\log_a x$ 与 $y=a^x$ 互为\Word{13}{反函数}，它们的图象}
+  \Explain{\hspace{2em}关于直线\FillIn{16}{y=x}对称。}
+  \vfil
+  \Chapter{Violet}{十}{函数应用}
+  \Topic{必记概念}{1. 函数的零点}
+  \BookLine{8.2}{若 $f(x_0)=\FillIn{7}{0}$，则实数 $x_0$ 是函数 $f$ 的一个零点。}
+  \Explain{方程 $f(x)=0$ 的实根，就是函数 $y=f(x)$ 的图象与}
+  \Explain{$x$ 轴交点的\Word{14}{横坐标}。}
+  \vfil
+  \Topic{必背结论}{2. 函数零点存在定理}
+  \BookLine{8.2}{设 $a<b$，$f$ 在 $[a,b]$ 上的图象是一条\Word{19}{连续不断}的曲线。}
+  \BookLine{8.4}{若 $f(a)f(b)\ \FillIn{6}{<}\ 0$，则在区间 $\FillIn{16}{(a,b)}$ 内至少存在}
+  \Explain{一个实数 $c$，使得 $f(c)=\FillIn{7}{0}$。}
+  \BookLine{8.4}{若 $f$ 在 $[a,b]$ 上还严格单调，则区间 $(a,b)$ 内恰有}
+  \Explain{\Word{7}{一}个零点。}
+  \BookLine{8.3}{若 $f(a)f(b)>0$，能否断定 $(a,b)$ 内没有零点？\Word{10}{不能}。}
+  \BookLine{8.4}{例如 $f(x)=x^2-1$，则 $f(-2)f(2)=\FillIn{8}{9}$，而}
+  \Explain{函数在 $(-2,2)$ 内的零点为\FillIn{18}{-1,\ 1}。}}
+
+\newcommand{\RootAxes}[3]{%
+  \draw[axis] (#1,0) -- (#2,0) node[below=.52mm] {$x$};
+  \draw[axis] (0,-5.8) -- (0,9.3) node[#3] {$y$};}
+\newcommand{\RootCurve}[2][]{%
+  \draw[graph,#1] ({#2-6.45},6.1) parabola bend (#2,-2.75) ({#2+6.45},6.1);}
+\newcommand{\RootMark}[2]{%
+  \draw[line width=.4pt] (#1,0) -- (#1,.6) node[above=.2mm] {$#2$};}
+\newcommand{\RootSketch}[1]{%
+  \begin{tikzpicture}[x=1.05mm,y=1.06mm,every node/.style={labeltext},
+                      baseline={([yshift=-.88mm]current bounding box.center)}]
+    \ifcase#1\or
+      \RootCurve{-5.5}
+      \RootAxes{-14.3}{7.5}{left=.62mm}
+      \node[below left=.48mm] at (-9.1,0) {$x_1$};
+      \node[above left=.2mm] at (-1.9,0) {$x_2$};
+      \node[below right=.2mm] at (0,0) {$O$};
+      \RootMark{3}{m}
+    \or
+      \RootCurve{0}
+      \RootAxes{-10}{10}{right=.62mm}
+      \node[above left=.2mm] at (0,0) {$O$};
+      \node[below left=.48mm] at (-3.6,0) {$x_1$};
+      \node[below right=.48mm] at (3.6,0) {$x_2$};
+      \RootMark{-7.4}{m}
+    \or
+      \RootCurve{-7.15}
+      \RootAxes{-14.5}{6.1}{right=.62mm}
+      \node[below left=.48mm] at (-10.75,0) {$x_1$};
+      \node[below right=.48mm] at (-3.55,0) {$x_2$};
+      \node[below right=.2mm] at (0,0) {$O$};
+      \RootMark{-7.15}{m}
+    \or
+      \RootCurve{0}
+      \RootAxes{-9}{10}{right=.62mm}
+      \node[above left=.2mm] at (0,0) {$O$};
+      \node[below left=.48mm] at (-3.6,0) {$x_1$};
+      \node[below right=.48mm] at (3.6,0) {$x_2$};
+      \RootMark{-6.7}{m}\RootMark{6.7}{n}
+    \or
+      \RootCurve{-16}
+      \RootCurve[dash pattern=on .68mm off .64mm]{-5}
+      \RootAxes{-23.3}{6.6}{left=.62mm}
+      \node[below right=.2mm] at (0,0) {$O$};
+      \RootMark{-16}{m}\RootMark{-5}{n}
+    \fi
+  \end{tikzpicture}}
+
+\newcommand{\RootsAndAngles}{%
+  \Theme{Violet}
+  \Topic{必背结论}{3. 一元二次方程根的分布}
+  \BookLine{8.4}{设 $f(x)=ax^2+bx+c$，$a>0$，$\Delta=b^2-4ac$，$m<n$。}
+  \BookLine{9.6}{记 $h=-\dfrac b{2a}$。用 $h,\Delta$ 和函数值补全各行充要条件。}
+  \TableBlock{125}{%
+    \SmallMath
+    \begin{ReviewTable}{colspec={X[26,c,m]X[35,c,m]X[39,c,m]},
+      row{1}={7.5mm,bg=Tint,font=\heiti},row{2,3}={21.5mm},row{4}={19.5mm},
+      row{5}={23.5mm},row{6}={21mm},cell{2-Z}{1}={font=\songti}}
+      根的分布 & 图象 & 充要条件 \\
+      $x_1<x_2<m$ & \RootSketch{1} &
+        {$\Delta\ \FillIn{5}{>}\ 0$\\ $h\ \FillIn{5}{<}\ m$\\
+          $f(m)\ \FillIn{5}{>}\ 0$} \\
+      $m<x_1<x_2$ & \RootSketch{2} &
+        {$\Delta\ \FillIn{5}{>}\ 0$\\ $h\ \FillIn{5}{>}\ m$\\
+          $f(m)\ \FillIn{5}{>}\ 0$} \\
+      $x_1<m<x_2$ & \RootSketch{3} & $f(m)\ \FillIn{5}{<}\ 0$ \\
+      {$x_1<x_2$\\两根都在\\$(m,n)$ 内} & \RootSketch{4} &
+        {$\Delta\ \FillIn{5}{>}\ 0$，$h\in\FillIn{13}{(m,n)}$\\[1mm]
+          $f(m)\ \FillIn{5}{>}\ 0$\\ $f(n)\ \FillIn{5}{>}\ 0$} \\
+      {两根中恰有\\一个在 $(m,n)$\\内，且两端点\\均不是根} &
+        \RootSketch{5} & $f(m)f(n)\ \FillIn{5}{<}\ 0$ \\
+    \end{ReviewTable}}
+  \Explain{末行图中的实线和虚线表示两种不同情形。}
+  \vfil
+  \Chapter{Amber}{十一}{三角函数}
+  \Topic{必背公式}{1. 弧度制}
+  \BookLine{10.5}{\hfil$\alpha\ \mathrm{rad}=\bigl(\FillIn{16}{\dfrac{180\alpha}{\pi}}\bigr)^\circ$，
+    \quad$n^\circ=\FillIn{16}{\dfrac{n\pi}{180}}\ \mathrm{rad}$。}
+  \Explain{设扇形的圆心角为 $\alpha$ 弧度，$0<\alpha<2\pi$，半径为 $R$。}
+  \BookLine{10}{弧长 $l=\FillIn{11}{\alpha R}$，面积 $S=\FillIn{14}{\dfrac12\alpha R^2}=\FillIn{14}{\dfrac12 lR}$。}
+  \vfil
+  \Topic{必记概念}{2. 任意角的三角函数}
+  \Explain{（1）若角 $\alpha$ 的终边与单位圆交于点 $P(x,y)$，则}
+  \BookLine{9.5}{\hfil$\sin\alpha=\FillIn{10}{y}$，$\cos\alpha=\FillIn{10}{x}$，
+     $\tan\alpha=\FillIn{10}{\dfrac yx}\ (x\ne0)$。}
+  \Explain{（2）若角 $\alpha$ 的终边上有异于原点的点 $P(x,y)$，令}
+  \BookLine{8.3}{\hspace{2em}$r=|OP|=\FillIn{21}{\sqrt{x^2+y^2}}$，则}
+  \BookLine{9.5}{\hfil$\sin\alpha=\FillIn{10}{\dfrac yr}$，$\cos\alpha=\FillIn{10}{\dfrac xr}$，
+     $\tan\alpha=\FillIn{10}{\dfrac yx}\ (x\ne0)$。}}
+
+
+\newcommand{\Quadrants}[5]{%
+  \begin{tikzpicture}[x=1.18mm,y=1.22mm,every node/.style={labeltext}]
+    \draw[axis] (-10.5,0) -- (11.2,0) node[below=.55mm] {$x$};
+    \draw[axis] (0,-8) -- (0,8.6) node[left=.65mm] {$y$};
+    \node[below left=.28mm] at (0,0) {$O$};
+    \begin{scope}[every node/.style={text=Rose,font=\Type{10}{11}}]
+      \node at (5,3.7) {\FillIn{5.2}{#2}};
+      \node at (-5,3.7) {\FillIn{5.2}{#3}};
+      \node at (-5,-3.7) {\FillIn{5.2}{#4}};
+      \node at (5,-3.7) {\FillIn{5.2}{#5}};
+    \end{scope}
+    \node[font=\Type{10.2}{11}] at (0,-10.7) {$#1\alpha$};
+  \end{tikzpicture}}
+\newcommand{\SpecialAngles}{%
+  \TableBlock{46.5}{%
+    \Type{9.6}{12}%
+    \begin{ReviewTable}{
+      colspec={X[12,c,m]*{5}{X[8.5,c,m]}*{4}{X[11.375,c,m]}},
+      row{1}={7.3mm,bg=Tint},row{2-Z}={11mm}
+    }
+      度数 & $0^\circ$ & $30^\circ$ & $45^\circ$ & $60^\circ$ & $90^\circ$
+           & $120^\circ$ & $135^\circ$ & $150^\circ$ & $180^\circ$ \\
+      弧度数 & $0$ & \FillIn{5.6}{\dfrac\pi6} & $\dfrac\pi4$
+             & \FillIn{5.6}{\dfrac\pi3} & \FillIn{5.6}{\HalfPi}
+             & \FillIn{7.4}{\dfrac{2\pi}3} & \FillIn{7.4}{\dfrac{3\pi}4}
+             & \FillIn{7.4}{\dfrac{5\pi}6} & $\pi$ \\
+      正弦值 & \FillIn{5.6}{0} & $\dfrac12$ & \FillIn{5.6}{\dfrac{\sqrt2}2}
+             & \FillIn{5.6}{\dfrac{\sqrt3}2} & \FillIn{5.6}{1}
+             & \FillIn{7.4}{\dfrac{\sqrt3}2} & \FillIn{7.4}{\dfrac{\sqrt2}2}
+             & \FillIn{7.4}{\dfrac12} & \FillIn{7.4}{0} \\
+      余弦值 & \FillIn{5.6}{1} & \FillIn{5.6}{\dfrac{\sqrt3}2}
+             & \FillIn{5.6}{\dfrac{\sqrt2}2} & $\dfrac12$ & \FillIn{5.6}{0}
+             & \FillIn{7.4}{-\dfrac12} & \FillIn{7.4}{-\dfrac{\sqrt2}2}
+             & \FillIn{7.4}{-\dfrac{\sqrt3}2} & \FillIn{7.4}{-1} \\
+      正切值 & \FillIn{5.6}{0} & \FillIn{5.6}{\dfrac{\sqrt3}3} & $1$
+             & \FillIn{5.6}{\sqrt3} & \FillIn{5.6}{\text{无}}
+             & \FillIn{7.4}{-\sqrt3} & \FillIn{7.4}{-1}
+             & \FillIn{7.4}{-\dfrac{\sqrt3}3} & \FillIn{7.4}{0} \\
+    \end{ReviewTable}}}
+\newcommand{\BasicIdentities}{%
+  \TableBlock{34}{%
+    \Type{10.1}{14}%
+    \begin{ReviewTable}{
+      colspec={X[19,c,m]X[45,c,m]X[36,c,m]},
+      row{1}={7.2mm,font=\heiti,bg=Tint},row{2}={12mm},row{3}={15.7mm}
+    }
+      关系 & 基本关系式 & 成立条件 \\
+      平方关系 & $\sin^2\alpha+\FillIn{14}{\cos^2\alpha}=1$ & $\alpha\in\Real$ \\
+      商数关系 & $\tan\alpha=\FillIn{18}{\dfrac{\sin\alpha}{\cos\alpha}}$
+        & {$\alpha\ne\FillIn{20}{k\pi+\HalfPi}$\\$(\IntegerK)$} \\
+    \end{ReviewTable}}}
+\newcommand{\ReductionTable}{%
+  \TableBlock{58.5}{%
+    \Type{9.8}{14.5}\CompactMath%
+    \begin{ReviewTable}{
+      colspec={X[10,c,m]*{6}{X[15,c,m]}},
+      row{1}={8mm,bg=Tint},row{2}={14.5mm},row{3,4}={11mm},
+      row{5}={13.5mm},row{6}={10mm}
+    }
+      公式 & 一 & 二 & 三 & 四 & 五 & 六 \\
+      角 & {$2k\pi+\alpha$\\$(\IntegerK)$} & $\pi+\alpha$ & $-\alpha$ & $\pi-\alpha$
+         & $\HalfPi-\alpha$ & $\HalfPi+\alpha$ \\
+      正弦 & $\sin\alpha$ & \FillIn{10.4}{-\sin\alpha} & \FillIn{10.4}{-\sin\alpha}
+           & \FillIn{10.4}{\sin\alpha} & \FillIn{10.4}{\cos\alpha} & \FillIn{10.4}{\cos\alpha} \\
+      余弦 & \FillIn{10.4}{\cos\alpha} & \FillIn{10.4}{-\cos\alpha} & $\cos\alpha$
+           & \FillIn{10.4}{-\cos\alpha} & \FillIn{10.4}{\sin\alpha} & \FillIn{10.4}{-\sin\alpha} \\
+      正切 & \FillIn{10.4}{\tan\alpha} & $\tan\alpha$ & \FillIn{10.4}{-\tan\alpha}
+           & \FillIn{10.4}{-\tan\alpha} & \FillIn{10.4}{\dfrac{\cos\alpha}{\sin\alpha}}
+           & \FillIn{10.4}{-\dfrac{\cos\alpha}{\sin\alpha}} \\
+      口诀 & \SetCell[c=6]{c} 奇\FillIn{7}{\text{变}}偶\FillIn{11}{\text{不变}}，
+             符号看\FillIn{12}{\text{象限}} & & & & & \\
+    \end{ReviewTable}}}
+
+\newcommand{\TrigValues}{%
+  \Topic{必背结论}{3. 三角函数值的符号}
+  \Explain{在各象限内填入相应的符号“$+$”或“$-$”。}
+  \BookLine{29}{\hspace{2.5mm}\Quadrants{\sin}{+}{+}{-}{-}\hfill
+    \Quadrants{\cos}{+}{-}{-}{+}\hfill\Quadrants{\tan}{+}{-}{+}{-}\hspace{2.5mm}}
+  \BookLine{7.5}{一全正，二\Word{10}{正弦}、三\Word{10}{正切}、四\Word{10}{余弦}为正。}
+  \vfil
+  \Topic{必背结论}{4. 特殊角的三角函数值}
+  \Explain{填写弧度数和三角函数值，不存在的填“无”。}
+  \SpecialAngles
+  \BookLine{10.6}{\hfil$\sin15^\circ=\cos75^\circ=\FillIn{15}{\dfrac{\sqrt6-\sqrt2}{4}}$，
+    \quad$\tan15^\circ=\FillIn{15}{2-\sqrt3}$。}
+  \BookLine{10.6}{\hfil$\sin75^\circ=\cos15^\circ=\FillIn{15}{\dfrac{\sqrt6+\sqrt2}{4}}$，
+    \quad$\tan75^\circ=\FillIn{15}{2+\sqrt3}$。}
+  \vfil
+  \Topic{必背公式}{5. 同角三角函数的基本关系}
+  \Gap
+  \BasicIdentities
+  \vfil
+  \Topic{必背公式}{6. 诱导公式}
+  \Explain{用 $\alpha$ 的三角函数表示各式，等式两边均须有意义。}
+  \Explain{正切行的最后两格用 $\sin\alpha$ 和 $\cos\alpha$ 的比表示。}
+  \ReductionTable}
+
+\newcommand{\WaveGraph}[1]{%
+  \begin{tikzpicture}[x=6mm,y=7.3mm,baseline={([yshift=-.82mm]current bounding box.center)},
+                      every node/.style={inner sep=0pt,outer sep=0pt,font=\Type{7.9}{8.5}}]
+    \draw[guide,black!38] (0,1) -- (4,1) (0,-1) -- (4,-1);
+    \draw[axis] (-.74,0) -- (4.74,0) node[below=.63mm] {$x$};
+    \draw[axis] (0,-1.53) -- (0,1.58) node[left=.65mm] {$y$};
+    \foreach \tick in {1,2,3,4}
+      \draw[line width=.4pt] (\tick,0) -- (\tick,.09);
+    \foreach \tick in {-1,1}
+      \draw[line width=.4pt] (.09,\tick) -- (0,\tick) node[left=.49mm] {$\tick$};
+    \ifteacher
+      \draw[graph,Brick,line width=.72pt]
+        plot[domain=0:4,samples=101,smooth] (\x,{sin(90*(\x+#1))});
+      \foreach \tick in {0,1,2,3,4}
+        \fill[Brick] (\tick,{sin(90*(\tick+#1))}) circle[radius=.33mm];
+    \fi
+    \node[below left=.38mm] at (0,0) {$O$};
+    \ifnum#1=0
+      \node[below=.68mm] at (1,0) {$\tfrac{\pi}{2}$};
+      \node[above right=.48mm] at (2,0) {$\pi$};
+      \node[above=.75mm] at (3,0) {$\tfrac{3\pi}{2}$};
+      \node[above=.72mm] at (4,0) {$2\pi$};
+    \else
+      \node[below left=.45mm] at (1,0) {$\tfrac{\pi}{2}$};
+      \node[above=.75mm,xshift=-.6mm] at (2,0) {$\pi$};
+      \node[above left=.43mm] at (3,0) {$\tfrac{3\pi}{2}$};
+      \node[below=.65mm] at (4,0) {$2\pi$};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\WaveTable}{%
+  \TableBlock{120.5}{%
+    \Type{9.55}{14}\CompactMath%
+    \begin{ReviewTable}{
+      colspec={X[6,c,m]X[16,c,m]X[39,c,m]X[39,c,m]},
+      column{1,2}={font=\heiti\Type{9.5}{13}},
+      row{1}={7.35mm,bg=Tint},row{2}={28mm},row{3-6}={7.5mm},
+      row{7-12}={9.8mm},cell{7-10}{3,4}={font=\Type{9.2}{12}\CompactMath}
+    }
+      \SetCell[c=2]{c} 函数 & & $y=\sin x$ & $y=\cos x$ \\
+      \SetCell[c=2]{c} 图象 & & \WaveGraph{0} & \WaveGraph{1} \\
+      \SetCell[c=2]{c} 定义域 & & \FillIn{14}{\Real} & \FillIn{14}{\Real} \\
+      \SetCell[c=2]{c} 值域 & & \FillIn{18}{[-1,1]} & \FillIn{18}{[-1,1]} \\
+      \SetCell[c=2]{c} 奇偶性 & & \FillIn{7}{\text{奇}}函数 & \FillIn{7}{\text{偶}}函数 \\
+      \SetCell[c=2]{c} 最小正周期 & & \FillIn{14}{2\pi} & \FillIn{14}{2\pi} \\
+      \SetCell[r=2]{c} {单\\调\\性} & 增区间 &
+        \FillIn{32}{[2k\pi-\HalfPi,2k\pi+\HalfPi]} &
+        \FillIn{32}{[2k\pi-\pi,2k\pi]} \\
+      & 减区间 & \FillIn{32}{[2k\pi+\HalfPi,2k\pi+\dfrac{3\pi}2]}
+        & \FillIn{32}{[2k\pi,2k\pi+\pi]} \\
+      \SetCell[r=2]{c} {最\\值} & 最大值 &
+        $x=\FillIn{14}{2k\pi+\HalfPi},\ y=\FillIn{6}{1}$ &
+        $x=\FillIn{14}{2k\pi},\ y=\FillIn{6}{1}$ \\
+      & 最小值 & $x=\FillIn{14}{2k\pi+\dfrac{3\pi}2},\ y=\FillIn{6}{-1}$ &
+        $x=\FillIn{14}{2k\pi+\pi},\ y=\FillIn{6}{-1}$ \\
+      \SetCell[r=2]{c} {对\\称\\性} & 对称中心 &
+        \FillIn{23}{(k\pi,0)} & \FillIn{23}{(k\pi+\HalfPi,0)} \\
+      & 对称轴 & $x=\FillIn{20}{k\pi+\HalfPi}$ & $x=\FillIn{20}{k\pi}$ \\
+    \end{ReviewTable}}}
+\newcommand{\PhaseTable}{%
+  \TableBlock{95.7}{%
+    \Type{9.9}{15.8}\CompactMath%
+    \begin{ReviewTable}{
+      colspec={X[19,c,m]X[40.5,c,m]X[40.5,c,m]},
+      row{1-3}={7.6mm},row{1}={bg=Tint},row{4}={10.5mm},row{5}={20mm},
+      row{6-9}={11.2mm},cell{5}{2}={l,font=\Type{9.8}{17}},
+      cell{8,9}{1}={font=\heiti\Type{9.15}{12.8}}
+    }
+      函数 & $y=A\sin(\Phase)$ & $y=A\cos(\Phase)$ \\
+      定义域 & \SetCell[c=2]{c} \FillIn{21}{\Real} & \\
+      值域 & \SetCell[c=2]{c} \FillIn{30}{[-|A|,|A|]} & \\
+      周期性 & \SetCell[c=2]{c} 最小正周期 $T=\FillIn{20}{\dfrac{2\pi}{|\omega|}}$ & \\
+      单调性 & \SetCell[c=2]{l}
+        {\hspace{1.8mm}设相应的基本函数在区间 $I$ 上单调递增。\\
+         \hspace{1.8mm}当 $u\in I$ 时，若 $A\omega>0$，则函数关于 $x$ 单调\FillIn{10}{\text{递增}}；\\
+         \hspace{1.8mm}若 $A\omega<0$，则函数关于 $x$ 单调\FillIn{10}{\text{递减}}。} & \\
+      为奇函数 & $\varphi=\FillIn{20}{k\pi}$ & $\varphi=\FillIn{20}{k\pi+\HalfPi}$ \\
+      为偶函数 & $\varphi=\FillIn{20}{k\pi+\HalfPi}$ & $\varphi=\FillIn{20}{k\pi}$ \\
+      {对称轴\\$x=x_0$} & $u_0=\FillIn{20}{k\pi+\HalfPi}$ & $u_0=\FillIn{20}{k\pi}$ \\
+      {对称中心\\$(x_0,0)$} & $u_0=\FillIn{20}{k\pi}$ & $u_0=\FillIn{20}{k\pi+\HalfPi}$ \\
+    \end{ReviewTable}}}
+\newcommand{\SineAndCosine}{%
+  \Topic{必记性质}{7. 正弦函数、余弦函数的图象与性质}
+  \BookLine{7.8}{在 $[0,2\pi]$ 上作图，填写函数在整个定义域上的性质。}
+  \WaveTable
+  \vfil
+  \Topic{必记性质}{8. 正弦型函数、余弦型函数的性质}
+  \BookLine{7.6}{设 $A\ne0$，$\omega\ne0$，$u=\Phase$，$u_0=\omega x_0+\varphi$。}
+  \PhaseTable
+  \BookLine{7.4}{\Hint{约定}本页各题中，$\IntegerK$。}}
+
+\newcommand{\TangentGraph}{%
+  \begin{tikzpicture}[x=9.2mm,y=4.15mm,baseline={([yshift=-.78mm]current bounding box.center)},
+                      every node/.style={inner sep=0pt,outer sep=0pt,font=\Type{8.7}{9}}]
+    \draw[axis] (-3.65,0) -- (3.65,0) node[below=.55mm] {$x$};
+    \draw[axis] (0,-3.12) -- (0,3.17) node[left=.6mm] {$y$};
+    \foreach \tick in {-1,1}
+      \draw[line width=.35pt] (.075,\tick) -- (0,\tick) node[left=.46mm] {$\tick$};
+    \foreach \tick in {-3,-2,-1,1,2,3}
+      \draw[line width=.39pt] (\tick,0) -- (\tick,.115);
+    \ifteacher
+      \foreach \asymptote in {-3,-1,1,3}
+        \draw[guide,Brick] (\asymptote,-3.05) -- (\asymptote,3.05);
+      \foreach \branch in {-1,0,1}
+        \draw[graph,Brick,line width=.72pt] plot[domain=-3.04:3.04,samples=83,smooth,variable=\ordinate]
+          ({2*\branch+atan(\ordinate)/90},\ordinate);
+    \fi
+    \node[below right=.4mm] at (0,0) {$O$};
+    \node[above left=.45mm] at (-2,0) {$-\pi$};
+    \node[above left=.45mm] at (2,0) {$\pi$};
+    \node[below left=.5mm] at (-3,0) {$-\dfrac{3\pi}{2}$};
+    \node[below left=.5mm] at (-1,0) {$-\HalfPi$};
+    \node[below left=.5mm] at (1,0) {$\HalfPi$};
+    \node[below left=.5mm] at (3,0) {$\dfrac{3\pi}{2}$};
+  \end{tikzpicture}}
+\newcommand{\TangentTable}{%
+  \TableBlock{76.5}{%
+    \Type{9.8}{13.6}\CompactMath%
+    \begin{ReviewTable}{
+      colspec={X[22,c,m]X[78,c,m]},
+      row{1}={10mm},row{2-4}={6.7mm},row{5}={29mm},
+      row{6}={8.9mm},row{7}={8.9mm}
+    }
+      定义域 & $\{x\in\Real\mid \forall\,\IntegerK,\ x\ne\FillIn{22}{\HalfPi+k\pi}\}$ \\
+      值域 & \FillIn{20}{\Real} \\
+      最小正周期 & $T=\FillIn{14}{\pi}$ \\
+      奇偶性 & \FillIn{9}{\text{奇}}函数 \\
+      图象 & \TangentGraph \\
+      单调性 & 在每个区间 $\FillIn{28}{\bigl(k\pi-\HalfPi,k\pi+\HalfPi\bigr)}$ 上单调\FillIn{8}{\text{递增}} \\
+      对称中心 & \FillIn{24}{\bigl(\dfrac{k\pi}{2},0\bigr)} \\
+    \end{ReviewTable}}}
+
+\newcommand{\TrigIdentityTable}{%
+  \TableBlock{65}{%
+    \SmallMath
+    \begin{ReviewTable}{colspec={X[18,c,m]X[82,l,m]},column{2}={leftsep=1.5mm,rightsep=.6mm},
+       row{1}={22.5mm},row{2}={20.7mm},row{3}={21.8mm}}
+      {两角和\\与差的\\公式} &
+       {$\sin(\alpha\pm\beta)=\FillIn{40}{\sin\alpha\cos\beta\pm\cos\alpha\sin\beta}$，\\[.6mm]
+        $\cos(\alpha\pm\beta)=\FillIn{40}{\cos\alpha\cos\beta\mp\sin\alpha\sin\beta}$，\\[.6mm]
+        $\tan(\alpha\pm\beta)=\FillIn{40}{\dfrac{\tan\alpha\pm\tan\beta}{1\mp\tan\alpha\tan\beta}}$。} \\
+      {辅助角\\公式} &
+       {设 $r=\sqrt{a^2+b^2}>0$，则\\[.35mm]
+        $a\sin\alpha+b\cos\alpha=\FillIn{23}{r\sin(\alpha+\varphi)}$，\\[.45mm]
+        $\cos\varphi=\FillIn{7}{\dfrac ar}$，$\sin\varphi=\FillIn{7}{\dfrac br}$，$a\ne0$ 时 $\tan\varphi=\FillIn{7}{\dfrac ba}$。} \\
+      {二倍角\\公式} &
+       {$\sin2\alpha=\FillIn{26}{2\sin\alpha\cos\alpha}$，\\[.7mm]
+        $\cos2\alpha=\cos^2\alpha-\sin^2\alpha=\FillIn{16}{2\cos^2\alpha-1}=\FillIn{16}{1-2\sin^2\alpha}$，\\[.8mm]
+        $\tan2\alpha=\FillIn{23}{\dfrac{2\tan\alpha}{1-\tan^2\alpha}}$。} \\
+    \end{ReviewTable}}}
+
+\newcommand{\StepRow}[5]{%
+  \node[stage,minimum width=#3mm] (left#1)  at (20,#2) {#4};
+  \node[stage,minimum width=#3mm] (right#1) at (72,#2) {#5};
+  \node[stepbox] (step#1) at (46,#2) {步\\骤\\#1};
+  \draw[flow] (step#1.west) -- (left#1.east);
+  \draw[flow] (step#1.east) -- (right#1.west);}
+\newcommand{\StepArrow}[6]{%
+  \draw[flow] (#1,0 |- #2.south) -- (#1,0 |- #3.north);
+  \node[action,anchor=east] at ({#1-.7},#4) {#5};
+  \node[action,anchor=west] at ({#1+.7},#4) {#6};}
+\newcommand{\TransformSteps}{%
+  \begin{tikzpicture}[x=1mm,y=.73mm,
+      stage/.style={line width=.43pt,draw=RuleGold,minimum height=5.1mm,
+        inner sep=.28mm,outer sep=.08mm,font=\Type{9.1}{10}\CompactMath},
+      stepbox/.style={draw=RuleGold,fill=Peach!27,line width=.39pt,minimum width=4.45mm,minimum height=9.65mm,
+        align=center,inner sep=.12mm,outer sep=.08mm,font=\heiti\Type{8.25}{8.8}},
+      action/.style={align=left,inner sep=0pt,outer sep=0pt,font=\Type{8.55}{9.8}\CompactMath},
+      flow/.style={-{Latex[length=1.32mm,width=.88mm]},line width=.42pt}
+    ]
+    \StepRow{1}{0}{38}{$y=\sin x$}{$y=\sin x$}
+    \StepRow{2}{-19}{38}{$y=\sin(\FillIn{15}{x+\varphi})$}{$y=\sin(\FillIn{15}{\omega x})$}
+    \StepRow{3}{-38}{38}{$y=\sin(\Phase)$}{$y=\sin(\Phase)$}
+    \StepRow{4}{-57}{38}{$y=A\sin(\Phase)$}{$y=A\sin(\Phase)$}
+    \StepArrow{20}{left1}{left2}{-9.5}{平移\FillIn{10}{|\varphi|}}{个单位长度}
+    \StepArrow{72}{right1}{right2}{-9.5}{横坐标变为}{原来的\FillIn{7}{\dfrac1\omega}倍}
+    \StepArrow{20}{left2}{left3}{-28.5}{横坐标变为}{原来的\FillIn{7}{\dfrac1\omega}倍}
+    \StepArrow{72}{right2}{right3}{-28.5}{平移\FillIn{11}{\left|\dfrac\varphi\omega\right|}}{个单位长度}
+    \StepArrow{20}{left3}{left4}{-47.5}{纵坐标变为}{原来的\FillIn{7}{A}倍}
+    \StepArrow{72}{right3}{right4}{-47.5}{纵坐标变为}{原来的\FillIn{7}{A}倍}
+  \end{tikzpicture}}
+
+\newcommand{\TangentAndTransformations}{%
+  \Topic{必记性质}{9. 正切函数的图象与性质}
+  \Explain{画出 $y=\tan x$ 连续三个周期的图象，标明渐近线。}
+  \TangentTable
+  \vfil
+  \Topic{必背公式}{10. 三角恒等变换}
+  \Explain{补全下列公式。涉及正切时，等式两边均须有意义。}
+  \TrigIdentityTable
+  \vfil
+  \Topic{必背结论}{11. 三角函数的图象变换}
+  \Explain{设 $A>0,\ \omega>0$，目标函数为 $y=A\sin(\Phase)$。}
+  \BookLine{7.7}{当 $\varphi>0$ 时向\Word{6}{左}平移，当 $\varphi<0$ 时向\Word{6}{右}平移。}
+  \BookLine{7.3}{\Type{9.7}{11}\heiti\hfil
+    \makebox[40mm][c]{先平移，再横向伸缩}\hspace{12mm}%
+    \makebox[40mm][c]{先横向伸缩，再平移}}
+  \BookLine{53}{\hfil\TransformSteps}}
+
+\begin{document}
+\BeginSheet{01}{集合与常用逻辑用语}
+\BookPage{\SetBasics}{\SetsAndLogic}
+\newpage
+\BeginSheet{02}{量词、不等式与三个“二次”}
+\BookPage{\LogicAndInequalities}{\MeansAndQuadratics}
+\newpage
+\BeginSheet{03}{恒成立与有解、函数图象与单调性}
+\BookPage{\QuadraticConditions}{\GraphChanges}
+\newpage
+\BeginSheet{04}{单调性的运算、最值与奇偶性}
+\BookPage{\MonotoneRules}{\ExtremaAndParity}
+\newpage
+\BeginSheet{05}{对称性、对勾函数、幂函数与指数}
+\BookPage{\SymmetryAndHook}{\PowersAndRoots}
+\newpage
+\BeginSheet{06}{指数函数、对数函数与函数的零点}
+\BookPage{\ExponentsAndLogs}{\LogGraphsAndZeros}
+\newpage
+\BeginSheet{07}{根的分布、任意角的三角函数与诱导公式}
+\BookPage{\RootsAndAngles}{\TrigValues}
+\newpage
+\BeginSheet{08}{三角函数的图象、性质与恒等变换}
+\BookPage{\SineAndCosine}{\TangentAndTransformations}
+\end{document}
